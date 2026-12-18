@@ -72,7 +72,39 @@
     el.days.textContent = d; el.hours.textContent = pad(h); el.mins.textContent = pad(m); el.secs.textContent = pad(s);
     el.date.textContent = "Opening day: Saturday, November " + openerDay(year) + ", " + year + ".";
   }
-  if (el.days) { tick(); setInterval(tick, 1000); }
+  // On/off: settings.js sets the default; the footer demo button lets the owner
+  // flip it in this browser (saved in localStorage) to see both versions.
+  var KEY = "tangle-countdown-demo";
+  var cdBox = document.getElementById("countdown");
+  var timer = null;
+  var defaultTitle = el.title ? el.title.textContent : "";
+  var defaultSub = el.sub ? el.sub.textContent : "";
+  function countdownOn() {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === "on") return true;
+    if (saved === "off") return false;
+    return !!(window.TANGLE_SETTINGS && window.TANGLE_SETTINGS.showDeerCountdown);
+  }
+  function applyCountdown() {
+    if (!el.days) return;
+    var on = countdownOn();
+    cdBox.hidden = !on; el.date.hidden = !on;
+    if (on) {
+      el.title.textContent = "Countdown to opening morning";
+      tick(); if (!timer) timer = setInterval(tick, 1000);
+    } else {
+      if (timer) { clearInterval(timer); timer = null; }
+      el.title.textContent = defaultTitle; el.sub.textContent = defaultSub;
+    }
+  }
+  applyCountdown();
+  var toggle = document.getElementById("cd-toggle");
+  if (toggle) toggle.addEventListener("click", function () {
+    try { localStorage.setItem(KEY, countdownOn() ? "off" : "on"); } catch (e) {}
+    applyCountdown();
+    document.getElementById("season").scrollIntoView({ behavior: "smooth" });
+  });
 
   // ---------- This week board ----------
   // Monday sheepshead comes from public reviews. Everything else is a sample for the owners to replace.
