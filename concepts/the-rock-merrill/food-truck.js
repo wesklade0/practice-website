@@ -1,7 +1,7 @@
 // ============================================================
 //  FOOD TRUCK: the only file the owner needs to touch.
-//  here: true  -> the food truck section shows on the site
-//  here: false -> the whole section disappears
+//  here: true  -> food truck is OPEN, section shows on the site
+//  here: false -> food truck is closed, section disappears
 //  Add, change or delete menu lines the same way.
 //  (Everything below is SAMPLE text for the concept.)
 // ============================================================
