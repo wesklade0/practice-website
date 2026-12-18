@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept: The Rock | Country bar on Highway 107, Merrill, WI</title>
+  <meta name="description" content="The Rock: a country bar on Highway 107 in Merrill, Wisconsin. Cold beer, live music, good people.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon"><strong>Concept design, not their official site.</strong> A sample made to show The Rock what a website could look like. Facts come from public listings; photos are stock from Unsplash.</div>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="The Rock, home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><small>The</small>Rock</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#week">This week</a>
+      <a href="#why">The bar</a>
+      <a href="#visit">Find us</a>
+      <a class="btn btn-river" href="tel:+17155368560">Call (715) 536-8560</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-img" src="img/hero.jpg" alt="Big slate-grey boulders along the water under a blue dusk sky">
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <p class="kicker"><span class="hwy" aria-label="Highway 107">107</span> Merrill, Wisconsin</p>
+        <h1>Solid as<br><span>a rock.</span></h1>
+        <p class="hero-lead">A country bar out on Highway 107. The coldest beer around, live music, and the kind of crowd that remembers your name.</p>
+        <div class="hero-actions">
+          <a class="btn btn-river" href="#week">What's on this week</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=N2737+WI-107+Merrill+WI+54452">Get directions</a>
+        </div>
+      </div>
+
+      <div class="rating" aria-label="4.7 out of 5 stars from 212 Google reviews">
+        <span class="rating-num">4.7</span>
+        <span class="rating-stars" aria-hidden="true">★★★★★</span>
+        <span class="rating-sub">212 Google reviews</span>
+      </div>
+
+      <svg class="river" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path class="river-a" d="M0 50 C 240 10, 480 90, 720 50 S 1200 10, 1440 50 V90 H0Z"/>
+        <path class="river-b" d="M0 62 C 240 30, 480 95, 720 62 S 1200 30, 1440 62 V90 H0Z"/>
+      </svg>
+    </section>
+
+    <section class="quote reveal">
+      <p>&ldquo;Served the coldest beer ever, live music, great atmosphere.&rdquo;</p>
+      <span>From a public Google review</span>
+    </section>
+
+    <section class="week" id="week">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">This week at The Rock</p>
+          <h2>Pick a night.</h2>
+          <p class="note"><span class="tag">Sample schedule</span> The owner would fill these in. Everything below is placeholder text to show how it works.</p>
+        </div>
+
+        <div class="board reveal">
+          <div class="days" role="tablist" aria-label="Day of the week">
+            <button role="tab" data-day="0">Sun</button>
+            <button role="tab" data-day="1">Mon</button>
+            <button role="tab" data-day="2">Tue</button>
+            <button role="tab" data-day="3">Wed</button>
+            <button role="tab" data-day="4">Thu</button>
+            <button role="tab" data-day="5">Fri</button>
+            <button role="tab" data-day="6">Sat</button>
+          </div>
+          <div class="slate" role="tabpanel" aria-live="polite">
+            <p class="slate-day" id="slate-day">Friday</p>
+            <ul class="slate-list" id="slate-list"></ul>
+            <p class="slate-today" id="slate-today" hidden>That's tonight.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="why">
+      <div class="wrap why-grid">
+        <article class="card reveal">
+          <img src="img/cold-mug.jpg" alt="Frosty mug of beer with foam running down the side" loading="lazy">
+          <div class="card-body">
+            <h3>Cold beer</h3>
+            <p>Reviewers keep saying the same thing: this is the coldest beer they've had. Nobody in Lincoln County should drink a warm one.</p>
+            <p class="ph">Placeholder: tap list</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="img/live-band.jpg" alt="Guitar player on a small stage facing a crowd" loading="lazy">
+          <div class="card-body">
+            <h3>Live music</h3>
+            <p>Live music is a big part of why people make the drive. The board above shows who's playing and when.</p>
+            <p class="ph">Placeholder: booking contact for bands</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="img/guitar.jpg" alt="Black and white shot of a guitarist's hand on the neck mid-song" loading="lazy">
+          <div class="card-body">
+            <h3>Good people</h3>
+            <p>212 reviews and a 4.7 average. Stop in once and you'll see why folks keep coming back.</p>
+            <p class="ph">Placeholder: owner's story</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="visit-photo reveal">
+        <img src="img/river-aerial.jpg" alt="Aerial view of Wisconsin farm country and a river in fall colors" loading="lazy">
+        <p class="photo-cap">River country, Lincoln County</p>
+      </div>
+      <div class="visit-info reveal">
+        <p class="eyebrow">Find us</p>
+        <h2>Out on 107.</h2>
+        <address>
+          The Rock, LLC<br>
+          N2737 WI-107<br>
+          Merrill, WI 54452
+        </address>
+        <p class="big-phone"><a href="tel:+17155368560">(715) 536-8560</a></p>
+
+        <table class="hours">
+          <caption>Hours <span class="tag">Placeholder</span></caption>
+          <tbody>
+            <tr><th scope="row">Mon to Thu</th><td>Hours to be confirmed</td></tr>
+            <tr><th scope="row">Fri and Sat</th><td>Hours to be confirmed</td></tr>
+            <tr><th scope="row">Sunday</th><td>Hours to be confirmed</td></tr>
+          </tbody>
+        </table>
+
+        <div class="visit-actions">
+          <a class="btn btn-river" href="https://www.google.com/maps/search/?api=1&amp;query=N2737+WI-107+Merrill+WI+54452">Open in Google Maps</a>
+          <a class="btn btn-ghost" href="tel:+17155368560">Call the bar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-brand">The Rock</p>
+        <p>N2737 WI-107, Merrill, WI 54452 &middot; (715) 536-8560</p>
+      </div>
+      <div class="foot-note">
+        <p><strong>Concept design, not their official site.</strong> Made as a sample for The Rock, LLC. Name, address, phone and rating come from public listings. Events, hours and the tap list are placeholders.</p>
+        <p>Photos: Peter Robbins, Ethan Walsweer, Brandon Morgan, engin akyurt and Barnabas Piper on <a href="https://unsplash.com">Unsplash</a> (stock, not photos of The Rock).</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="call-bar" href="tel:+17155368560">
+    <span>Call The Rock</span>
+    <strong>(715) 536-8560</strong>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
