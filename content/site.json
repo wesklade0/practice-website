@@ -3,49 +3,105 @@
     "show": true,
     "name": "Chicken-Fried Steak",
     "description": "with mashed potatoes, country gravy and green beans.",
-    "price": "$15",
-    "photo": ""
+    "price": "100000000000000000000000000000000000000000000000000000"
   },
   "menu": [
     {
       "category": "Burgers",
       "items": [
-        { "name": "Classic Smash Burger", "price": "$11", "description": "Two beef patties, American cheese, pickles, house sauce." },
-        { "name": "Bacon BBQ Burger", "price": "$13", "description": "Cheddar, crispy bacon, onion rings, smoky BBQ sauce." },
-        { "name": "Veggie Burger", "price": "$11", "description": "Black bean patty, avocado, lettuce, tomato." }
+        {
+          "name": "Classic Smash Burger",
+          "price": "$11",
+          "description": "Two beef patties, American cheese, pickles, house sauce."
+        },
+        {
+          "name": "Bacon BBQ Burger",
+          "price": "$13",
+          "description": "Cheddar, crispy bacon, onion rings, smoky BBQ sauce."
+        },
+        {
+          "name": "Veggie Burger",
+          "price": "$11",
+          "description": "Black bean patty, avocado, lettuce, tomato."
+        }
       ]
     },
     {
       "category": "From the Smoker",
       "items": [
-        { "name": "Pulled Pork Sandwich", "price": "$12", "description": "Smoked 12 hours, coleslaw on top." },
-        { "name": "Half Rack of Ribs", "price": "$19", "description": "With two sides and cornbread." },
-        { "name": "Buffalo Wings (10)", "price": "$13", "description": "Mild, hot or honey BBQ, with ranch." }
+        {
+          "name": "Pulled Pork Sandwich",
+          "price": "$12",
+          "description": "Smoked 12 hours, coleslaw on top."
+        },
+        {
+          "name": "Half Rack of Ribs",
+          "price": "$19",
+          "description": "With two sides and cornbread."
+        },
+        {
+          "name": "Buffalo Wings (10)",
+          "price": "$13",
+          "description": "Mild, hot or honey BBQ, with ranch."
+        }
       ]
     },
     {
       "category": "Sides",
       "items": [
-        { "name": "Fries", "price": "$4", "description": "" },
-        { "name": "Mac & Cheese", "price": "$5", "description": "" },
-        { "name": "Onion Rings", "price": "$5", "description": "" },
-        { "name": "Coleslaw", "price": "$3", "description": "" }
+        {
+          "name": "Fries",
+          "price": "$4"
+        },
+        {
+          "name": "Mac & Cheese",
+          "price": "$5"
+        },
+        {
+          "name": "Onion Rings",
+          "price": "$5"
+        },
+        {
+          "name": "Coleslaw",
+          "price": "$3"
+        }
       ]
     },
     {
       "category": "Desserts & Drinks",
       "items": [
-        { "name": "Apple Pie à la Mode", "price": "$6", "description": "" },
-        { "name": "Chocolate Milkshake", "price": "$6", "description": "" },
-        { "name": "Sweet Tea or Lemonade", "price": "$3", "description": "" }
+        {
+          "name": "Apple Pie à la Mode",
+          "price": "$6"
+        },
+        {
+          "name": "Chocolate Milkshake",
+          "price": "$6"
+        },
+        {
+          "name": "Sweet Tea or Lemonade",
+          "price": "$3"
+        }
       ]
     }
   ],
   "hours": [
-    { "days": "Monday", "time": "Closed" },
-    { "days": "Tuesday – Thursday", "time": "11 am – 9 pm" },
-    { "days": "Friday – Saturday", "time": "11 am – 10 pm" },
-    { "days": "Sunday", "time": "10 am – 8 pm (brunch until 2)" }
+    {
+      "days": "Monday",
+      "time": "Closed"
+    },
+    {
+      "days": "Tuesday – Thursday",
+      "time": "11 am – 9 pm"
+    },
+    {
+      "days": "Friday – Saturday",
+      "time": "11 am – 10 pm"
+    },
+    {
+      "days": "Sunday",
+      "time": "10 am – 8 pm (brunch until 2)"
+    }
   ],
   "contact": {
     "phone": "(555) 555-0123",
