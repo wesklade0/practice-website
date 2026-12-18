@@ -1,13 +1,13 @@
 /* Colors and sizes live here so the whole look can be changed in one place. */
 :root {
-  --bg: #fffaf2;
-  --text: #2a1d14;
-  --muted: #6b5a4c;
-  --accent: #b3261e;      /* diner red */
-  --accent-dark: #8a1c16;
-  --cream: #f6ead7;
+  --bg: #f7f8fb;
+  --text: #14213d;
+  --muted: #4a5670;
+  --accent: #1d4e89;      /* classic navy */
+  --accent-dark: #143a66;
+  --cream: #fdf0c8;      /* warm mustard tint */
   --card: #ffffff;
-  --border: #ead9c2;
+  --border: #d9dfeb;
   --radius: 10px;
 }
 
