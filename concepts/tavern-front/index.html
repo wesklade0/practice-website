@@ -5,194 +5,261 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- CONCEPT ONLY: keep search engines from listing this page -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Concept: Tavern Front | Bar &amp; Grill in Wittenberg, WI</title>
-  <meta name="description" content="Tavern Front, a main-street bar and grill at 207 W Vinal St in Wittenberg, Wisconsin. Cold beer, hot food, pool and good company.">
-  <meta name="theme-color" content="#140e22">
+  <title>Concept: Tavern Front | Fun, Food &amp; Friends in Wittenberg, WI</title>
+  <meta name="description" content="Tavern Front, the bar and grill at 207 W Vinal St in Wittenberg, Wisconsin. Broasted chicken, big burgers, Friday fish fry, cold beer and a back yard to hang out in. Come in a stranger, leave as a friend.">
+  <meta name="theme-color" content="#16261d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600;1,9..144,800&family=Neonderthaw&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/hero-open.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700;800&family=Yellowtail&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="demo-ribbon"><strong>Concept design, not their official site.</strong> A sample made to show Tavern Front what a website could look like. Details come from public listings; anything marked <span class="ph-chip">placeholder</span> is for the owner to fill in. Photos are free stock.</div>
+  <div class="demo-ribbon"><strong>Concept design, not their official site.</strong> A sample made to show Tavern Front what a website could look like. Details come from public listings and reviews; anything marked <span class="ph-chip">placeholder</span> is for the owners to fill in. Photos are free stock.</div>
 
   <header class="top" id="top">
     <a class="brand" href="#top" aria-label="Tavern Front, back to top">
-      <span class="brand-tavern">Tavern</span>
-      <span class="brand-front neon-pink">Front</span>
+      <span class="brand-name">Tavern Front</span>
+      <span class="brand-sub">Wittenberg, Wis.</span>
     </a>
     <nav aria-label="Main">
-      <a href="#tonight">What's on</a>
-      <a href="#food">Food &amp; drink</a>
-      <a href="#visit">Hours &amp; directions</a>
-      <a class="btn btn-neon" href="tel:+17152532207">Call (715) 253-2207</a>
+      <a href="#kitchen">Kitchen</a>
+      <a href="#board">What's on</a>
+      <a href="#yard">Out back</a>
+      <a href="#hours">Hours</a>
+      <a class="btn btn-red" href="tel:+17152532207">(715) 253-2207</a>
     </nav>
   </header>
 
   <main>
+    <!-- HERO: the actual "tavern front" -->
     <section class="hero">
-      <img class="hero-img" src="img/hero-open.jpg" alt="A neon OPEN sign glowing pink, yellow and blue in an old tavern window at night" width="1800" height="1200">
-      <div class="hero-shade" aria-hidden="true"></div>
-
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 207 W Vinal St &middot; Wittenberg, Wisconsin</p>
-        <h1>Your corner of <em>Vinal Street.</em></h1>
-        <p class="lead">Cold beer, hot food off the grill, a game on the TV and people who know your name. Tavern Front is Wittenberg's main-street bar &amp; grill, and the light's usually on.</p>
-
-        <div class="status" id="status" aria-live="polite">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span class="status-text">Checking hours&hellip;</span>
+      <div class="hero-wrap">
+        <div class="storefront" aria-label="Illustration of the Tavern Front storefront window with gold lettering">
+          <div class="awning" aria-hidden="true"></div>
+          <div class="window">
+            <div class="glass">
+              <p class="gold-est">Est. on Vinal St.</p>
+              <p class="gold-name"><span>Tavern</span><span>Front</span></p>
+              <p class="gold-tag">Fun &middot; Food &middot; Friends</p>
+              <div class="glint" aria-hidden="true"></div>
+            </div>
+            <!-- Door sign: flips between OPEN and CLOSED from the real hours -->
+            <button class="door-sign" id="door-sign" type="button" aria-describedby="status-text" title="Tap to flip">
+              <span class="chain" aria-hidden="true"></span>
+              <span class="sign-card">
+                <span class="sign-face sign-open">Come in,<b>we're open</b></span>
+                <span class="sign-face sign-closed">Sorry,<b>we're closed</b></span>
+              </span>
+            </button>
+          </div>
+          <div class="sill" aria-hidden="true"></div>
         </div>
 
-        <div class="hero-actions">
-          <a class="btn btn-neon" href="tel:+17152532207">Call the bar</a>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Tavern+Front+207+W+Vinal+St+Wittenberg+WI+54499">Get directions</a>
-        </div>
-      </div>
+        <div class="hero-copy">
+          <p class="kicker">207 W Vinal St &middot; Wittenberg, Wisconsin</p>
+          <h1>Come in a stranger. <em>Leave as a friend.</em></h1>
+          <p class="lead">Good food, good friends and adult beverages, all under one roof on Vinal Street. Broasted chicken, burgers cooked right, a Friday fish fry, and a back yard for when the weather's nice.</p>
 
-      <div class="rating-badge" aria-label="Rated 4.6 out of 5 from 228 Google reviews">
-        <span class="rating-num">4.6</span>
-        <span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-        <span class="rating-sub">228 Google reviews</span>
+          <p class="status" id="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">Checking the door&hellip;</span>
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-red" href="tel:+17152532207">Call the bar</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Tavern+Front+207+W+Vinal+St+Wittenberg+WI+54499">Get directions</a>
+          </div>
+
+          <div class="rating" aria-label="Rated 4.6 out of 5 from 228 Google reviews">
+            <span class="rating-num">4.6</span>
+            <span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-sub">228 Google reviews</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Cold beer</span><i>&#10022;</i><span>Hot off the grill</span><i>&#10022;</i><span>Rack 'em up</span><i>&#10022;</i><span>Game day on the TVs</span><i>&#10022;</i><span>Good neighbors</span><i>&#10022;</i>
-        <span>Cold beer</span><i>&#10022;</i><span>Hot off the grill</span><i>&#10022;</i><span>Rack 'em up</span><i>&#10022;</i><span>Game day on the TVs</span><i>&#10022;</i><span>Good neighbors</span><i>&#10022;</i>
-      </div>
-    </div>
+    <div class="plaid-strip" aria-hidden="true"></div>
 
-    <!-- What's on: tabs default to today -->
-    <section class="tonight" id="tonight">
+    <!-- WTF: lean into the initials -->
+    <section class="wtf">
+      <div class="wrap wtf-inner reveal">
+        <p class="script">yes, we know</p>
+        <h2>Wittenberg <span>T</span>avern <span>F</span>ront. <br class="hide-sm">Go ahead, say it.</h2>
+        <p class="wtf-sub">Regulars already call it <strong>WTF</strong>. The owners lean in, so the website does too.</p>
+        <div class="wtf-box">
+          <p class="wtf-letters" aria-hidden="true"><b>W</b><b>T</b><b>F</b></p>
+          <p class="wtf-answer" id="wtf-answer" aria-live="polite">Wittenberg Tavern Front</p>
+          <button class="btn btn-cream" id="wtf-btn" type="button">What else does WTF stand for?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KITCHEN -->
+    <section class="kitchen pine" id="kitchen">
+      <div class="wrap kitchen-grid">
+        <div class="chalk reveal">
+          <p class="chalk-head">From the kitchen</p>
+          <p class="chalk-sub">What folks keep ordering, going by the reviews</p>
+          <ul class="chalk-list">
+            <li><span class="dish">Broasted chicken</span><span class="dots" aria-hidden="true"></span><span class="price">$&ndash;</span><span class="note">the one everybody says to try</span></li>
+            <li><span class="dish">The burgers</span><span class="dots" aria-hidden="true"></span><span class="price">$&ndash;</span><span class="note">big, cooked to the temp you ask for</span></li>
+            <li><span class="dish">Friday fish fry</span><span class="dots" aria-hidden="true"></span><span class="price">$&ndash;</span><span class="note">it's Wisconsin, it's Friday</span></li>
+            <li><span class="dish">Broasted potatoes</span><span class="dots" aria-hidden="true"></span><span class="price">$&ndash;</span></li>
+            <li><span class="dish">Cheese curds</span><span class="dots" aria-hidden="true"></span><span class="price">$&ndash;</span></li>
+            <li><span class="dish">Onion rings</span><span class="dots" aria-hidden="true"></span><span class="price">$&ndash;</span></li>
+            <li><span class="dish">Chicken tenders &amp; sandwiches</span><span class="dots" aria-hidden="true"></span><span class="price">$&ndash;</span></li>
+            <li><span class="dish">Fish tacos</span><span class="dots" aria-hidden="true"></span><span class="price">$&ndash;</span></li>
+            <li><span class="dish">House salad</span><span class="dots" aria-hidden="true"></span><span class="price">$&ndash;</span><span class="note">yes, people review the croutons</span></li>
+          </ul>
+          <p class="chalk-foot"><span class="ph-chip">placeholder</span> Prices and the full menu go here. The owners can update it from a phone.</p>
+        </div>
+
+        <div class="kitchen-side reveal">
+          <figure class="polaroid tilt-r">
+            <img src="img/burgers.jpg" alt="Two cheeseburgers in a basket next to a basket of fries on a wooden table" width="1400" height="1017" loading="lazy">
+            <figcaption>Stock photo, for the look only</figcaption>
+          </figure>
+          <div class="kitchen-copy">
+            <h2>Real bar food. <em>Done right.</em></h2>
+            <p>Nothing fancy, nothing frozen-tasting. The kind of plate people go home and write reviews about. Even the seasoning gets mentioned.</p>
+            <p class="pickup">Dine in, sit outside, or call ahead for <strong>curbside pickup</strong>.</p>
+            <a class="btn btn-red" href="tel:+17152532207">Call in an order</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORKBOARD -->
+    <section class="cork" id="board">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="script neon-cyan">what's on</p>
-          <h2>Pick a night.</h2>
-          <p class="section-note">The week at a glance, opened to today. <span class="ph-chip">placeholder</span> specials below are samples for the owner to replace.</p>
+          <p class="script light">by the door</p>
+          <h2>What's on the board.</h2>
+          <p class="section-note">The kind of stuff that usually lives on Facebook, pinned up where anyone can find it. <span class="ph-chip">placeholder</span> dates are samples.</p>
         </div>
 
-        <div class="days reveal" role="tablist" aria-label="Day of the week">
-          <button role="tab" data-day="1" aria-selected="false">Mon</button>
-          <button role="tab" data-day="2" aria-selected="false">Tue</button>
-          <button role="tab" data-day="3" aria-selected="false">Wed</button>
-          <button role="tab" data-day="4" aria-selected="false">Thu</button>
-          <button role="tab" data-day="5" aria-selected="false">Fri</button>
-          <button role="tab" data-day="6" aria-selected="false">Sat</button>
-          <button role="tab" data-day="0" aria-selected="false">Sun</button>
-        </div>
-
-        <div class="board reveal" id="board" role="tabpanel" aria-live="polite">
-          <div class="board-frame">
-            <p class="board-day" id="board-day">Tonight</p>
-            <h3 class="board-title" id="board-title">&nbsp;</h3>
-            <p class="board-detail" id="board-detail">&nbsp;</p>
-            <p class="board-extra" id="board-extra">&nbsp;</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Food and drink -->
-    <section class="food" id="food">
-      <div class="wrap food-grid">
-        <figure class="food-photo reveal">
-          <img src="img/burgers.jpg" alt="Two cheeseburgers in a basket next to a basket of fries on a wooden table" width="1400" height="1017" loading="lazy">
-          <figcaption>Stock photo, for the look only</figcaption>
-        </figure>
-
-        <div class="food-copy reveal">
-          <p class="script neon-pink">from the grill</p>
-          <h2>Bar food done right.</h2>
-          <p>The kind of plate you come back for: burgers off the flat top, baskets of fries, something fried on Friday, and a cold one to wash it down.</p>
-
-          <ul class="menu">
-            <li><span class="item">House burger <span class="ph-chip">placeholder</span></span><span class="leader" aria-hidden="true"></span><span class="price">$&ndash;</span></li>
-            <li><span class="item">Wings, by the pound <span class="ph-chip">placeholder</span></span><span class="leader" aria-hidden="true"></span><span class="price">$&ndash;</span></li>
-            <li><span class="item">Basket of fries or cheese curds <span class="ph-chip">placeholder</span></span><span class="leader" aria-hidden="true"></span><span class="price">$&ndash;</span></li>
-            <li><span class="item">Friday fish fry <span class="ph-chip">placeholder</span></span><span class="leader" aria-hidden="true"></span><span class="price">$&ndash;</span></li>
-            <li><span class="item">Domestic taps &amp; bottles <span class="ph-chip">placeholder</span></span><span class="leader" aria-hidden="true"></span><span class="price">$&ndash;</span></li>
-          </ul>
-          <p class="small">Menu items and prices are samples. The real menu goes here, and the owner can update it from a phone.</p>
+        <div class="flyers">
+          <article class="flyer f-yellow reveal" style="--r:-2.5deg">
+            <span class="pin" aria-hidden="true"></span>
+            <p class="flyer-tag">Every Friday</p>
+            <h3>Fish Fry</h3>
+            <p>Grab a booth early. Cold one on the side, tartar on the house.</p>
+          </article>
+          <article class="flyer f-green reveal" style="--r:1.8deg">
+            <span class="pin" aria-hidden="true"></span>
+            <p class="flyer-tag">Game days</p>
+            <h3>Packers on every TV</h3>
+            <p>Green &amp; gold welcome. Bears fans tolerated. <span class="ph-chip">placeholder</span></p>
+          </article>
+          <article class="flyer f-white reveal" style="--r:-1.2deg">
+            <span class="pin" aria-hidden="true"></span>
+            <p class="flyer-tag">Some Saturdays</p>
+            <h3>Live music</h3>
+            <p>Local bands, loud enough to dance, not so loud you can't order. <span class="ph-chip">placeholder</span></p>
+          </article>
+          <article class="flyer f-black reveal" style="--r:2.4deg">
+            <span class="pin" aria-hidden="true"></span>
+            <p class="flyer-tag">Every October</p>
+            <h3>Villains Halloween Party</h3>
+            <p>Come as the bad guy. Best costume wins bragging rights (and maybe a bar tab).</p>
+          </article>
+          <article class="flyer f-red reveal" style="--r:-2deg">
+            <span class="pin" aria-hidden="true"></span>
+            <p class="flyer-tag">This holiday season</p>
+            <h3>Help us make kids smile</h3>
+            <p>The bar collects for local kids every Christmas. Drop a toy off at the bar.</p>
+          </article>
+          <article class="flyer f-kraft reveal" style="--r:1.4deg">
+            <span class="pin" aria-hidden="true"></span>
+            <p class="flyer-tag">Heads up</p>
+            <h3>Running late?</h3>
+            <p>So are we, once in a while. Any change to hours shows up right here first.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Brick wall: the room -->
-    <section class="brick" id="room">
-      <div class="wrap brick-grid">
-        <div class="brick-copy reveal">
-          <p class="script neon-yellow">pull up a stool</p>
-          <h2>A real small-town tavern.</h2>
-          <p>No dress code, no reservations, no fuss. Shoot a game of pool, catch the Packers, meet a neighbor at the bar. Right on Vinal Street in downtown Wittenberg, a short hop off Highway 29.</p>
-          <ul class="perks">
-            <li><span aria-hidden="true">&#9679;</span> Pool table <span class="ph-chip">placeholder</span></li>
-            <li><span aria-hidden="true">&#9679;</span> Games on the TVs <span class="ph-chip">placeholder</span></li>
-            <li><span aria-hidden="true">&#9679;</span> Room for parties and meat raffles <span class="ph-chip">placeholder</span></li>
-          </ul>
-        </div>
-        <figure class="brick-photo reveal">
-          <img src="img/pool.jpg" alt="A pool table under hanging green lamps in a dark bar" width="1095" height="1600" loading="lazy">
-        </figure>
+    <!-- OUT BACK -->
+    <section class="yard" id="yard">
+      <img class="yard-img" src="img/yard.jpg" alt="Warm string lights hanging between wooden posts at night" width="1400" height="1050">
+      <div class="yard-shade" aria-hidden="true"></div>
+      <div class="wrap yard-inner reveal">
+        <p class="script">out back</p>
+        <h2>Eat, drink, play &amp; relax.</h2>
+        <p>The outdoor area is the best seat in town from May to September. Bring the crew, bring the dog (on a leash), and stay till the lights come on.</p>
+        <ul class="ticks">
+          <li>Outdoor seating</li>
+          <li>Dog-friendly patio</li>
+          <li>Yard games <span class="ph-chip">placeholder</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- Reviews -->
+    <!-- REVIEWS -->
     <section class="reviews">
-      <div class="wrap reviews-inner reveal">
-        <p class="big-rating"><span class="neon-yellow">4.6</span><span class="of">/ 5</span></p>
-        <p class="reviews-line">from <strong>228 Google reviews</strong>. Folks around Wittenberg already like this place. A website just helps the next visitor find it.</p>
-        <div class="quote-slot"><span class="ph-chip">placeholder</span> The owner's three favorite reviews go here, word for word, with permission.</div>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="script">overheard</p>
+          <h2>What people say on the way out.</h2>
+        </div>
+        <div class="quotes">
+          <blockquote class="quote reveal">
+            <p>&ldquo;This is northwoods bar at its best.&rdquo;</p>
+            <cite>Online review, February 2026</cite>
+          </blockquote>
+          <blockquote class="quote reveal">
+            <p>&ldquo;The burgers are clutch.&rdquo;</p>
+            <cite>Same reviewer, who also liked the croutons</cite>
+          </blockquote>
+          <blockquote class="quote reveal">
+            <p>&ldquo;funny and witty with a lot of sarcasm&rdquo;</p>
+            <cite>A reviewer, about the owners and staff</cite>
+          </blockquote>
+        </div>
+        <p class="small center">Short quotes from public reviews. On the real site the owners pick their favorites.</p>
       </div>
     </section>
 
-    <!-- Visit -->
-    <section class="visit" id="visit">
+    <!-- HOURS + MAP -->
+    <section class="visit pine" id="hours">
       <div class="wrap visit-grid">
-        <div class="visit-copy reveal">
-          <p class="script neon-cyan">come on in</p>
-          <h2>Find us on Vinal.</h2>
-
-          <dl class="facts">
-            <div><dt>Address</dt><dd>207 W Vinal St<br>Wittenberg, WI 54499</dd></div>
-            <div><dt>Phone</dt><dd><a href="tel:+17152532207">(715) 253-2207</a></dd></div>
-          </dl>
-
-          <h3 class="hours-title">Hours <span class="ph-chip">placeholder</span></h3>
-          <table class="hours" id="hours">
+        <div class="hours-card reveal">
+          <span class="tape" aria-hidden="true"></span>
+          <h2>Hours</h2>
+          <table class="hours" id="hours-table">
             <tbody>
-              <tr data-day="1"><th>Monday</th><td>3 PM &ndash; close</td></tr>
-              <tr data-day="2"><th>Tuesday</th><td>3 PM &ndash; close</td></tr>
-              <tr data-day="3"><th>Wednesday</th><td>3 PM &ndash; close</td></tr>
-              <tr data-day="4"><th>Thursday</th><td>3 PM &ndash; close</td></tr>
-              <tr data-day="5"><th>Friday</th><td>11 AM &ndash; close</td></tr>
-              <tr data-day="6"><th>Saturday</th><td>11 AM &ndash; close</td></tr>
-              <tr data-day="0"><th>Sunday</th><td>11 AM &ndash; close</td></tr>
+              <tr data-day="1"><th>Monday</th><td>Closed</td></tr>
+              <tr data-day="2"><th>Tuesday</th><td>Closed</td></tr>
+              <tr data-day="3"><th>Wednesday</th><td>3 PM &ndash; midnight</td></tr>
+              <tr data-day="4"><th>Thursday</th><td>3 PM &ndash; midnight</td></tr>
+              <tr data-day="5"><th>Friday</th><td>11 AM &ndash; 2:30 AM</td></tr>
+              <tr data-day="6"><th>Saturday</th><td>11 AM &ndash; 2:30 AM</td></tr>
+              <tr data-day="0"><th>Sunday</th><td>11 AM &ndash; midnight</td></tr>
             </tbody>
           </table>
-          <p class="small">Sample hours for the concept. Call ahead to confirm.</p>
-
-          <div class="visit-actions">
-            <a class="btn btn-neon" href="https://www.google.com/maps/search/?api=1&amp;query=Tavern+Front+207+W+Vinal+St+Wittenberg+WI+54499">Open in Maps</a>
-            <a class="btn btn-ghost" href="tel:+17152532207">Call (715) 253-2207</a>
-          </div>
+          <p class="hours-note">Hours from public listings. <span class="ph-chip">confirm</span></p>
+          <dl class="facts">
+            <div><dt>Find us</dt><dd>207 W Vinal St<br>Wittenberg, WI 54499</dd></div>
+            <div><dt>Call</dt><dd><a href="tel:+17152532207">(715) 253-2207</a></dd></div>
+          </dl>
+          <p class="hours-sign">See you at WTF.</p>
         </div>
-
         <div class="map reveal">
           <iframe title="Map showing Tavern Front at 207 W Vinal St, Wittenberg" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=207+W+Vinal+St,+Wittenberg,+WI+54499&amp;z=16&amp;output=embed"></iframe>
+          <p class="map-note">Downtown Wittenberg, a couple minutes off Highway 29.</p>
         </div>
       </div>
     </section>
   </main>
 
+  <div class="plaid-strip" aria-hidden="true"></div>
   <footer class="foot">
     <div class="wrap foot-inner">
-      <p class="foot-brand"><span>Tavern</span> <span class="neon-pink">Front</span></p>
-      <p>207 W Vinal St, Wittenberg, WI 54499 &middot; <a href="tel:+17152532207">(715) 253-2207</a></p>
-      <p class="concept-note"><strong>This is a concept design, not Tavern Front's official website.</strong> It was made as a sample to show the owners what a site could look like. Address, phone and rating come from public listings. Hours, menu and specials are placeholders.</p>
-      <p class="credits">Photos: free stock from Unsplash, by Emily Bernal (neon sign), Diego Arenas de Rodrigo (burgers), and Kelly Ziesenis Carter (pool table). They are not photos of Tavern Front.</p>
+      <p class="foot-brand">Tavern Front</p>
+      <p class="foot-tag">Fun, food &amp; friends &middot; 207 W Vinal St, Wittenberg, WI &middot; <a href="tel:+17152532207">(715) 253-2207</a></p>
+      <p class="concept-note"><strong>This is a concept design, not Tavern Front's official website.</strong> It was made as a sample to show the owners what a site could look like. Address, phone, rating, hours and menu favorites come from public listings and reviews. Prices and event dates are placeholders.</p>
+      <p class="credits">Photos: free stock from Unsplash, by Diego Arenas de Rodrigo (burgers) and Chelsey Marques (string lights). They are not photos of Tavern Front.</p>
     </div>
   </footer>
 

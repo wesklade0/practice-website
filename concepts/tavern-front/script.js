@@ -1,121 +1,120 @@
-// Tavern Front concept: open/closed status, "what's on" day board, scroll reveals.
+// Tavern Front concept: door sign, WTF flipper, today's hours, scroll reveals.
 (function () {
-  // ---- Sample hours (placeholders). Opening hour per weekday (0 = Sunday), 24h clock.
-  // Everyone closes at 2 AM (2:30 AM after Friday and Saturday, Wisconsin bar time).
-  var OPEN_HOUR = { 0: 11, 1: 15, 2: 15, 3: 15, 4: 15, 5: 11, 6: 11 };
-  var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  // Hours in Wisconsin time. Minutes after midnight; a close past 24*60 runs into the next morning.
+  // From public listings, the owners should confirm. day: 0 = Sunday.
+  var HOURS = {
+    0: [11 * 60, 24 * 60],        // Sun 11 AM - midnight
+    1: null,                      // Mon closed
+    2: null,                      // Tue closed
+    3: [15 * 60, 24 * 60],        // Wed 3 PM - midnight
+    4: [15 * 60, 24 * 60],        // Thu 3 PM - midnight
+    5: [11 * 60, 26 * 60 + 30],   // Fri 11 AM - 2:30 AM
+    6: [11 * 60, 26 * 60 + 30]    // Sat 11 AM - 2:30 AM
+  };
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-  // Current time in Wittenberg (Central time), whatever the visitor's time zone.
-  function wittenbergNow() {
+  function wisconsinNow() {
     var parts = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/Chicago", weekday: "short", hour: "numeric", minute: "numeric", hour12: false
     }).formatToParts(new Date());
-    var map = {};
-    parts.forEach(function (p) { map[p.type] = p.value; });
-    var dayIdx = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(map.weekday);
-    var hour = parseInt(map.hour, 10) % 24;
-    return { day: dayIdx, minutes: hour * 60 + parseInt(map.minute, 10) };
+    var get = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
+    var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+    var h = parseInt(get("hour"), 10) % 24;
+    return { day: day, min: h * 60 + parseInt(get("minute"), 10) };
   }
 
-  function closeMinutesAfterMidnight(openDay) {
-    return (openDay === 5 || openDay === 6) ? 150 : 120; // 2:30 or 2:00 AM
-  }
-
-  function fmtHour(h) {
-    var suffix = h >= 12 ? "PM" : "AM";
-    var x = h % 12 || 12;
-    return x + " " + suffix;
+  function fmt(min) {
+    min = min % (24 * 60);
+    if (min === 0) return "midnight";
+    var h = Math.floor(min / 60), m = min % 60, ap = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
   }
 
   function status() {
-    var now = wittenbergNow();
-    var yesterday = (now.day + 6) % 7;
+    var now = wisconsinNow();
+    var today = HOURS[now.day];
+    var y = HOURS[(now.day + 6) % 7];
     // Still open from last night?
-    if (now.minutes < closeMinutesAfterMidnight(yesterday)) {
-      return { open: true, text: "Open now, last call around " + (yesterday === 5 || yesterday === 6 ? "2:30" : "2") + " AM" };
+    if (y && y[1] > 24 * 60 && now.min < y[1] - 24 * 60) {
+      return { open: true, text: "Open now, last call around " + fmt(y[1]) };
     }
-    var openAt = OPEN_HOUR[now.day] * 60;
-    if (now.minutes >= openAt) {
-      return { open: true, text: "Open now, until close" };
+    if (today && now.min >= today[0] && now.min < today[1]) {
+      return { open: true, text: "Open now until " + fmt(today[1]) };
     }
-    return { open: false, text: "Closed now, opens today at " + fmtHour(OPEN_HOUR[now.day]) };
+    if (today && now.min < today[0]) {
+      return { open: false, text: "Closed right now. Doors open at " + fmt(today[0]) + " today" };
+    }
+    for (var i = 1; i <= 7; i++) {
+      var d = (now.day + i) % 7;
+      if (HOURS[d]) {
+        return { open: false, text: "Closed right now. Back " + (i === 1 ? "tomorrow" : DAYS[d]) + " at " + fmt(HOURS[d][0]) };
+      }
+    }
+    return { open: false, text: "Call for hours" };
   }
 
+  var sign = document.getElementById("door-sign");
   var statusEl = document.getElementById("status");
-  function paintStatus() {
-    if (!statusEl) return;
+  var statusText = document.getElementById("status-text");
+  var realOpen = true;
+
+  function paint() {
     var s = status();
-    statusEl.classList.toggle("is-open", s.open);
-    statusEl.classList.toggle("is-closed", !s.open);
-    statusEl.querySelector(".status-text").textContent = s.text + " (sample hours)";
+    realOpen = s.open;
+    statusEl.classList.toggle("open", s.open);
+    statusEl.classList.toggle("closed", !s.open);
+    statusText.textContent = s.text;
+    sign.classList.toggle("is-closed", !s.open);
+    sign.setAttribute("aria-label", s.open ? "Door sign: we're open. Tap to flip." : "Door sign: we're closed. Tap to flip.");
   }
-  paintStatus();
-  setInterval(paintStatus, 60000);
+  paint();
+  setInterval(paint, 60 * 1000);
 
-  // Highlight today's row in the hours table.
-  var today = wittenbergNow().day;
-  document.querySelectorAll("#hours tr").forEach(function (tr) {
-    if (Number(tr.getAttribute("data-day")) === today) tr.classList.add("today");
+  // Tap the sign to flip it for fun; it flips back to the truth after a few seconds.
+  var backTimer;
+  sign.addEventListener("click", function () {
+    sign.classList.toggle("is-closed");
+    clearTimeout(backTimer);
+    backTimer = setTimeout(function () { sign.classList.toggle("is-closed", !realOpen); }, 2500);
   });
 
-  // ---- What's on board (placeholder specials for the owner to replace).
-  var WEEK = {
-    1: { title: "Pool league night", detail: "Rack 'em up. Teams and walk-ins welcome.", extra: "Sample special: $1 off domestic taps" },
-    2: { title: "Burger night", detail: "Grill's hot. House burger and a basket of fries.", extra: "Sample special: burger + fries deal" },
-    3: { title: "Wing Wednesday", detail: "Wings by the pound, your sauce.", extra: "Sample special: wings by the pound" },
-    4: { title: "Thirsty Thursday", detail: "Rail drinks and a few friends.", extra: "Sample special: rail drink pricing" },
-    5: { title: "Friday fish fry", detail: "The Wisconsin tradition. Cod or perch, slaw, rye bread.", extra: "Sample special: fish fry from 4 PM" },
-    6: { title: "Saturday night out", detail: "Bring the crew. Music on, kitchen open.", extra: "Sample special: bucket of bottles" },
-    0: { title: "Game day", detail: "Packers on every TV. Bloody Marys with a beer chaser.", extra: "Sample special: Bloody Mary + chaser" }
-  };
+  // Highlight today's row in the hours card
+  var todayRow = document.querySelector('#hours-table tr[data-day="' + wisconsinNow().day + '"]');
+  if (todayRow) todayRow.classList.add("today");
 
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".days button"));
-  var board = document.getElementById("board");
-  var bDay = document.getElementById("board-day");
-  var bTitle = document.getElementById("board-title");
-  var bDetail = document.getElementById("board-detail");
-  var bExtra = document.getElementById("board-extra");
-
-  function showDay(d, animate) {
-    var info = WEEK[d];
-    tabs.forEach(function (t) {
-      var on = Number(t.getAttribute("data-day")) === d;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      t.classList.toggle("is-today", Number(t.getAttribute("data-day")) === today);
-    });
-    bDay.textContent = d === today ? "Tonight, " + DAY_NAMES[d] : DAY_NAMES[d];
-    bTitle.textContent = info.title;
-    bDetail.textContent = info.detail;
-    bExtra.textContent = info.extra;
-    if (animate) {
-      board.classList.remove("flick");
-      void board.offsetWidth; // restart the animation
-      board.classList.add("flick");
-    }
-  }
-
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { showDay(Number(t.getAttribute("data-day")), true); });
-    t.addEventListener("keydown", function (e) {
-      var dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!dir) return;
-      e.preventDefault();
-      var next = tabs[(i + dir + tabs.length) % tabs.length];
-      next.focus();
-      next.click();
-    });
+  // WTF flipper
+  var answers = [
+    "Wittenberg Tavern Front",
+    "Wings, Tenders, Fries",
+    "Where's The Fish fry? (Friday.)",
+    "Way Too Full",
+    "Welcome To Friday",
+    "Wait, That's Fantastic broasted chicken",
+    "Want Two Fries?",
+    "We're Totally Friendly",
+    "Wittenberg Tavern Front. Obviously."
+  ];
+  var i = 0;
+  var ans = document.getElementById("wtf-answer");
+  document.getElementById("wtf-btn").addEventListener("click", function () {
+    i = (i + 1) % answers.length;
+    ans.classList.remove("flip");
+    void ans.offsetWidth;
+    ans.textContent = answers[i];
+    ans.classList.add("flip");
   });
-  showDay(today, false);
 
-  // ---- Reveal on scroll.
-  var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Scroll reveals
+  var items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("in"); });
+  } else {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { threshold: 0.15 });
-    reveals.forEach(function (el) { el.classList.add("pre"); io.observe(el); });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
   }
 })();
