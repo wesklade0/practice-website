@@ -6,107 +6,179 @@
   <!-- CONCEPT ONLY: keep search engines from listing this page -->
   <meta name="robots" content="noindex, nofollow">
   <title>Concept: Hanson Sanitation &amp; Excavating | Eland, WI</title>
-  <link rel="stylesheet" href="../concept.css">
-  <style>
-    :root { --brand: #2f4a3a; --brand-dark: #1b2e23; --accent: #f4c430; --accent-ink: #231c00; --paper: #f5f6f2; }
-  </style>
+  <meta name="theme-color" content="#13241b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero-excavator.jpg">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="demo-ribbon"><strong>Concept design.</strong> This is a sample made to show Hanson Sanitation &amp; Excavating what a website could look like. It is not their official site. Details come from public listings.</div>
+  <div class="demo-ribbon"><strong>Concept design.</strong> A sample made to show Hanson Sanitation &amp; Excavating what a website could look like. Not their official site. Details come from public listings; photos are free stock images.</div>
 
-  <header class="site-header">
-    <div class="container nav">
-      <a class="logo" href="#top">Hanson <span>Sanitation &amp; Excavating</span></a>
-      <nav>
+  <header class="hero" id="top">
+    <img class="hero-photo" src="img/hero-excavator.jpg" alt="Yellow excavator parked on a gravel site under a cloudy sky" width="2000" height="1331">
+    <div class="hero-shade"></div>
+
+    <nav class="nav wrap" aria-label="Main">
+      <a class="logo" href="#top">
+        <span class="logo-name">Hanson</span>
+        <span class="logo-sub">Sanitation &amp; Excavating</span>
+      </a>
+      <div class="nav-links">
         <a href="#services">Services</a>
         <a href="#area">Service area</a>
         <a href="#contact">Contact</a>
-        <a class="btn" href="tel:+17152532020">(715) 253-2020</a>
-      </nav>
+        <a class="btn btn-yellow" href="tel:+17152532020">(715) 253-2020</a>
+      </div>
+    </nav>
+
+    <div class="hero-body wrap">
+      <p class="hero-place">Eland, Wisconsin, right off Highway 29</p>
+      <h1>
+        <span class="line"><span>Septic.</span></span>
+        <span class="line"><span>Excavating.</span></span>
+        <span class="line"><span>Snow removal.</span></span>
+      </h1>
+      <p class="hero-lead">Ground work for homes, farms and businesses across Shawano and Marathon counties, from the people down the road.</p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow btn-lg" href="tel:+17152532020">Call (715) 253-2020</a>
+        <a class="btn btn-ghost btn-lg" href="#services">See what we do</a>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Eland &amp; Wittenberg, Wisconsin</p>
-        <h1>Septic systems and excavating, done by people you know.</h1>
-        <p class="lead">Septic installation and repair, excavating and snow removal for homes, farms and businesses across Shawano County and the Wausau area.</p>
-        <div class="hero-actions">
-          <a class="btn" href="tel:+17152532020">Call (715) 253-2020</a>
-          <a class="btn ghost" href="#services">Our services</a>
-        </div>
-        <div class="trust">
-          <span><b>4.7★</b> on Google</span>
-          <span><b>A+</b> BBB rating</span>
-          <span><b>USDOT</b> registered</span>
-        </div>
-      </div>
-    </section>
+  <section class="facts" aria-label="Why people call us">
+    <div class="wrap facts-row">
+      <div class="fact"><span class="fact-big">4.7<small>★</small></span><span class="fact-label">Average rating on Google</span></div>
+      <div class="fact"><span class="fact-big">A+</span><span class="fact-label">Rating with the Better Business Bureau</span></div>
+      <div class="fact"><span class="fact-big">Hwy 29</span><span class="fact-label">Yard sits just off the highway in Eland</span></div>
+    </div>
+  </section>
 
-    <section id="services">
-      <div class="container">
-        <h2 class="section-title">Services</h2>
-        <p class="section-sub">Residential, commercial and farm work.</p>
-        <div class="grid">
-          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 8V5h8v3"/></svg></div><h3>Septic installation</h3><p>New systems for new homes and replacements for old ones.</p></div>
-          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Septic repair</h3><p>Diagnosis and repair when something isn't draining right.</p></div>
-          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 20l3-8h6l2 4h3"/><circle cx="9" cy="8" r="2"/></svg></div><h3>Excavating</h3><p>Digging and site work for new builds and projects.</p></div>
-          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9"/></svg></div><h3>Snow removal</h3><p>Plowing to keep your driveway or lot open all winter.</p></div>
-        </div>
-      </div>
-    </section>
+  <!-- Soil layers: the page "digs down" from the facts bar into the services -->
+  <div class="strata" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#3b2a1c" d="M0 0h1440v38c-120 14-240-10-380 4s-260 22-400 6S380 30 240 40 60 44 0 34z"/>
+      <path fill="#7a4e2d" d="M0 34c60 10 160 4 240 6s260-12 420 6 260 4 400-8 260-2 380 0v34c-140 8-260-6-400 4s-300 14-440 2S220 70 120 76 30 74 0 70z"/>
+      <path fill="#c49a62" d="M0 70c30 4 60 6 120 6s180-14 320-2 300 6 440-4 260 4 400-4 120-2 160-2v28c-90 4-200-4-320 2s-300 10-460 2-260-6-400 0S60 104 0 100z"/>
+      <path fill="#eef0ea" d="M0 100c60 4 140 6 260 0s240-8 400 0 300 6 460-2 200-2 320-2v24H0z"/>
+    </svg>
+  </div>
 
-    <section class="alt" id="area">
-      <div class="container">
-        <h2 class="section-title">Where we work</h2>
-        <p class="section-sub">Based on Bluebird Road in Eland, right off Highway 29.</p>
-        <div class="week">
-          <div class="day"><div class="d">Home base</div><div class="s">Eland</div></div>
-          <div class="day"><div class="d">Nearby</div><div class="s">Wittenberg</div></div>
-          <div class="day"><div class="d">Nearby</div><div class="s">Birnamwood</div></div>
-          <div class="day"><div class="d">Nearby</div><div class="s">Shawano County</div></div>
-          <div class="day"><div class="d">West</div><div class="s">Wausau area</div></div>
-        </div>
-        <p class="note">Sample area list. The owner would confirm exactly where they travel.</p>
+  <main>
+    <section class="services" id="services">
+      <div class="wrap">
+        <h2 class="section-head">What we do</h2>
+        <p class="section-intro">One crew, the right machines, and no handing your job off to somebody else.</p>
       </div>
-    </section>
 
-    <section class="cta-band">
-      <div class="container">
-        <h2>Building, or septic giving you trouble?</h2>
-        <p>Call to talk it through and set up a time.</p>
-        <a class="btn" href="tel:+17152532020">Call (715) 253-2020</a>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container two">
-        <div>
-          <h2 class="section-title">Contact</h2>
-          <ul class="contact-list">
-            <li><span class="k">Phone</span><a href="tel:+17152532020">(715) 253-2020</a></li>
-            <li><span class="k">Address</span><a href="https://www.google.com/maps/search/?api=1&amp;query=N7941+Bluebird+Rd+Eland+WI+54427">N7941 Bluebird Rd, Eland, WI 54427</a></li>
-            <li><span class="k">Mail</span>PO Box 349, Wittenberg, WI 54499</li>
+      <article class="service wrap">
+        <figure class="service-photo">
+          <img src="img/septic-site.jpg" alt="Excavator and dozer on a job site with concrete septic tanks waiting to go in" loading="lazy" width="1400" height="1050">
+        </figure>
+        <div class="service-text">
+          <h3>Septic systems</h3>
+          <p>New systems for new houses, replacements for old ones, and repairs when something stops draining the way it should. We do the digging and the install ourselves.</p>
+          <ul class="ticks">
+            <li>New system installation</li>
+            <li>Replacing failing systems</li>
+            <li>Diagnosis and repair</li>
           </ul>
         </div>
+      </article>
+
+      <article class="service service-flip wrap">
+        <figure class="service-photo">
+          <img src="img/excavating-aerial.jpg" alt="Aerial view of excavators and a dozer shaping a dirt job site" loading="lazy" width="1400" height="1049">
+        </figure>
+        <div class="service-text">
+          <h3>Excavating and site work</h3>
+          <p>Basements, foundations, driveways, trenches and grading. If it needs to be dug, moved or leveled before you build, we can get it ready.</p>
+          <ul class="ticks">
+            <li>Basements and foundations</li>
+            <li>Driveways and grading</li>
+            <li>Trenching for water and utilities</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="service wrap">
+        <figure class="service-photo">
+          <img src="img/snow-pines.jpg" alt="Fresh snow and pine trees at sunrise" loading="lazy" width="1400" height="933">
+        </figure>
+        <div class="service-text">
+          <h3>Snow removal</h3>
+          <p>When the ground freezes the plows come out. We keep driveways, farm yards and business lots open through a Wisconsin winter.</p>
+          <ul class="ticks">
+            <li>Driveways and farm yards</li>
+            <li>Business and church lots</li>
+            <li>Seasonal plowing</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="area" id="area">
+      <div class="wrap">
+        <h2 class="section-head">Up and down Highway 29</h2>
+        <p class="section-intro">Our yard is on Bluebird Road in Eland. From there we cover the towns along 29 and the back roads in between.</p>
+
+        <ol class="route" aria-label="Towns along Highway 29, west to east">
+          <li class="stop"><span class="dot"></span><span class="town">Wausau</span><span class="dir">West end</span></li>
+          <li class="stop"><span class="dot"></span><span class="town">Ringle</span></li>
+          <li class="stop"><span class="dot"></span><span class="town">Hatley</span></li>
+          <li class="stop stop-home"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10v11h6v-6h6v6h6V10z"/></svg></span><span class="town">Eland</span><span class="dir">Home base</span></li>
+          <li class="stop"><span class="dot"></span><span class="town">Wittenberg</span></li>
+          <li class="stop"><span class="dot"></span><span class="town">Birnamwood</span></li>
+          <li class="stop"><span class="dot"></span><span class="town">Shawano</span><span class="dir">East end</span></li>
+        </ol>
+        <div class="shield" aria-hidden="true"><span>29</span></div>
+        <p class="note">Sample service area. The owner would confirm how far they travel.</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <img class="cta-photo" src="img/farm-barn.jpg" alt="" loading="lazy" width="2000" height="1333">
+      <div class="cta-inner wrap">
+        <h2>Building this spring? Septic acting up?</h2>
+        <p>Give us a call. We'll talk it through, come look at the site, and tell you straight what it needs.</p>
+        <a class="btn btn-yellow btn-lg" href="tel:+17152532020">Call (715) 253-2020</a>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
         <div>
-          <h2 class="section-title">Office hours</h2>
+          <h2 class="section-head">Get in touch</h2>
+          <dl class="contact-list">
+            <dt>Phone</dt>
+            <dd><a href="tel:+17152532020">(715) 253-2020</a></dd>
+            <dt>Yard</dt>
+            <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=N7941+Bluebird+Rd+Eland+WI+54427">N7941 Bluebird Rd, Eland, WI 54427</a></dd>
+            <dt>Mail</dt>
+            <dd>PO Box 349, Wittenberg, WI 54499</dd>
+          </dl>
+        </div>
+        <div class="hours-card">
+          <h3>Office hours</h3>
           <table class="hours">
-            <tr><td>Monday – Friday</td><td>9 AM – 6 PM</td></tr>
-            <tr><td>Saturday – Sunday</td><td>Closed</td></tr>
+            <tr><th scope="row">Monday to Friday</th><td>9 AM to 6 PM</td></tr>
+            <tr><th scope="row">Saturday and Sunday</th><td>Closed</td></tr>
           </table>
-          <p class="note">Hours from a public directory listing. The owner would confirm.</p>
+          <p class="note">Hours from a public directory listing. The owner would confirm. Snow calls run on the weather, not the clock.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <a class="btn mobile-call" href="tel:+17152532020">Call (715) 253-2020</a>
-  <footer>
-    <div class="container">
-      <span>Hanson Sanitation &amp; Excavating · Eland, WI</span>
-      <span>Concept design, not the official website.</span>
+  <a class="btn btn-yellow mobile-call" href="tel:+17152532020">Call (715) 253-2020</a>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span class="footer-logo">Hanson</span>
+      <span>Sanitation &amp; Excavating, Eland, Wisconsin</span>
+      <span class="footer-small">Concept design, not the official website. Photos from Unsplash.</span>
     </div>
   </footer>
 </body>
