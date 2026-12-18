@@ -222,6 +222,7 @@ input[type="range"] { width: 100%; accent-color: var(--yellow); height: 34px; cu
   .call-pill { padding: .6rem; }
   .mark-big { font-size: 1.45rem; }
   .hero { min-height: 640px; }
+  .hero-photo { background-position: 62% 60%; }
   .hero-shade { background: linear-gradient(0deg, rgba(29,18,8,.95) 0%, rgba(29,18,8,.7) 55%, rgba(29,18,8,.25) 100%); }
   .hero-inner { padding: 4rem 0 4rem; }
   .hero-actions .btn { width: 100%; }
