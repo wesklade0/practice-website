@@ -36,6 +36,7 @@
       <div class="hero-wrap">
         <div class="storefront" aria-label="Illustration of the Tavern Front storefront window with gold lettering">
           <div class="awning" aria-hidden="true"></div>
+          <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="window">
             <div class="glass">
               <p class="gold-est">Est. on Vinal St.</p>
@@ -88,7 +89,7 @@
         <h2>Wittenberg <span>T</span>avern <span>F</span>ront. <br class="hide-sm">Go ahead, say it.</h2>
         <p class="wtf-sub">Regulars already call it <strong>WTF</strong>. The owners lean in, so the website does too.</p>
         <div class="wtf-box">
-          <p class="wtf-letters" aria-hidden="true"><b>W</b><b>T</b><b>F</b></p>
+          <p class="wtf-letters" id="wtf-letters" aria-hidden="true"><b>W</b><b>T</b><b>F</b></p>
           <p class="wtf-answer" id="wtf-answer" aria-live="polite">Wittenberg Tavern Front</p>
           <button class="btn btn-cream" id="wtf-btn" type="button">What else does WTF stand for?</button>
         </div>
@@ -121,6 +122,19 @@
             <figcaption>Stock photo, for the look only</figcaption>
           </figure>
           <div class="kitchen-copy">
+            <svg class="pint" viewBox="0 0 80 120" aria-hidden="true">
+              <defs>
+                <clipPath id="pint-clip"><path d="M10 8 H70 L63 112 H17 Z"/></clipPath>
+                <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c344"/><stop offset="1" stop-color="#c97a12"/></linearGradient>
+              </defs>
+              <g clip-path="url(#pint-clip)">
+                <rect class="pint-beer" x="0" y="0" width="80" height="120" fill="url(#beer)"/>
+                <rect class="pint-foam" x="0" y="0" width="80" height="16" rx="6" fill="#fffaf0"/>
+                <circle class="bub b1" cx="28" cy="108" r="2"/><circle class="bub b2" cx="44" cy="108" r="1.6"/><circle class="bub b3" cx="54" cy="108" r="2.2"/><circle class="bub b4" cx="36" cy="108" r="1.4"/>
+              </g>
+              <path d="M10 8 H70 L63 112 H17 Z" fill="none" stroke="rgba(36,26,18,.55)" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M20 16 L25 100" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
             <h2>Real bar food. <em>Done right.</em></h2>
             <p>Nothing fancy, nothing frozen-tasting. The kind of plate people go home and write reviews about. Even the seasoning gets mentioned.</p>
             <p class="pickup">Dine in, sit outside, or call ahead for <strong>curbside pickup</strong>.</p>
