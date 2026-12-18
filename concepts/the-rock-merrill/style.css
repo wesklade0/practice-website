@@ -96,10 +96,60 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--river-ice); out
 .water-points span { color: var(--stone-lt); font-size: .98rem; }
 .water-wave { z-index: 1; }
 @media (max-width: 720px) {
+  .o-row { grid-template-columns: 1fr 4.5rem; }
+  .o-row input[data-k="desc"] { grid-column: 1 / -1; }
+  .o-del { grid-column: 1 / -1; padding: .35rem; }
   .water { min-height: 0; padding: 4.5rem 0 6rem; }
   .water-shade { background: linear-gradient(0deg, rgba(18,23,27,.95) 0%, rgba(18,23,27,.75) 60%, rgba(18,23,27,.45) 100%); }
   .water-img { object-position: 60% 50%; }
 }
+
+/* Food truck */
+.truck { padding: 5.5rem 0 4.5rem; background: radial-gradient(ellipse at 20% 40%, rgba(201,119,74,.16), transparent 60%), #151a1e; border-top: 1px solid rgba(255,255,255,.06); }
+.truck[hidden] { display: none; }
+.truck-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: center; }
+.truck-art { position: relative; }
+.truck-svg { width: 100%; height: auto; overflow: visible; }
+.truck-body { animation: idle 1.4s ease-in-out infinite; }
+@keyframes idle { 50% { transform: translateY(1.5px); } }
+.steam path { fill: none; stroke: #eef0ec; stroke-width: 3; stroke-linecap: round; opacity: 0; animation: steam 2.6s ease-in-out infinite; }
+.steam path:nth-child(2) { animation-delay: .8s; } .steam path:nth-child(3) { animation-delay: 1.6s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(10px); } 40% { opacity: .55; } 100% { opacity: 0; transform: translateY(-14px); } }
+.truck-badge { position: absolute; top: 0; right: 4%; padding: .35rem .9rem; background: var(--rust); color: #fff; font-family: var(--display); font-weight: 900; font-size: 1.2rem; letter-spacing: .06em; text-transform: uppercase; border-radius: 3px; transform: rotate(6deg); box-shadow: 0 6px 18px rgba(0,0,0,.35); animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: rotate(6deg) scale(1.06); } }
+.truck-copy h2 span { color: var(--rust); }
+.truck-name { margin: 1rem 0 .2rem; font-family: var(--accent); font-style: italic; font-size: 1.5rem; color: var(--river-ice); }
+.truck-when { margin: 0; font-weight: 600; }
+.truck-note { margin: .3rem 0 1.3rem; color: var(--stone-lt); }
+.truck-menu { list-style: none; margin: 0 0 1.3rem; padding: 1.2rem 1.4rem; background: var(--slate-2); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; display: grid; gap: .85rem; }
+.tm-top { display: flex; align-items: baseline; gap: .5rem; }
+.tm-top b { font-family: var(--display); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; letter-spacing: .03em; }
+.tm-dots { flex: 1; border-bottom: 2px dotted rgba(255,255,255,.2); transform: translateY(-4px); }
+.tm-price { font-family: var(--display); font-weight: 900; font-size: 1.3rem; color: var(--river-ice); }
+.truck-menu small { color: var(--stone-lt); font-size: .92rem; }
+.owner-btn { margin-top: .4rem; font-size: 1rem; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--river-ice); font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* Owner demo panel */
+.owner { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem; background: rgba(10,13,16,.72); backdrop-filter: blur(4px); }
+.owner[hidden] { display: none; }
+.owner-panel { width: min(560px, 100%); max-height: 92vh; overflow: auto; padding: 1.5rem; background: var(--chalk); color: var(--slate); border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.owner-head { display: flex; justify-content: space-between; align-items: center; }
+.owner-head h3 { margin: 0; font-family: var(--display); font-weight: 900; font-size: 1.8rem; text-transform: uppercase; }
+.owner-head small { font-family: var(--body); font-size: .8rem; font-weight: 600; letter-spacing: .08em; color: var(--river-deep); margin-left: .4rem; }
+.owner-x { background: none; border: 0; font-size: 2rem; line-height: 1; cursor: pointer; color: var(--slate); }
+.owner-demo { font-size: .85rem; background: #fff3e9; border-left: 4px solid var(--rust); padding: .6rem .8rem; margin: .8rem 0 1rem; }
+.switch { display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; margin-bottom: 1rem; background: #fff; border-radius: 6px; font-weight: 600; cursor: pointer; }
+.switch input { width: 1.4rem; height: 1.4rem; accent-color: var(--river-deep); }
+.field { display: grid; gap: .25rem; margin-bottom: .7rem; font-size: .85rem; font-weight: 600; }
+.field input, .o-row input { font: inherit; font-weight: 400; font-size: .95rem; padding: .5rem .6rem; border: 1px solid #c9ced0; border-radius: 4px; background: #fff; color: var(--slate); min-width: 0; }
+.owner-sub { margin: 1rem 0 .4rem; font-weight: 700; text-transform: uppercase; font-size: .8rem; letter-spacing: .1em; }
+.o-menu { display: grid; gap: .5rem; }
+.o-row { display: grid; grid-template-columns: 1.3fr .45fr 2fr auto; gap: .4rem; }
+.o-del { background: none; border: 1px solid #d9a58a; color: #a2512a; border-radius: 4px; font-size: .8rem; cursor: pointer; padding: 0 .5rem; }
+.o-add { margin-top: .6rem; background: none; border: 2px dashed var(--stone); border-radius: 4px; padding: .5rem; width: 100%; font: inherit; font-weight: 600; cursor: pointer; color: var(--slate); }
+.owner-actions { display: flex; gap: .6rem; margin-top: 1.2rem; flex-wrap: wrap; }
+.owner-actions .btn-ghost { color: var(--slate); }
 
 /* Section heads */
 .eyebrow { margin: 0 0 .4rem; font-weight: 600; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; color: var(--river-ice); }
@@ -173,6 +223,8 @@ address { font-style: normal; font-size: 1.2rem; line-height: 1.5; }
 .no-js .reveal { opacity: 1; transform: none; }
 
 @media (max-width: 900px) {
+  .truck-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .truck-art { max-width: 26rem; }
   .why-grid { grid-template-columns: 1fr; max-width: 34rem; margin: 0 auto; }
   .visit { grid-template-columns: 1fr; }
   .visit-photo { min-height: 18rem; }
@@ -207,3 +259,7 @@ address { font-style: normal; font-size: 1.2rem; line-height: 1.5; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+.top nav a[hidden] { display: none; }
+.owner-btn { background: transparent; color: var(--chalk); cursor: pointer; }
+.owner-actions .btn { cursor: pointer; }
+.owner-actions .btn-ghost { background: transparent; }

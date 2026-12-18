@@ -24,6 +24,7 @@
     <nav aria-label="Main">
       <a href="#week">This week</a>
       <a href="#water">On the river</a>
+      <a href="#truck" data-truck-link hidden>Food truck</a>
       <a href="#why">The bar</a>
       <a href="#visit">Find us</a>
       <a class="btn btn-river" href="tel:+17155368560">Call (715) 536-8560</a>
@@ -81,6 +82,62 @@
         <path class="river-b" d="M0 62 C 240 30, 480 95, 720 62 S 1200 30, 1440 62 V90 H0Z"/>
       </svg>
     </section>
+
+    <section class="truck" id="truck" hidden>
+      <div class="wrap truck-grid">
+        <div class="truck-art reveal" aria-hidden="true">
+          <svg viewBox="0 0 320 190" class="truck-svg">
+            <g class="truck-body">
+              <rect x="20" y="40" width="200" height="105" rx="10" fill="#4c94c2"/>
+              <rect x="20" y="40" width="200" height="22" rx="10" fill="#2d6a93"/>
+              <rect x="50" y="72" width="120" height="44" rx="4" fill="#1b2126"/>
+              <path d="M44 72 h132 l-10 -14 h-112z" fill="#c9774a"/>
+              <path d="M44 58 h132 v6 h-132z" fill="#eef0ec" opacity=".85"/>
+              <rect x="62" y="96" width="96" height="10" rx="2" fill="#eef0ec" opacity=".9"/>
+              <path d="M220 70 h48 l30 32 v43 h-78z" fill="#2d6a93"/>
+              <path d="M230 78 h34 l22 24 h-56z" fill="#a9d3ec"/>
+              <rect x="14" y="140" width="292" height="12" rx="4" fill="#252d33"/>
+              <rect x="290" y="128" width="16" height="8" rx="2" fill="#f5d27a"/>
+            </g>
+            <g class="wheel"><circle cx="75" cy="155" r="20" fill="#1b2126"/><circle cx="75" cy="155" r="8" fill="#c9ced0"/></g>
+            <g class="wheel"><circle cx="250" cy="155" r="20" fill="#1b2126"/><circle cx="250" cy="155" r="8" fill="#c9ced0"/></g>
+            <g class="steam"><path d="M90 30 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M110 32 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M130 30 q8 -10 0 -20 q-8 -10 0 -20"/></g>
+          </svg>
+          <span class="truck-badge">Here today</span>
+        </div>
+        <div class="truck-copy reveal">
+          <p class="eyebrow">Out front at The Rock</p>
+          <h2>The food<br><span>truck's here.</span></h2>
+          <p class="truck-name" id="truck-name"></p>
+          <p class="truck-when" id="truck-when"></p>
+          <p class="truck-note" id="truck-note"></p>
+          <ul class="truck-menu" id="truck-menu"></ul>
+          <p class="note"><span class="tag">Sample menu</span> The owner turns this section on when the truck is here, off when it's gone, and changes the menu any time.</p>
+          <button class="btn btn-ghost owner-btn" type="button" data-owner-open>Owner: edit the food truck</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="owner" id="owner" hidden>
+      <div class="owner-panel" role="dialog" aria-modal="true" aria-labelledby="owner-title">
+        <div class="owner-head">
+          <h3 id="owner-title">Food truck <small>owner page</small></h3>
+          <button class="owner-x" type="button" data-owner-close aria-label="Close">&times;</button>
+        </div>
+        <p class="owner-demo">Demo: on the real site this would be a private page only the owner can open from their phone. Changes here are only saved in this browser.</p>
+        <label class="switch"><input type="checkbox" id="o-here"> <span>The food truck is here</span></label>
+        <label class="field">Truck name<input type="text" id="o-name"></label>
+        <label class="field">When<input type="text" id="o-when"></label>
+        <label class="field">Note<input type="text" id="o-note"></label>
+        <p class="owner-sub">Menu</p>
+        <div id="o-menu" class="o-menu"></div>
+        <button class="o-add" type="button" id="o-add">+ Add a menu item</button>
+        <div class="owner-actions">
+          <button class="btn btn-river" type="button" id="o-save">Save</button>
+          <button class="btn btn-ghost" type="button" id="o-reset">Reset to sample</button>
+        </div>
+      </div>
+    </div>
 
     <section class="week" id="week">
       <div class="wrap">
@@ -175,9 +232,10 @@
       <div>
         <p class="foot-brand">The Rock</p>
         <p>N2737 WI-107, Merrill, WI 54452 &middot; (715) 536-8560</p>
+        <p><button class="link-btn" type="button" data-owner-open>Owner: food truck on/off (demo)</button></p>
       </div>
       <div class="foot-note">
-        <p><strong>Concept design, not their official site.</strong> Made as a sample for The Rock, LLC. Name, address, phone and rating come from public listings. Events, hours and the tap list are placeholders.</p>
+        <p><strong>Concept design, not their official site.</strong> Made as a sample for The Rock, LLC. Name, address, phone and rating come from public listings. Events, hours, the tap list and the food truck menu are placeholders.</p>
         <p>Photos: Peter Robbins, Ethan Walsweer, Brandon Morgan, engin akyurt and Barnabas Piper on <a href="https://unsplash.com">Unsplash</a> (stock, not photos of The Rock).</p>
       </div>
     </div>
@@ -188,6 +246,8 @@
     <strong>(715) 536-8560</strong>
   </a>
 
+  <script src="food-truck.js"></script>
+  <script src="truck.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
