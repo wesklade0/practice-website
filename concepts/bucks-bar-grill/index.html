@@ -6,107 +6,152 @@
   <!-- CONCEPT ONLY: keep search engines from listing this page -->
   <meta name="robots" content="noindex, nofollow">
   <title>Concept: Buck's Bar &amp; Grill | Pulaski, WI</title>
-  <link rel="stylesheet" href="../concept.css">
-  <style>
-    :root { --brand: #5a1f1a; --brand-dark: #2e0f0c; --accent: #f0a830; --accent-ink: #2b1700; --paper: #fbf6ee; }
-  </style>
+  <meta name="description" content="Burgers, wings, Friday fish fry and Sunday broasted chicken on Highway 32 in Pulaski, Wisconsin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1785765991779-4003970f84a6?fm=jpg&q=70&w=2000&auto=format&fit=crop">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="demo-ribbon"><strong>Concept design.</strong> This is a sample made to show Buck's Bar &amp; Grill what a website could look like. It is not their official site. Details come from public listings.</div>
+  <div class="demo-ribbon"><strong>Concept design.</strong> A sample made to show Buck's Bar &amp; Grill what a website could look like. Not their official site. Details come from public listings; photos are stock from Unsplash.</div>
 
-  <header class="site-header">
-    <div class="container nav">
-      <a class="logo" href="#top">Buck's <span>Bar &amp; Grill</span></a>
-      <nav>
-        <a href="#specials">Weekly specials</a>
-        <a href="#visit">Visit</a>
-        <a class="btn" href="tel:+19208222023">Call for take-out</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Buck's Bar and Grill, home">
+      <span class="brand-name">Buck's</span>
+      <span class="brand-sub">Bar &amp; Grill</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#specials">Specials</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Hours &amp; directions</a>
+      <a class="btn btn-amber" href="tel:+19208222023">Call (920) 822-2023</a>
+    </nav>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Highway 32 · Pulaski, Wisconsin</p>
-        <h1>Everything you love about a small town bar, with big town fun.</h1>
-        <p class="lead">Burgers, wings, Friday fish fry and Sunday broasted chicken, right on Highway 32 just off 29.</p>
+      <img class="hero-img" src="https://images.unsplash.com/photo-1785765991779-4003970f84a6?fm=jpg&q=70&w=2000&auto=format&fit=crop" alt="Row of beer taps glowing along a dark wooden bar">
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <p class="neon" aria-hidden="true">Open</p>
+
+      <div class="hero-copy">
+        <div class="shield" aria-label="Wisconsin State Highway 32">
+          <span class="shield-state">Wisconsin</span>
+          <span class="shield-num">32</span>
+        </div>
+        <h1>Small town bar.<br>Big town fun.</h1>
+        <p class="hero-lead">Cold taps, $1 burgers on Tuesday, a Friday fish fry worth the drive, and broasted chicken every Sunday. Right on Highway 32 in Pulaski, just off 29.</p>
         <div class="hero-actions">
-          <a class="btn" href="#specials">See this week's specials</a>
-          <a class="btn ghost" href="tel:+19208222023">(920) 822-2023</a>
+          <a class="btn btn-amber" href="#specials">See this week's specials</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=2977+State+Hwy+32+Pulaski+WI+54162">Get directions</a>
         </div>
-        <div class="trust">
-          <span><b>4.7★</b> from 320 Google reviews</span>
-          <span><b>98%</b> recommend on Facebook</span>
-          <span><b>Dine-in</b> &amp; curbside pickup</span>
+      </div>
+
+      <ul class="proof" aria-label="What people say">
+        <li><b>4.7</b> stars from 320 Google reviews</li>
+        <li><b>98%</b> recommend on Facebook</li>
+        <li><b>Dine in</b> or curbside pickup</li>
+      </ul>
+    </section>
+
+    <section class="specials" id="specials">
+      <div class="specials-inner">
+        <div class="specials-text">
+          <h2>What's on the board this week</h2>
+          <p>Same deals every week, so you can plan your night around them. When something changes, the owner updates this board from a phone in about a minute.</p>
+          <a class="btn btn-amber" href="tel:+19208222023">Call ahead for take-out</a>
         </div>
+
+        <figure class="letterboard" aria-label="Weekly specials board">
+          <div class="board">
+            <div class="row"><span class="day">Tue</span><span class="deal">$1 burgers</span></div>
+            <div class="row sub"><span class="day"></span><span class="deal">$1.25 w/ cheese</span></div>
+            <div class="row"><span class="day">Wed</span><span class="deal">Wing night</span></div>
+            <div class="row"><span class="day">Thu</span><span class="deal">Tacos + nachos</span></div>
+            <div class="row"><span class="day">Fri</span><span class="deal">Fish fry</span></div>
+            <div class="row sub"><span class="day"></span><span class="deal">Lunch + dinner</span></div>
+            <div class="row"><span class="day">Sun</span><span class="deal">Broasted chicken</span></div>
+          </div>
+          <figcaption>Prices from Buck's public posts. The owner would confirm before launch.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="specials">
-      <div class="container">
-        <h2 class="section-title">Weekly specials</h2>
-        <p class="section-sub">The owner could update these from a phone in a minute, no web person needed.</p>
-        <div class="week">
-          <div class="day"><div class="d">Tuesday</div><div class="s">$1 hamburgers</div><p class="note">$1.25 cheeseburgers</p></div>
-          <div class="day"><div class="d">Wednesday</div><div class="s">Wing night</div><p class="note">Discounted wings</p></div>
-          <div class="day"><div class="d">Thursday</div><div class="s">Tacos &amp; nachos</div><p class="note">Loaded nachos</p></div>
-          <div class="day"><div class="d">Friday</div><div class="s">Fish fry</div><p class="note">Lunch and dinner</p></div>
-          <div class="day"><div class="d">Sunday</div><div class="s">Broasted chicken</div><p class="note">Bring the family</p></div>
+    <section class="menu" id="menu">
+      <div class="menu-photo">
+        <img src="https://images.unsplash.com/photo-1761315413892-e657595928ed?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Tall burger with fries and a dark beer" loading="lazy">
+      </div>
+      <div class="menu-body">
+        <h2>The menu</h2>
+        <p class="menu-intro">Bar food done right. On the finished site every item and price goes here as real text, so it reads clearly on a phone and shows up when someone searches "fish fry near Pulaski."</p>
+
+        <div class="menu-groups">
+          <div class="mg">
+            <h3>Burgers</h3>
+            <p>Classic bar burgers with fries on the side.</p>
+          </div>
+          <div class="mg">
+            <h3>Wings &amp; baskets</h3>
+            <p>Wings, appetizers and baskets to share at the table.</p>
+          </div>
+          <div class="mg">
+            <h3>Lunch plates</h3>
+            <p>Weekdays 11 AM to 2 PM. Quick enough for a work lunch.</p>
+          </div>
+          <div class="mg">
+            <h3>Behind the bar</h3>
+            <p>Cold beer on tap and a full bar.</p>
+          </div>
         </div>
+        <p class="menu-note">Item descriptions are placeholders until the owner sends the real menu.</p>
+      </div>
+      <div class="menu-photo small">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?fm=jpg&q=70&w=1000&auto=format&fit=crop" alt="Table spread with wings, nachos, a burger and drinks" loading="lazy">
       </div>
     </section>
 
-    <section class="alt" id="menu">
-      <div class="container">
-        <h2 class="section-title">Menu</h2>
-        <p class="section-sub">On the real site, the full menu goes here as text (not a blurry photo) so it reads well on phones and shows up when people search “fish fry Pulaski”.</p>
-        <div class="grid">
-          <div class="card"><h3>Burgers</h3><p>Menu items and prices from the owner.</p></div>
-          <div class="card"><h3>Wings &amp; apps</h3><p>Menu items and prices from the owner.</p></div>
-          <div class="card"><h3>Lunch plates</h3><p>Served weekdays 11 AM – 2 PM.</p></div>
-          <div class="card"><h3>Friday fish fry</h3><p>Menu items and prices from the owner.</p></div>
-        </div>
+    <section class="fishfry">
+      <img class="ff-img" src="https://images.unsplash.com/photo-1611599538235-128e54f1250f?fm=jpg&q=70&w=2000&auto=format&fit=crop" alt="Two pieces of beer-battered fish with fries and tartar sauce in a checkered basket" loading="lazy">
+      <div class="ff-shade" aria-hidden="true"></div>
+      <div class="ff-copy">
+        <p class="ff-script">Friday fish fry</p>
+        <h2>Lunch and dinner, dine in or to go.</h2>
+        <p>Call ahead and it'll be boxed up and waiting at the curb.</p>
+        <a class="btn btn-amber" href="tel:+19208222023">Call (920) 822-2023</a>
       </div>
     </section>
 
-    <section class="cta-band">
-      <div class="container">
-        <h2>Fish fry to go?</h2>
-        <p>Call ahead and we'll have it ready for curbside pickup.</p>
-        <a class="btn" href="tel:+19208222023">Call (920) 822-2023</a>
-      </div>
-    </section>
-
-    <section id="visit">
-      <div class="container two">
-        <div>
-          <h2 class="section-title">Find us</h2>
-          <ul class="contact-list">
-            <li><span class="k">Address</span><a href="https://www.google.com/maps/search/?api=1&amp;query=2977+State+Hwy+32+Pulaski+WI+54162">2977 State Hwy 32, Pulaski, WI 54162</a></li>
-            <li><span class="k">Phone</span><a href="tel:+19208222023">(920) 822-2023</a></li>
-            <li><span class="k">Facebook</span><a href="https://www.facebook.com/Bucksbarpulaski/">Buck's Bar &amp; Grill on Facebook</a></li>
-          </ul>
+    <section class="visit" id="visit">
+      <div class="visit-inner">
+        <div class="visit-where">
+          <h2>Find us on 32</h2>
+          <p class="addr">2977 State Hwy 32<br>Pulaski, WI 54162</p>
+          <p>Coming from Green Bay or Shawano on 29, take the Highway 32 exit and head into Pulaski.</p>
+          <div class="visit-actions">
+            <a class="btn btn-amber" href="https://www.google.com/maps/search/?api=1&amp;query=2977+State+Hwy+32+Pulaski+WI+54162">Open in Google Maps</a>
+            <a class="btn btn-line" href="https://www.facebook.com/Bucksbarpulaski/">Facebook page</a>
+          </div>
         </div>
-        <div>
-          <h2 class="section-title">Hours</h2>
-          <table class="hours">
-            <tr><td>Kitchen</td><td>Owner's hours here</td></tr>
-            <tr><td>Bar</td><td>Owner's hours here</td></tr>
-            <tr><td>Lunch plates</td><td>11 AM – 2 PM</td></tr>
-          </table>
-          <p class="note">Placeholder. The owner would fill in the real hours.</p>
+        <div class="visit-hours">
+          <h2>Hours</h2>
+          <dl>
+            <div><dt>Kitchen</dt><dd>Owner's hours here</dd></div>
+            <div><dt>Bar</dt><dd>Owner's hours here</dd></div>
+            <div><dt>Lunch plates</dt><dd>Mon to Fri, 11 AM to 2 PM</dd></div>
+          </dl>
+          <p class="hours-note">Placeholders. The owner fills in the real hours.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <a class="btn mobile-call" href="tel:+19208222023">Call for take-out</a>
-  <footer>
-    <div class="container">
-      <span>Buck's Bar &amp; Grill · Pulaski, WI</span>
-      <span>Concept design, not the official website.</span>
-    </div>
+  <a class="btn btn-amber mobile-call" href="tel:+19208222023">Call for take-out</a>
+
+  <footer class="foot">
+    <p>Buck's Bar &amp; Grill, Pulaski, Wisconsin</p>
+    <p>Concept design, not the official website. Photos: Unsplash (Haberdoedas, Diego Arenas de Rodrigo, Tim Toomey, Davey Gravy).</p>
   </footer>
 </body>
 </html>
