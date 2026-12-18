@@ -123,7 +123,7 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
 }
 .glass {
   position: relative; overflow: hidden; border-radius: 2px; text-align: center;
-  padding: 3.6rem 1.5rem 3rem; min-height: 360px;
+  padding: 6.4rem 1.5rem 3rem; min-height: 390px;
   background:
     radial-gradient(ellipse at 50% 120%, rgba(255,190,90,.55), transparent 60%),
     radial-gradient(circle at 20% 85%, rgba(255,200,110,.35), transparent 30%),
@@ -373,4 +373,151 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
   }
   .callbar a { text-align: center; padding: .95rem; font-weight: 700; text-decoration: none; color: var(--cream); }
   .callbar .callbar-call { background: var(--red); color: #fff; }
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+/* Hero: awning rolls down, window lights flicker on, sign drops in */
+.awning { transform-origin: 50% 0; animation: unroll .7s cubic-bezier(.2,.9,.3,1.2) .15s both; }
+@keyframes unroll { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.glass::after {
+  content: ""; position: absolute; inset: 0; background: #070b08; pointer-events: none; z-index: 1;
+  animation: lights-on 1.6s steps(1, end) .5s both;
+}
+@keyframes lights-on {
+  0% { opacity: 1; } 18% { opacity: .35; } 26% { opacity: .9; } 38% { opacity: .2; }
+  46% { opacity: .7; } 58% { opacity: 0; } 64% { opacity: .4; } 72%, 100% { opacity: 0; }
+}
+
+/* Gold leaf shine sweeping across the lettering */
+.gold-name span {
+  background:
+    linear-gradient(105deg, transparent 40%, rgba(255,255,255,.95) 50%, transparent 60%) 160% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, #fff3c9 0%, #f1c86b 38%, #b17a22 52%, #f4cf78 70%, #fff0bf 100%);
+  -webkit-background-clip: text; background-clip: text;
+  animation: shine 6s ease-in-out 2.2s infinite;
+}
+.gold-name span:last-child { animation-delay: 2.45s; }
+@keyframes shine { 0% { background-position: 160% 0, 0 0; } 30%, 100% { background-position: -60% 0, 0 0; } }
+
+/* String of bulbs under the awning, twinkling */
+.bulbs {
+  position: absolute; top: 52px; left: 2%; right: 2%; z-index: 3; height: 26px; display: flex; justify-content: space-between;
+  pointer-events: none;
+}
+.bulbs::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px;
+  border-bottom: 2px solid rgba(30,18,8,.8); border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.bulbs i {
+  position: relative; width: 9px; height: 13px; margin-top: 8px; border-radius: 50% 50% 45% 45%;
+  background: #ffd98a; box-shadow: 0 0 6px 2px rgba(255,200,90,.85), 0 0 18px 4px rgba(255,170,60,.35);
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.bulbs i:nth-child(odd) { margin-top: 11px; }
+.bulbs i:nth-child(1) { animation-delay: .1s; } .bulbs i:nth-child(2) { animation-delay: 1.3s; }
+.bulbs i:nth-child(3) { animation-delay: .7s; } .bulbs i:nth-child(4) { animation-delay: 2s; }
+.bulbs i:nth-child(5) { animation-delay: .4s; } .bulbs i:nth-child(6) { animation-delay: 1.7s; }
+.bulbs i:nth-child(7) { animation-delay: .9s; } .bulbs i:nth-child(8) { animation-delay: 2.3s; }
+.bulbs i:nth-child(9) { animation-delay: 1.1s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; box-shadow: 0 0 3px 1px rgba(255,200,90,.6); } }
+
+.door-sign { animation: sign-drop .9s cubic-bezier(.3,1.5,.5,1) 1.6s both; }
+@keyframes sign-drop { from { translate: 0 -140px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+
+/* Hero copy rises in line by line */
+.hero-copy > * { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+.hero-copy > :nth-child(1) { animation-delay: .3s; }
+.hero-copy > :nth-child(2) { animation-delay: .45s; }
+.hero-copy > :nth-child(3) { animation-delay: .6s; }
+.hero-copy > :nth-child(4) { animation-delay: .75s; }
+.hero-copy > :nth-child(5) { animation-delay: .9s; }
+.hero-copy > :nth-child(6) { animation-delay: 1.05s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Plaid strips slowly roll by */
+.plaid-strip { animation: plaid 14s linear infinite; }
+@keyframes plaid { to { background-position: 280px 0, 280px 0; } }
+
+/* Buttons: a little wiggle on hover for the red ones */
+.btn-red:hover { animation: nudge .4s ease; }
+@keyframes nudge { 30% { transform: translateY(-2px) rotate(-1.5deg); } 60% { transform: translateY(-2px) rotate(1.5deg); } 100% { transform: translateY(-2px); } }
+
+/* WTF tiles flip when the answer changes */
+.wtf-letters { perspective: 500px; }
+.wtf-letters b { transition: transform .1s; }
+.wtf-letters.flipping b { animation: tile 0.6s cubic-bezier(.3,1.4,.5,1) both; }
+.wtf-letters.flipping b:nth-child(2) { animation-delay: .09s; }
+.wtf-letters.flipping b:nth-child(3) { animation-delay: .18s; }
+@keyframes tile { 0% { transform: rotateX(0); } 50% { transform: rotateX(-180deg) scale(1.08); background: var(--gold-hi); } 100% { transform: rotateX(-360deg); } }
+.wtf-letters b:hover { transform: translateY(-4px) rotate(-3deg); }
+
+/* Chalkboard: each line gets "written" in */
+.chalk-list li { clip-path: inset(0 100% 0 0); transition: clip-path .7s cubic-bezier(.6,.1,.3,1); }
+.chalk.in .chalk-list li { clip-path: inset(0 0 0 0); }
+.chalk-head { opacity: 0; transition: opacity .8s ease .1s; }
+.chalk.in .chalk-head { opacity: 1; }
+.chalk-list li:hover .dish { color: var(--gold-hi); }
+
+/* Polaroid tips into place */
+.polaroid.reveal { rotate: -10deg; translate: 0 40px; }
+.polaroid.reveal.in { rotate: 0deg; translate: 0 0; transition: opacity .7s ease .25s, translate .9s cubic-bezier(.3,1.4,.5,1) .25s, rotate .9s cubic-bezier(.3,1.4,.5,1) .25s; }
+
+/* Pint glass fills up, then bubbles rise */
+.kitchen-copy { position: relative; }
+.pint { position: absolute; right: 1.2rem; top: -2.6rem; width: 64px; height: 96px; filter: drop-shadow(0 6px 8px rgba(50,22,4,.35)); }
+.pint-beer { transform: translateY(100%); transition: transform 1.8s cubic-bezier(.4,0,.2,1) .4s; }
+.pint-foam { transform: translateY(112px); transition: transform 1.8s cubic-bezier(.4,0,.2,1) .4s; }
+.kitchen-side.in .pint-beer { transform: translateY(16px); }
+.kitchen-side.in .pint-foam { transform: translateY(6px); }
+.bub { fill: rgba(255,255,255,.75); opacity: 0; }
+.kitchen-side.in .bub { animation: bubble 2.4s ease-in infinite 2.2s; }
+.kitchen-side.in .b2 { animation-delay: 2.8s; } .kitchen-side.in .b3 { animation-delay: 3.3s; } .kitchen-side.in .b4 { animation-delay: 3.9s; }
+@keyframes bubble { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .9; } 100% { opacity: 0; transform: translateY(-86px); } }
+.pint:hover { animation: cheers .6s ease; }
+@keyframes cheers { 30% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } }
+
+/* Corkboard: flyers get pinned up one at a time */
+.flyer.reveal { translate: 0 -70px; rotate: 14deg; }
+.flyer.reveal.in { translate: 0 0; rotate: 0deg; transition: opacity .35s ease, translate .75s cubic-bezier(.3,1.5,.5,1), rotate .75s cubic-bezier(.3,1.5,.5,1); }
+.flyer .pin { transform: scale(0); transition: transform .4s cubic-bezier(.3,2,.5,1); }
+.flyer.in .pin { transform: scale(1); transition-delay: inherit; }
+.flyer:hover { animation: flutter .7s ease; }
+@keyframes flutter { 25% { rotate: 2deg; } 50% { rotate: -1.5deg; } 75% { rotate: 1deg; } }
+
+/* Out back: lights glow and breathe */
+.yard-img { animation: breathe 5s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { filter: brightness(1) saturate(1); } 50% { filter: brightness(1.18) saturate(1.15); } }
+.ticks li { opacity: 0; translate: -16px 0; transition: opacity .5s ease, translate .5s ease; }
+.yard-inner.in .ticks li { opacity: 1; translate: 0 0; }
+.yard-inner.in .ticks li:nth-child(2) { transition-delay: .15s; }
+.yard-inner.in .ticks li:nth-child(3) { transition-delay: .3s; }
+
+/* Reviews: big quote marks swing in */
+.quote.in::before { animation: swing-in .8s cubic-bezier(.3,1.6,.5,1) .3s both; }
+@keyframes swing-in { from { transform: rotate(-30deg) scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.quote { transition: opacity .7s ease, translate .7s ease, box-shadow .25s ease; }
+.quote:hover { box-shadow: 0 16px 34px rgba(36,26,18,.18); translate: 0 -4px; }
+
+/* Hours: highlighter swipe across today */
+.hours tr.today { background: linear-gradient(90deg, #ffe9a3, #ffe9a3) no-repeat 0 0 / 0% 100%; outline: 0; }
+.hours-card.in tr.today { background-size: 100% 100%; transition: background-size .9s cubic-bezier(.6,.1,.3,1) .6s; }
+.hours-sign { display: inline-block; float: right; transform-origin: 100% 50%; }
+.hours-card.in .hours-sign { animation: wave 1.2s ease 1.4s both; }
+@keyframes wave { 0% { opacity: 0; transform: rotate(-8deg) translateY(8px); } 60% { opacity: 1; transform: rotate(3deg); } 100% { opacity: 1; transform: none; } }
+.hours-card::after { content: ""; display: block; clear: both; }
+
+/* Respect people who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .chalk-list li { clip-path: none; }
+  .chalk-head, .ticks li { opacity: 1; translate: none; }
+  .flyer.reveal, .polaroid.reveal { translate: none; rotate: 0deg; }
+  .flyer .pin { transform: none; }
+  .pint-beer { transform: translateY(16px); } .pint-foam { transform: translateY(6px); }
+  .hours tr.today { background-size: 100% 100%; }
+  .glass::after { display: none; }
 }

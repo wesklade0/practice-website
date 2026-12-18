@@ -97,13 +97,41 @@
   ];
   var i = 0;
   var ans = document.getElementById("wtf-answer");
+  var tiles = document.getElementById("wtf-letters");
   document.getElementById("wtf-btn").addEventListener("click", function () {
     i = (i + 1) % answers.length;
+    tiles.classList.remove("flipping");
+    void tiles.offsetWidth;
+    tiles.classList.add("flipping");
     ans.classList.remove("flip");
     void ans.offsetWidth;
     ans.textContent = answers[i];
     ans.classList.add("flip");
   });
+
+  // Rating counts up when the page loads
+  var num = document.querySelector(".rating-num");
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (num && !calm) {
+    var target = 4.6, t0 = null;
+    num.textContent = "0.0";
+    setTimeout(function () {
+      requestAnimationFrame(function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / 1200, 1), e = 1 - Math.pow(1 - p, 3);
+        num.textContent = (target * e).toFixed(1);
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }, 1100);
+  }
+
+  // Stagger groups so they come in one after another
+  function stagger(sel, step) {
+    document.querySelectorAll(sel).forEach(function (el, n) { el.style.transitionDelay = (n * step) + "ms"; });
+  }
+  stagger(".flyers .flyer", 120);
+  stagger(".quotes .quote", 140);
+  stagger(".chalk-list li", 110);
 
   // Scroll reveals
   var items = document.querySelectorAll(".reveal");
@@ -112,7 +140,11 @@
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          var el = e.target;
+          el.classList.add("in"); io.unobserve(el);
+          setTimeout(function () { el.style.transitionDelay = ""; }, 1800);
+        }
       });
     }, { threshold: 0.12 });
     items.forEach(function (el) { io.observe(el); });
