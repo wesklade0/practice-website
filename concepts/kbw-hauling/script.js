@@ -39,8 +39,8 @@
   }
   function stopSnow() { if (raf) cancelAnimationFrame(raf); raf = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
   window.addEventListener("resize", function () { if (raf) sizeCanvas(); });
-  var m = new Date().getMonth();
-  setSeason(m >= 10 || m <= 2 ? "snow" : "dirt");
+  // Digging and hauling is the main show all year; snow season is an optional switch.
+  setSeason("dirt");
 
   /* ---------- Reveal on scroll ---------- */
   var io = new IntersectionObserver(function (entries) {

@@ -218,54 +218,6 @@
       </div>
     </section>
 
-    <!-- SNOW PLAN -->
-    <section class="section snowplan" id="snowplan">
-      <div class="wrap snow-grid">
-        <div class="reveal">
-          <p class="kicker">Winter route</p>
-          <h2>Pick when we show up.</h2>
-          <p>Automatic plowing starts when snowfall hits the trigger you choose. Pricing depends on property size, how much falls, and what you need cleared. Seasonal agreements or one-time visits when there's room on the route.</p>
-        </div>
-        <form class="plan-box reveal" id="planForm" onsubmit="return false">
-          <fieldset>
-            <legend>Plow me out after</legend>
-            <div class="trig">
-              <label><input type="radio" name="trig" value="1 inch"><span>1&Prime;</span></label>
-              <label><input type="radio" name="trig" value="2 inches" checked><span>2&Prime;</span></label>
-              <label><input type="radio" name="trig" value="3 inches"><span>3&Prime;</span></label>
-              <label><input type="radio" name="trig" value="4 inches"><span>4&Prime;</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Property</legend>
-            <div class="chips">
-              <label><input type="radio" name="prop" value="Home driveway" checked><span>Home driveway</span></label>
-              <label><input type="radio" name="prop" value="Business lot"><span>Business lot</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Add-ons</legend>
-            <div class="chips">
-              <label><input type="checkbox" name="add" value="sidewalks"><span>Sidewalks</span></label>
-              <label><input type="checkbox" name="add" value="hand-shoveled steps"><span>Steps</span></label>
-              <label><input type="checkbox" name="add" value="end-of-driveway plow ridge"><span>Plow ridge</span></label>
-              <label><input type="checkbox" name="add" value="ice melt"><span>Ice melt</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>How often</legend>
-            <div class="chips">
-              <label><input type="radio" name="freq" value="a seasonal agreement" checked><span>All season</span></label>
-              <label><input type="radio" name="freq" value="a one-time visit"><span>One time</span></label>
-            </div>
-          </fieldset>
-          <div class="snow-gauge" aria-hidden="true"><div class="snow-level"></div><span class="gauge-txt">2&Prime;</span></div>
-          <p class="plan-summary" id="planSummary" aria-live="polite"></p>
-          <a class="btn btn-orange btn-wide" id="planSend" href="#">Ask about a spot on the route</a>
-        </form>
-      </div>
-    </section>
-
     <!-- GALLERY -->
     <section class="section gallery" id="gallery">
       <div class="wrap">
@@ -410,6 +362,54 @@
         <ul class="towns reveal">
           <li>Wausau</li><li>Schofield</li><li>Weston</li><li>Rothschild</li><li>Rib Mountain</li><li>Mosinee</li><li>&amp; surrounding Central Wisconsin</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- SNOW PLAN -->
+    <section class="section snowplan" id="snowplan">
+      <div class="wrap snow-grid">
+        <div class="reveal">
+          <p class="kicker">Winter route</p>
+          <h2>Pick when we show up.</h2>
+          <p>Automatic plowing starts when snowfall hits the trigger you choose. Pricing depends on property size, how much falls, and what you need cleared. Seasonal agreements or one-time visits when there's room on the route.</p>
+        </div>
+        <form class="plan-box reveal" id="planForm" onsubmit="return false">
+          <fieldset>
+            <legend>Plow me out after</legend>
+            <div class="trig">
+              <label><input type="radio" name="trig" value="1 inch"><span>1&Prime;</span></label>
+              <label><input type="radio" name="trig" value="2 inches" checked><span>2&Prime;</span></label>
+              <label><input type="radio" name="trig" value="3 inches"><span>3&Prime;</span></label>
+              <label><input type="radio" name="trig" value="4 inches"><span>4&Prime;</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Property</legend>
+            <div class="chips">
+              <label><input type="radio" name="prop" value="Home driveway" checked><span>Home driveway</span></label>
+              <label><input type="radio" name="prop" value="Business lot"><span>Business lot</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Add-ons</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="add" value="sidewalks"><span>Sidewalks</span></label>
+              <label><input type="checkbox" name="add" value="hand-shoveled steps"><span>Steps</span></label>
+              <label><input type="checkbox" name="add" value="end-of-driveway plow ridge"><span>Plow ridge</span></label>
+              <label><input type="checkbox" name="add" value="ice melt"><span>Ice melt</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>How often</legend>
+            <div class="chips">
+              <label><input type="radio" name="freq" value="a seasonal agreement" checked><span>All season</span></label>
+              <label><input type="radio" name="freq" value="a one-time visit"><span>One time</span></label>
+            </div>
+          </fieldset>
+          <div class="snow-gauge" aria-hidden="true"><div class="snow-level"></div><span class="gauge-txt">2&Prime;</span></div>
+          <p class="plan-summary" id="planSummary" aria-live="polite"></p>
+          <a class="btn btn-orange btn-wide" id="planSend" href="#">Ask about a spot on the route</a>
+        </form>
       </div>
     </section>
 
