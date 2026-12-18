@@ -82,6 +82,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--river-ice); out
 .quote p { position: relative; margin: 0 auto; max-width: 46rem; font-family: var(--accent); font-style: italic; font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.25; }
 .quote span { position: relative; display: block; margin-top: 1rem; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--river-ice); }
 
+/* On the river */
+.water { position: relative; min-height: 88vh; display: flex; align-items: center; overflow: hidden; padding: 6rem 0 8rem; }
+.water-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.08); transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+.water.in-view .water-img { transform: scale(1); }
+.water-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,23,27,.92) 0%, rgba(18,23,27,.72) 42%, rgba(18,23,27,.12) 75%), linear-gradient(0deg, rgba(27,33,38,.6), transparent 35%); }
+.water-copy { position: relative; }
+.water-copy h2 span { color: var(--river-ice); }
+.water-lead { max-width: 34rem; margin: 1.2rem 0 1.8rem; font-size: 1.15rem; color: #e3e8e6; }
+.water-points { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: .9rem; max-width: 30rem; }
+.water-points li { display: grid; gap: .15rem; padding: .8rem 1rem .8rem 1.1rem; border-left: 4px solid var(--river); background: rgba(27,33,38,.55); backdrop-filter: blur(4px); border-radius: 0 4px 4px 0; }
+.water-points b { font-family: var(--display); font-weight: 900; font-size: 1.4rem; text-transform: uppercase; letter-spacing: .03em; }
+.water-points span { color: var(--stone-lt); font-size: .98rem; }
+.water-wave { z-index: 1; }
+@media (max-width: 720px) {
+  .water { min-height: 0; padding: 4.5rem 0 6rem; }
+  .water-shade { background: linear-gradient(0deg, rgba(18,23,27,.95) 0%, rgba(18,23,27,.75) 60%, rgba(18,23,27,.45) 100%); }
+  .water-img { object-position: 60% 50%; }
+}
+
 /* Section heads */
 .eyebrow { margin: 0 0 .4rem; font-weight: 600; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; color: var(--river-ice); }
 h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: .9; }

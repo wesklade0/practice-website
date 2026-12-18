@@ -67,4 +67,13 @@
     });
   }, { threshold: 0.15 });
   els.forEach(function (el) { io.observe(el); });
+
+  // River photo eases out of a slow zoom when it comes into view.
+  var water = document.querySelector(".water");
+  if (water) {
+    var wio = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { water.classList.add("in-view"); wio.disconnect(); }
+    }, { threshold: 0.2 });
+    wio.observe(water);
+  }
 })();
