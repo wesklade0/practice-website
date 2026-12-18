@@ -267,3 +267,7 @@ h3 { font-family: var(--head); font-weight: 800; text-transform: uppercase; lett
   .leaves { display: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Owner demo toggle */
+.countdown[hidden], .cd-date[hidden] { display: none; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--blaze); font: inherit; text-decoration: underline; cursor: pointer; }

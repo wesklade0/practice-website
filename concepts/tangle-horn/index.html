@@ -111,17 +111,17 @@
       <div class="wrap season-inner">
         <div class="season-copy reveal">
           <p class="kicker kicker-light">Deer camp HQ</p>
-          <h2 id="season-title">Countdown to opening morning</h2>
+          <h2 id="season-title">Deer camp headquarters</h2>
           <p id="season-sub">Wisconsin's gun deer season opens the Saturday before Thanksgiving. We'll have the coffee on early, the pizza oven hot after dark and the TV on the weather.</p>
         </div>
 
-        <div class="countdown reveal" role="timer" aria-live="off" aria-labelledby="season-title">
+        <div class="countdown reveal" id="countdown" hidden role="timer" aria-live="off" aria-labelledby="season-title">
           <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-lbl">days</span></div>
           <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-lbl">hours</span></div>
           <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-lbl">min</span></div>
           <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-lbl">sec</span></div>
         </div>
-        <p class="cd-date" id="cd-date"></p>
+        <p class="cd-date" id="cd-date" hidden></p>
 
         <div class="camp-cards">
           <article class="camp-card reveal">
@@ -246,6 +246,7 @@
       </div>
       <div class="foot-note">
         <p><strong>Concept design, not Tangle Horn's official site.</strong> Address, phone, rating and review quotes come from public listings. Hours beyond the 9 AM opening, prices, specials and events other than Monday sheepshead are placeholders.</p>
+        <p><button class="link-btn" type="button" id="cd-toggle">Owner: deer season countdown on/off (demo)</button></p>
         <p>Photos: free from Unsplash by Alin Gavriliuc, Youpix Lab, Fernando Andrade, Jon Cartagena, Klara Kulikova, Benigno Hoyuela, Ezequiel Garrido and Bence Boros.</p>
       </div>
     </div>
@@ -258,6 +259,7 @@
     <a href="#week"><span aria-hidden="true">★</span> Tonight</a>
   </div>
 
+  <script src="settings.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
