@@ -1,0 +1,51 @@
+# Pages CMS settings: this turns content/site.json into simple forms for the owner.
+# Owner logs in at https://app.pagescms.org, edits, clicks Save, and Vercel publishes.
+media:
+  input: images
+  output: /images
+
+content:
+  - name: site
+    label: Restaurant info
+    type: file
+    path: content/site.json
+    fields:
+      - name: special
+        label: Today's special
+        type: object
+        fields:
+          - { name: show, label: Show the special banner, type: boolean, default: true }
+          - { name: name, label: Dish name, type: string }
+          - { name: description, label: Description, type: string }
+          - { name: price, label: Price (like $15), type: string }
+          - { name: photo, label: Photo (optional), type: image }
+      - name: menu
+        label: Menu
+        type: object
+        list: true
+        fields:
+          - { name: category, label: Category (like Burgers), type: string, required: true }
+          - name: items
+            label: Dishes
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Dish name, type: string, required: true }
+              - { name: price, label: Price (like $11), type: string }
+              - { name: description, label: Description (optional), type: string }
+      - name: hours
+        label: Opening hours
+        type: object
+        list: true
+        fields:
+          - { name: days, label: Days (like Monday or Tuesday – Thursday), type: string }
+          - { name: time, label: Hours (like 11 am – 9 pm, or Closed), type: string }
+      - name: contact
+        label: Contact and location
+        type: object
+        fields:
+          - { name: phone, label: Phone number, type: string }
+          - { name: email, label: Email, type: string }
+          - { name: address_line_1, label: Street address, type: string }
+          - { name: address_line_2, label: City and state, type: string }
+          - { name: parking_note, label: Parking note, type: string }
