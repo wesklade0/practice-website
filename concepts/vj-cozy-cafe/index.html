@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept: V &amp; J's Cozy Cafe | Tigerton, WI</title>
+  <meta name="description" content="V & J's Cozy Cafe, a family restaurant on US-45 in Tigerton, Wisconsin. Coffee's on at 5:30 AM.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Nunito+Sans:wght@400;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+  <!-- This concept has its own stylesheet so it doesn't change the other concept sites -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon"><strong>Concept design.</strong> A sample made to show V &amp; J's Cozy Cafe what a website could look like. Not their official site. Details come from public listings.</div>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top" aria-label="V and J's Cozy Cafe, back to top">
+        <span class="brand-mark" aria-hidden="true">V&amp;J</span>
+        <span class="brand-name">Cozy Cafe</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#menu">Menu</a>
+        <a href="#hours">Hours</a>
+        <a href="#visit">Find us</a>
+        <a class="pill" href="tel:+17155352559">(715) 535-2559</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: sunrise sky on the left, a full breakfast photo on the right -->
+    <section class="hero">
+      <div class="sky" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="rays"></div>
+        <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 150 C 240 70 420 190 720 120 S 1200 60 1440 140 V220 H0Z"/></svg>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Family restaurant · Tigerton, Wisconsin</p>
+          <h1>Good morning,<br><span class="script">Tigerton.</span></h1>
+          <p class="lede">Hot coffee, hash browns done right and a booth with your name on it, right on Highway 45.</p>
+          <div class="open-badge" role="note">
+            <span class="ob-label">Doors open</span>
+            <span class="ob-time">5:30<small>AM</small></span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-coffee" href="tel:+17155352559">Call the cafe</a>
+            <a class="btn btn-ghost" href="#menu">See the menu</a>
+          </div>
+          <p class="stars"><span aria-hidden="true">★★★★★</span> 4.5 from 188 Google reviews</p>
+        </div>
+        <figure class="hero-photo">
+          <img src="img/hero.jpg" alt="A full breakfast plate with eggs, bacon and fruit next to a cup of coffee" width="1800" height="1200">
+          <figcaption class="steam-cup" aria-hidden="true">
+            <span class="steam"><i></i><i></i><i></i></span>
+            <span class="cup-label">Fresh pot</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LIVE STATUS: the one useful interactive bit -->
+    <section class="status-band" aria-live="polite">
+      <div class="wrap status-inner">
+        <div class="status-dot" id="statusDot"></div>
+        <div>
+          <p class="status-main" id="statusMain">The coffee's on at 5:30 AM.</p>
+          <p class="status-sub" id="statusSub">Live status uses sample hours. Call to confirm.</p>
+        </div>
+        <a class="btn btn-butter" href="tel:+17155352559">Call ahead</a>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>Bottomless coffee</span><span>✺</span><span>Eggs any style</span><span>✺</span><span>Hash browns</span><span>✺</span><span>Pancakes</span><span>✺</span><span>Daily specials</span><span>✺</span><span>Homemade soup</span><span>✺</span>
+        <span>Bottomless coffee</span><span>✺</span><span>Eggs any style</span><span>✺</span><span>Hash browns</span><span>✺</span><span>Pancakes</span><span>✺</span><span>Daily specials</span><span>✺</span><span>Homemade soup</span><span>✺</span>
+      </div>
+    </div>
+
+    <!-- MENU -->
+    <section id="menu" class="menu">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Breakfast first, always</p>
+          <h2>What's cooking</h2>
+          <p class="note">Sample menu for this concept. Dishes and prices are placeholders until V &amp; J's sends the real one.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Menu sections">
+          <button role="tab" aria-selected="true" aria-controls="tab-breakfast" id="t-breakfast">Breakfast</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-griddle" id="t-griddle" tabindex="-1">Griddle</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-lunch" id="t-lunch" tabindex="-1">Lunch</button>
+        </div>
+
+        <div class="menu-grid">
+          <div class="menu-photo reveal">
+            <img id="menuImg" src="img/eggs-toast.jpg" alt="Fried eggs on toast with cheese" width="900" height="600" loading="lazy">
+          </div>
+
+          <div class="panels">
+            <div class="panel" role="tabpanel" id="tab-breakfast" aria-labelledby="t-breakfast" data-img="img/eggs-toast.jpg" data-alt="Fried eggs on toast with cheese">
+              <ul class="items">
+                <li><span class="n">Two-egg breakfast</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Eggs your way, hash browns, toast, bacon or sausage.</span></li>
+                <li><span class="n">Country skillet</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Potatoes, peppers, onion, ham and cheese, topped with eggs.</span></li>
+                <li><span class="n">Biscuits &amp; gravy</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Full or half order, sausage gravy.</span></li>
+                <li><span class="n">Build-your-own omelet</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Pick three fillings, served with toast.</span></li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="tab-griddle" aria-labelledby="t-griddle" data-img="img/pancakes.jpg" data-alt="A tall stack of pancakes with berries" hidden>
+              <ul class="items">
+                <li><span class="n">Buttermilk short stack</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Three cakes, butter and warm syrup.</span></li>
+                <li><span class="n">French toast</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Thick-cut bread, cinnamon, powdered sugar.</span></li>
+                <li><span class="n">Blueberry pancakes</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Berries cooked right in.</span></li>
+                <li><span class="n">Griddle combo</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Two cakes, two eggs, two strips of bacon.</span></li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="tab-lunch" aria-labelledby="t-lunch" data-img="img/club.jpg" data-alt="A club sandwich with fries" hidden>
+              <ul class="items">
+                <li><span class="n">Club sandwich</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Turkey, ham, bacon, triple-decker, with fries.</span></li>
+                <li><span class="n">Patty melt</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Grilled onions and Swiss on rye.</span></li>
+                <li><span class="n">Soup of the day</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Cup or bowl. Ask your server.</span></li>
+                <li><span class="n">Hot beef sandwich</span><span class="dots"></span><span class="p">$X.XX</span><span class="d">Mashed potatoes and gravy.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO STRIP -->
+    <section class="strip" aria-label="From the kitchen">
+      <figure class="reveal tilt-l"><img src="img/coffee.jpg" alt="A cup of coffee on a wooden table" loading="lazy" width="1000" height="667"><figcaption>Pot's always on</figcaption></figure>
+      <figure class="reveal tilt-r"><img src="img/skillet.jpg" alt="Eggs in a skillet with fresh rolls" loading="lazy" width="900" height="600"><figcaption>Cooked to order</figcaption></figure>
+      <figure class="reveal tilt-l"><img src="img/shake.jpg" alt="A chocolate milkshake" loading="lazy" width="700" height="467"><figcaption>Save room</figcaption></figure>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+      <div class="wrap about-grid">
+        <img class="about-img reveal" src="img/window.jpg" alt="A cozy cafe table by the window" loading="lazy" width="900" height="1350">
+        <div class="about-copy reveal">
+          <p class="kicker">Our story</p>
+          <h2>Small town. Big plates. Warm booths.</h2>
+          <p>V &amp; J's has been feeding Tigerton and travelers on Highway 45 with the kind of breakfast that keeps 188 reviewers coming back. Farmers before chores, crews before the job site, families after church.</p>
+          <p class="placeholder">[Placeholder: a few lines from V &amp; J about how the cafe started, in their own words.]</p>
+          <ul class="facts">
+            <li><strong>4.5★</strong><span>Google rating</span></li>
+            <li><strong>188</strong><span>reviews</span></li>
+            <li><strong>5:30</strong><span>AM coffee</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOURS + VISIT -->
+    <section id="hours" class="hours">
+      <div class="wrap hours-grid">
+        <div class="hours-card reveal">
+          <h2>Hours</h2>
+          <p class="big-open">Open at <span>5:30 AM</span></p>
+          <table>
+            <tbody id="hoursTable">
+              <tr data-day="1"><th>Monday</th><td>5:30 AM – [close]</td></tr>
+              <tr data-day="2"><th>Tuesday</th><td>5:30 AM – [close]</td></tr>
+              <tr data-day="3"><th>Wednesday</th><td>5:30 AM – [close]</td></tr>
+              <tr data-day="4"><th>Thursday</th><td>5:30 AM – [close]</td></tr>
+              <tr data-day="5"><th>Friday</th><td>5:30 AM – [close]</td></tr>
+              <tr data-day="6"><th>Saturday</th><td>5:30 AM – [close]</td></tr>
+              <tr data-day="0"><th>Sunday</th><td>[Confirm]</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Opening time from public listings. Closing times are placeholders. Call to confirm.</p>
+        </div>
+        <div id="visit" class="visit-card reveal">
+          <h2>Find us</h2>
+          <address>112 US-45<br>Tigerton, WI 54486</address>
+          <p><a class="phone" href="tel:+17155352559">(715) 535-2559</a></p>
+          <div class="cta-row">
+            <a class="btn btn-coffee" href="https://www.google.com/maps/dir/?api=1&amp;destination=112+US-45+Tigerton+WI+54486" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn btn-ghost" href="tel:+17155352559">Call</a>
+          </div>
+          <div class="map-art" aria-hidden="true">
+            <svg viewBox="0 0 300 160"><path class="road" d="M150 0 V160"/><path class="road thin" d="M0 95 H300"/><text x="160" y="20">US-45</text><circle class="pin" cx="150" cy="80" r="11"/><circle cx="150" cy="80" r="4" fill="#fff8ec"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot-brand">V &amp; J's Cozy Cafe</p>
+      <p>112 US-45, Tigerton, WI 54486 · <a href="tel:+17155352559">(715) 535-2559</a></p>
+      <p class="small"><strong>Concept design, not their official site.</strong> Built as a sample for V &amp; J's Cozy Cafe. Business details come from public listings; menu items, prices and closing times are placeholders. Food photos are free stock from <a href="https://www.pexels.com" rel="noopener">Pexels</a>, not photos of this restaurant.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky call bar on phones -->
+  <div class="callbar">
+    <a href="tel:+17155352559">Call</a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=112+US-45+Tigerton+WI+54486" target="_blank" rel="noopener">Directions</a>
+    <a href="#menu">Menu</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
