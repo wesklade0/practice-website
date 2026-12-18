@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept: Mama's Place | Hometown bar on Main Street, Wittenberg, WI</title>
+  <meta name="description" content="Mama's Place: a homey bar on Main Street in Wittenberg, Wisconsin. Cold drinks, warm food, and a seat that feels like yours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/pie.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon"><strong>Concept design, not their official site.</strong> A sample made to show Mama's Place what a website could look like. Facts come from public listings; photos are stock from Unsplash.</div>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Mama's Place, home">
+      <span class="brand-heart" aria-hidden="true">&#9829;</span>
+      <span class="brand-text">Mama's Place</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#tonight">Tonight</a>
+      <a href="#kitchen">The kitchen</a>
+      <a href="#visit">Find us</a>
+      <a class="btn btn-red" href="tel:+17154546822">Call (715) 454-6822</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">9312 Main Street &middot; Wittenberg, Wisconsin</p>
+        <h1>Pull up a chair.<br><span>You're family here.</span></h1>
+        <p class="hero-lead">A hometown tavern with a kitchen-table heart. Cold drinks, warm plates, and the kind of welcome that makes Main Street feel like home.</p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#tonight">What's cooking tonight</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=9312+Main+St+Wittenberg+WI+54499">Get directions</a>
+        </div>
+        <div class="rating" aria-label="4.7 out of 5 stars from 72 Google reviews">
+          <span class="rating-num">4.7</span>
+          <span><span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br><small>72 Google reviews</small></span>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="img/pie.jpg" alt="A lattice-top pie with one slice cut out, on a dark slate board (stock photo)">
+        <figcaption class="note">fresh out of<br>the oven&hellip;</figcaption>
+      </figure>
+    </section>
+
+    <div class="trim" aria-hidden="true"></div>
+
+    <section class="tonight" id="tonight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="script">from Mama's chalkboard</p>
+          <h2>What's on tonight?</h2>
+          <p>Tap a day to see the special. We open to today automatically. <span class="tag">Sample specials</span></p>
+        </div>
+
+        <div class="board reveal">
+          <div class="days" role="tablist" aria-label="Day of the week">
+            <button role="tab" data-day="1">Mon</button>
+            <button role="tab" data-day="2">Tue</button>
+            <button role="tab" data-day="3">Wed</button>
+            <button role="tab" data-day="4">Thu</button>
+            <button role="tab" data-day="5">Fri</button>
+            <button role="tab" data-day="6">Sat</button>
+            <button role="tab" data-day="0">Sun</button>
+          </div>
+          <div class="card" role="tabpanel" aria-live="polite">
+            <p class="card-day" id="card-day">Friday</p>
+            <h3 id="card-title">Friday Fish Fry</h3>
+            <p id="card-desc">Beer-battered cod, coleslaw, rye bread and your pick of fries or potato pancakes.</p>
+            <p class="card-foot"><span id="card-time">Kitchen 4 to 9 pm</span> <span class="tag">Sample</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kitchen" id="kitchen">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="script">made like home</p>
+          <h2>Bar on one side,<br>kitchen table on the other.</h2>
+        </div>
+        <div class="tiles">
+          <article class="tile reveal">
+            <img src="img/fish-fry.jpg" alt="Golden fried fish with fries, lemon and tartar sauce (stock photo)" loading="lazy">
+            <h3>The Friday fish fry</h3>
+            <p>A Wisconsin must. Crispy, golden and best with an old fashioned on the side.</p>
+          </article>
+          <article class="tile reveal">
+            <img src="img/bacon-skillet.jpg" alt="An egg in a small cast iron skillet with strips of bacon (stock photo)" loading="lazy">
+            <h3>Comfort off the grill</h3>
+            <p>Simple food done right, the way Mama would make it if you stopped by her kitchen.</p>
+          </article>
+          <article class="tile reveal">
+            <img src="img/coffee.jpg" alt="Three friends clinking coffee cups over a table (stock photo)" loading="lazy">
+            <h3>Good company</h3>
+            <p>Regulars, neighbors, folks just passing through. Everybody gets the same warm hello.</p>
+          </article>
+        </div>
+        <p class="photo-note">Photos are stock samples. On the real site these would be Mama's own plates and regulars.</p>
+      </div>
+    </section>
+
+    <section class="quote reveal">
+      <div class="wrap">
+        <p class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <blockquote>&ldquo;A favorite review from a happy regular would go right here.&rdquo;</blockquote>
+        <p class="who">Google review <span class="tag">Placeholder</span></p>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div class="reveal">
+          <p class="script">come on in</p>
+          <h2>Find Mama's</h2>
+          <address>9312 Main Street<br>Wittenberg, WI 54499</address>
+          <p class="big-phone"><a href="tel:+17154546822">(715) 454-6822</a></p>
+          <table class="hours">
+            <caption>Hours <span class="tag">Placeholder</span></caption>
+            <tbody>
+              <tr><th scope="row">Mon to Thu</th><td>Hours to be confirmed</td></tr>
+              <tr><th scope="row">Fri and Sat</th><td>Hours to be confirmed</td></tr>
+              <tr><th scope="row">Sunday</th><td>Hours to be confirmed</td></tr>
+            </tbody>
+          </table>
+          <div class="visit-actions">
+            <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=9312+Main+St+Wittenberg+WI+54499">Open in Google Maps</a>
+            <a class="btn btn-ghost" href="tel:+17154546822">Call the bar</a>
+          </div>
+        </div>
+        <div class="map reveal">
+          <iframe title="Map to Mama's Place, 9312 Main St, Wittenberg WI" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=9312+Main+St,+Wittenberg,+WI+54499&amp;z=15&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-brand">Mama's Place</p>
+        <p>9312 Main St, Wittenberg, WI 54499 &middot; (715) 454-6822</p>
+      </div>
+      <div class="foot-note">
+        <p><strong>Concept design, not their official site.</strong> Made as a sample for Mama's Place. Name, address, phone and rating come from public listings. Specials, hours, food descriptions and the review quote are placeholders.</p>
+        <p>Photos: stock images from <a href="https://unsplash.com">Unsplash</a> (not photos of Mama's Place or its food).</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="call-bar" href="tel:+17154546822">
+    <span>Call Mama's</span>
+    <strong>(715) 454-6822</strong>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
