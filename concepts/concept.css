@@ -1,0 +1,106 @@
+/* Shared look for every concept (demo) site.
+   Each page sets its own colors in a <style> block at the top with these variables:
+   --brand (main color), --brand-dark (darker shade), --accent (buttons/highlights), --paper (page background). */
+:root {
+  --brand: #1f2937;
+  --brand-dark: #111827;
+  --accent: #f59e0b;
+  --accent-ink: #1f1300;
+  --paper: #faf8f5;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --card: #ffffff;
+  --line: #e7e5e4;
+  --radius: 14px;
+  --head: "Georgia", "Times New Roman", serif;
+  --body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.6; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.container { width: min(1100px, 92%); margin: 0 auto; }
+
+/* The "this is a demo" ribbon. Never remove this on a concept. */
+.demo-ribbon { background: #fef3c7; color: #78350f; font-size: .88rem; text-align: center; padding: .55rem 1rem; border-bottom: 1px solid #fcd34d; }
+.demo-ribbon strong { font-weight: 700; }
+
+/* Header */
+.site-header { background: var(--brand-dark); color: #fff; position: sticky; top: 0; z-index: 10; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; }
+.logo { font-family: var(--head); font-size: 1.35rem; font-weight: 700; text-decoration: none; letter-spacing: .2px; }
+.logo span { color: var(--accent); }
+.nav nav { display: flex; gap: 1.2rem; align-items: center; }
+.nav nav a { text-decoration: none; opacity: .9; font-size: .95rem; }
+.nav nav a:hover { opacity: 1; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; padding: .8rem 1.3rem; border-radius: 999px; border: 2px solid var(--accent); }
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+.nav .btn { padding: .5rem 1rem; font-size: .92rem; }
+
+/* Hero */
+.hero { background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); color: #fff; padding: 5rem 0 4.5rem; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: auto -10% -60% auto; width: 520px; height: 520px; border-radius: 50%; background: var(--accent); opacity: .12; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: var(--accent); font-weight: 700; margin: 0 0 .8rem; }
+.hero h1 { font-family: var(--head); font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 1rem; max-width: 18ch; }
+.hero .lead { font-size: 1.15rem; max-width: 52ch; opacity: .92; margin: 0 0 1.8rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.trust { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 2.2rem; font-size: .95rem; opacity: .95; }
+.trust b { color: var(--accent); font-size: 1.15rem; }
+
+/* Sections */
+section { padding: 4rem 0; }
+.section-title { font-family: var(--head); font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 0 0 .5rem; }
+.section-sub { color: var(--muted); margin: 0 0 2rem; max-width: 60ch; }
+.alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+.grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+.card h3 { margin: .6rem 0 .4rem; font-size: 1.15rem; }
+.card p { margin: 0; color: var(--muted); }
+.icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 18%, white); color: var(--brand-dark); }
+.icon svg { width: 24px; height: 24px; }
+
+/* Specials / schedule list */
+.week { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.day { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+.day .d { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; color: var(--muted); font-weight: 700; }
+.day .s { font-family: var(--head); font-size: 1.2rem; margin-top: .2rem; }
+
+/* Quotes */
+.quotes { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.quote { background: var(--card); border-left: 5px solid var(--accent); border-radius: 10px; padding: 1.2rem 1.4rem; font-family: var(--head); font-size: 1.1rem; }
+.quote small { display: block; font-family: var(--body); font-size: .85rem; color: var(--muted); margin-top: .6rem; }
+
+/* Two columns: hours + contact */
+.two { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+table.hours { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+table.hours td { padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+table.hours tr:last-child td { border-bottom: 0; }
+table.hours td:last-child { text-align: right; font-weight: 600; }
+.note { font-size: .85rem; color: var(--muted); margin-top: .6rem; }
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+.contact-list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; }
+.contact-list .k { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.contact-list a { font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--brand-dark); }
+
+/* Call to action band */
+.cta-band { background: var(--accent); color: var(--accent-ink); text-align: center; }
+.cta-band h2 { font-family: var(--head); font-size: clamp(1.6rem, 3.6vw, 2.3rem); margin: 0 0 .5rem; }
+.cta-band p { margin: 0 0 1.4rem; }
+.cta-band .btn { background: var(--brand-dark); color: #fff; border-color: var(--brand-dark); }
+
+footer { background: var(--brand-dark); color: rgba(255,255,255,.8); padding: 2rem 0; font-size: .9rem; }
+footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+/* Sticky call button on phones */
+.mobile-call { display: none; }
+@media (max-width: 640px) {
+  .nav nav { display: none; }
+  .logo { font-size: 1.15rem; }
+  .hero { padding: 3.5rem 0 3rem; }
+  section { padding: 3rem 0; }
+  .mobile-call { display: block; position: fixed; left: 4%; right: 4%; bottom: 14px; z-index: 20; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  body { padding-bottom: 80px; }
+}

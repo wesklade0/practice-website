@@ -63,4 +63,6 @@ fs.mkdirSync("dist");
 fs.writeFileSync("dist/index.html", html);
 fs.copyFileSync("src/style.css", "dist/style.css");
 if (fs.existsSync("images")) fs.cpSync("images", "dist/images", { recursive: true });
+// Concept (demo) sites for possible clients. Plain HTML, copied as-is. Not linked from the main site.
+if (fs.existsSync("concepts")) fs.cpSync("concepts", "dist/concepts", { recursive: true });
 console.log("Built dist/index.html");
