@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept: Gallery | KBW Hauling &amp; Excavation</title>
+  <meta name="theme-color" content="#14231b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dirt gallery-page">
+  <div class="demo-ribbon"><strong>Concept design.</strong> A sample made to show KBW Hauling &amp; Excavation what an upgraded website could look like. Not their official site. Photos are free stock photos.</div>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="mark" href="./" aria-label="KBW Hauling and Excavation, home">
+        <span class="mark-badge" aria-hidden="true">KBW</span>
+        <span class="mark-text">
+          <span class="mark-big">Hauling &amp; Excavation</span>
+          <span class="mark-small">Wausau, Wisconsin</span>
+        </span>
+      </a>
+      <nav class="links" aria-label="Main">
+        <a href="./#services">Services</a>
+        <a href="./#calc">Gravel calculator</a>
+        <a href="./#reviews">Reviews</a>
+        <a href="./#estimate">Free estimate</a>
+      </nav>
+      <a class="gal-pill on" href="gallery.html" aria-current="page">Gallery</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="gal-hero">
+      <div class="wrap">
+        <a class="back" href="./">&larr; Back to home</a>
+        <p class="kicker">Gallery</p>
+        <h1 class="gal-title">Our work.</h1>
+        <p class="gal-lede">Driveways, dirt work, decks and cleanups from around Wausau. Tap any photo to see it big.</p>
+      </div>
+    </section>
+
+    <section class="section gal-wall">
+      <div class="wrap">
+        <div class="wall" id="wall"></div>
+        <div class="add-tip">
+          <strong>Owner tip:</strong> adding a photo takes one line. Drop the picture in the <code>gallery</code> folder and add it to <code>gallery/photos.js</code>.
+        </div>
+      </div>
+    </section>
+
+    <section class="section gal-cta">
+      <div class="wrap">
+        <h2>Got a project like these?</h2>
+        <p>Free estimates, insured, and we pick up the phone.</p>
+        <a class="btn btn-orange" href="tel:+12089691055">Call (208) 969-1055</a>
+        <a class="btn btn-ghost" href="./#estimate">Request a free estimate</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox">
+    <img alt="">
+    <p></p>
+    <button type="button" class="lb-close" aria-label="Close">&times;</button>
+  </dialog>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>KBW Hauling &amp; Excavation LLC</strong> &middot; Wausau, WI &middot; Locally owned &middot; Insured &middot; Free estimates</p>
+      <p class="fine">Concept site by Wesley Klade. Photos are free stock photos from Pexels, not KBW's own work.</p>
+    </div>
+  </footer>
+
+  <nav class="callbar" aria-label="Quick contact">
+    <a href="tel:+12089691055"><span aria-hidden="true">📞</span> Call</a>
+    <a href="sms:+12089691055"><span aria-hidden="true">💬</span> Text</a>
+    <a href="./#estimate" class="hot"><span aria-hidden="true">📝</span> Free estimate</a>
+  </nav>
+
+  <script src="gallery/photos.js"></script>
+  <script>
+    (function () {
+      var wall = document.getElementById("wall");
+      var lb = document.getElementById("lightbox");
+      (window.KBW_GALLERY || []).forEach(function (p, i) {
+        var fig = document.createElement("figure");
+        fig.className = "tile";
+        fig.style.animationDelay = (i * 0.12) + "s";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        var img = document.createElement("img");
+        img.src = "gallery/" + p.file;
+        img.alt = p.caption;
+        img.loading = "lazy";
+        btn.appendChild(img);
+        var cap = document.createElement("figcaption");
+        cap.textContent = p.caption;
+        fig.appendChild(btn);
+        fig.appendChild(cap);
+        btn.addEventListener("click", function () {
+          lb.querySelector("img").src = img.src;
+          lb.querySelector("img").alt = p.caption;
+          lb.querySelector("p").textContent = p.caption;
+          if (lb.showModal) lb.showModal();
+        });
+        wall.appendChild(fig);
+      });
+      lb.querySelector(".lb-close").addEventListener("click", function () { lb.close(); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+    })();
+  </script>
+</body>
+</html>
