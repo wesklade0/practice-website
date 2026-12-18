@@ -279,3 +279,38 @@ legend { font-weight: 700; margin-bottom: 8px; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Gallery link in the header (shows on phones too) */
+.gal-pill { text-decoration: none; font-weight: 700; font-size: 14px; color: var(--pine); background: var(--orange); padding: 8px 14px; border-radius: 999px; white-space: nowrap; transition: transform .2s; }
+.gal-pill:hover { transform: translateY(-2px); }
+.links + .gal-pill { margin-left: 4px; }
+.gallery-page .gal-pill { margin-left: auto; }
+.gallery-page .links + .gal-pill { margin-left: 4px; }
+
+/* Gallery page */
+.gal-hero { background: var(--pine); color: var(--cream); padding: 60px 0 50px; position: relative; overflow: hidden; }
+.gal-hero::after { content: ""; position: absolute; inset: 0; background: url(img/gravel.jpg) center/cover; opacity: .08; }
+.gal-hero .wrap { position: relative; z-index: 1; }
+.gal-hero .kicker { color: var(--orange); }
+.back { color: var(--cream); opacity: .8; text-decoration: none; font-weight: 600; display: inline-block; margin-bottom: 18px; }
+.back:hover { opacity: 1; }
+.gal-title { font-size: clamp(48px, 8vw, 96px); }
+.gal-lede { max-width: 560px; font-size: 18px; opacity: .9; margin: 0; }
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.tile { margin: 0; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 30px rgba(20,35,27,.1); animation: pop .6s both; }
+.tile button { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; aspect-ratio: 4 / 3; background: #ddd; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.tile:hover img { transform: scale(1.06); }
+.tile figcaption { padding: 12px 16px; font-weight: 700; border-top: 4px solid var(--orange); }
+.add-tip { margin-top: 26px; background: var(--cream); border: 2px dashed #d6ccba; border-radius: 12px; padding: 14px 18px; font-size: 15px; }
+.add-tip code { background: #fff; padding: 1px 6px; border-radius: 4px; }
+.gal-cta { background: var(--pine-2); color: var(--cream); text-align: center; }
+.gal-cta .btn { margin: 6px; }
+@media (max-width: 900px) {
+  .gal-pill, .links + .gal-pill, .gallery-page .links + .gal-pill { margin-left: auto; padding: 7px 11px; font-size: 13px; }
+  .links + .gal-pill + .season { margin-left: 8px; }
+}
+@media (max-width: 600px) {
+  .season button { padding: 7px 7px; font-size: 11px; }
+  .wall { grid-template-columns: 1fr; }
+}
