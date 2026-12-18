@@ -1,4 +1,4 @@
-// Xena's Village Inn concept: scroll reveals, gentle snowfall, review counter, drive-time picker.
+// Xena's Village Inn concept: scroll reveals, gentle snowfall, review counter, Google reviews slider.
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -77,27 +77,87 @@
     tio.observe(tally);
   }
 
-  // "How far is Xena's?" drive picker.
-  var buttons = document.querySelectorAll(".towns button");
-  var out = document.querySelector(".drive-text");
-  var car = document.querySelector(".car");
-  function pick(btn) {
-    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-    var town = btn.dataset.town, mi = +btn.dataset.mi, min = +btn.dataset.min;
-    car.style.left = "0%";
-    // restart the drive animation from the start of the road
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { car.style.left = "calc(100% - 22px)"; });
+  // Google reviews slider: tabs, arrows, swipe and a slide bar all move the same track.
+  var reviews = (window.XENA_REVIEWS || []).slice();
+  var track = document.getElementById("rev-track");
+  var tabs = document.getElementById("rev-tabs");
+  var range = document.getElementById("rev-range");
+  var count = document.getElementById("rev-count");
+  if (track && reviews.length) {
+    var cur = 0;
+    reviews.forEach(function (r, i) {
+      var card = document.createElement("figure");
+      card.className = "rev";
+      card.setAttribute("role", "group");
+      card.setAttribute("aria-label", "Review " + (i + 1) + " of " + reviews.length);
+      var q = document.createElement("blockquote");
+      var qp = document.createElement("p");
+      qp.textContent = "\u201C" + r.text + "\u201D";
+      q.appendChild(qp);
+      var cap = document.createElement("figcaption");
+      if (r.stars) { var st = document.createElement("span"); st.className = "rev-stars"; st.setAttribute("aria-label", r.stars + " out of 5 stars"); st.textContent = "\u2605\u2605\u2605\u2605\u2605".slice(0, r.stars); cap.appendChild(st); }
+      cap.appendChild(document.createTextNode((r.who || "Google review") + (r.when ? " \u00B7 " + r.when : "")));
+      card.appendChild(q); card.appendChild(cap);
+      track.appendChild(card);
+
+      var tab = document.createElement("button");
+      tab.type = "button"; tab.setAttribute("role", "tab");
+      tab.textContent = i + 1;
+      tab.setAttribute("aria-label", "Review " + (i + 1));
+      tab.addEventListener("click", function () { go(i, true); });
+      tabs.appendChild(tab);
     });
-    if (mi === 0) {
-      out.innerHTML = "You're practically here. <strong>Walk on over.</strong>";
-    } else {
-      var line = mi <= 15 ? "Closer than you think." : mi <= 35 ? "A quick drive for a good night." : "Worth the trip. Bring a designated driver.";
-      out.innerHTML = "From " + town + ": about <strong>" + min + " min</strong> (" + mi + " miles). " + line;
+    range.max = reviews.length - 1;
+
+    function paint() {
+      var tabEls = tabs.children;
+      for (var i = 0; i < tabEls.length; i++) tabEls[i].setAttribute("aria-selected", i === cur ? "true" : "false");
+      range.value = cur;
+      count.textContent = (cur + 1) + " of " + reviews.length;
     }
+    // While we scroll the track ourselves, wait until it has left the start and settled on a card.
+    var busy = false, startLeft = 0, busyT;
+    function targetLeft(i) { return track.children[i].offsetLeft - track.children[0].offsetLeft; }
+    function nearest() {
+      var x = track.scrollLeft, best = 0, bestD = Infinity;
+      for (var i = 0; i < track.children.length; i++) {
+        var d = Math.abs(targetLeft(i) - x);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      return { i: best, d: bestD };
+    }
+    function settle() {
+      var n = nearest();
+      if (n.d > 6) return;                 // still gliding between cards
+      busy = false; clearTimeout(busyT);
+      if (n.i !== cur) { cur = n.i; paint(); }
+    }
+    function go(i, scroll) {
+      cur = (i + reviews.length) % reviews.length;
+      if (scroll !== false) {
+        busy = true; startLeft = track.scrollLeft; clearTimeout(busyT);
+        busyT = setTimeout(function () { busy = false; settle(); }, 1500);
+        track.scrollTo({ left: targetLeft(cur), behavior: reduce ? "auto" : "smooth" });
+      }
+      paint();
+    }
+    document.getElementById("rev-prev").addEventListener("click", function () { go(cur - 1); });
+    document.getElementById("rev-next").addEventListener("click", function () { go(cur + 1); });
+    range.addEventListener("input", function () { go(+range.value); });
+    // Swiping (native scroll-snap) updates the tabs and bar.
+    var t;
+    track.addEventListener("scroll", function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        if (busy && Math.abs(track.scrollLeft - startLeft) < 6) return;   // hasn't left yet
+        settle();
+      }, 100);
+    });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+    });
+    track.tabIndex = 0;
+    paint();
   }
-  buttons.forEach(function (b) {
-    b.setAttribute("aria-pressed", "false");
-    b.addEventListener("click", function () { pick(b); });
-  });
 })();
