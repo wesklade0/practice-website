@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept: Family Tradition Bar | Hatley, WI</title>
+  <meta name="description" content="A country bar on Highway 153 in Hatley, Wisconsin. Cold drinks, pizza and good company, open until 2 AM.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Bitter:ital,wght@0,400;0,600;0,800;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero.jpg">
+  <!-- This concept has its own stylesheet so it never changes the other concept sites -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon"><strong>Concept design.</strong> A sample made to show Family Tradition Bar what a website could look like. Not their official site. Details come from public listings; photos are stock from Pexels.</div>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Family Tradition Bar, home">
+      <span class="brand-star" aria-hidden="true">&#9733;</span>
+      <span class="brand-text">
+        <span class="brand-name">Family Tradition</span>
+        <span class="brand-sub">Bar &middot; Hatley, Wis.</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#jukebox">What's pourin'</a>
+      <a href="#pizza">Pizza</a>
+      <a href="#visit">Hours &amp; directions</a>
+      <a class="btn btn-amber" href="tel:+17154546656">Call (715) 454-6656</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-img" src="img/hero.jpg" alt="A row of bar stools in front of a warmly lit back bar full of bottles">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="stitch-line"></span> Highway 153 &middot; Hatley, Wisconsin <span class="stitch-line"></span></p>
+        <h1>Pull up<br>a stool.</h1>
+        <p class="lede">Cold drinks, hot pizza and the kind of regulars who'll learn your name by the second round. Come as you are. Stay till close.</p>
+        <div class="hero-actions">
+          <a class="btn btn-amber btn-big" href="tel:+17154546656">Call the bar</a>
+          <a class="btn btn-ghost btn-big" href="https://www.google.com/maps/search/?api=1&query=6484+WI-153+Hatley+WI+54440" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="lastcall" id="lastcall" aria-live="polite">
+          <span class="lastcall-label">Last call is 2 AM</span>
+          <span class="lastcall-time" id="lastcall-time">&nbsp;</span>
+        </div>
+      </div>
+      <div class="rating-badge" aria-label="Rated 4.8 out of 5 on Google from 56 reviews">
+        <span class="rb-num">4.8</span>
+        <span class="rb-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span class="rb-sub">56 Google<br>reviews</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Cold beer</span><span>&#9733;</span><span>Hot pizza</span><span>&#9733;</span><span>Big drink selection</span><span>&#9733;</span><span>Open till 2 AM</span><span>&#9733;</span><span>Plenty of parking</span><span>&#9733;</span><span>Hatley, Wis.</span><span>&#9733;</span>
+        <span>Cold beer</span><span>&#9733;</span><span>Hot pizza</span><span>&#9733;</span><span>Big drink selection</span><span>&#9733;</span><span>Open till 2 AM</span><span>&#9733;</span><span>Plenty of parking</span><span>&#9733;</span><span>Hatley, Wis.</span><span>&#9733;</span>
+      </div>
+    </div>
+
+    <!-- Interactive "jukebox": pick a button, see what fits the night -->
+    <section class="jukebox-sec" id="jukebox">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Drop a quarter</p>
+          <h2>What kind of night is it?</h2>
+          <p class="sec-sub">Punch a button on the jukebox.</p>
+        </div>
+
+        <div class="jukebox">
+          <div class="jb-panel" role="tablist" aria-label="Pick your night">
+            <button class="jb-key is-on" role="tab" aria-selected="true" aria-controls="jb-card" data-pick="pizza"><span class="jb-code">A1</span><span class="jb-title">Pizza night</span></button>
+            <button class="jb-key" role="tab" aria-selected="false" aria-controls="jb-card" data-pick="cold"><span class="jb-code">A2</span><span class="jb-title">Something cold</span></button>
+            <button class="jb-key" role="tab" aria-selected="false" aria-controls="jb-card" data-pick="neat"><span class="jb-code">B1</span><span class="jb-title">Whiskey, neat</span></button>
+            <button class="jb-key" role="tab" aria-selected="false" aria-controls="jb-card" data-pick="crew"><span class="jb-code">B2</span><span class="jb-title">Bring the crew</span></button>
+          </div>
+
+          <article class="jb-card" id="jb-card" role="tabpanel" aria-live="polite">
+            <div class="jb-photo"><img id="jb-img" src="img/pizza.jpg" alt="A pepperoni pizza cut into squares on a wooden board"></div>
+            <div class="jb-body">
+              <p class="jb-now">Now playing &middot; <span id="jb-code">A1</span></p>
+              <h3 id="jb-h">Pizza night</h3>
+              <p id="jb-p">Folks rave about the pizza here, especially the BBQ pulled pork. Grab a pie for the table and a pitcher to go with it.</p>
+              <a class="jb-link" id="jb-a" href="#pizza">See the pizza &rarr;</a>
+            </div>
+            <div class="jb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pizza" id="pizza">
+      <div class="wrap pizza-grid">
+        <div class="pizza-photo">
+          <img src="img/pizza.jpg" alt="Pepperoni pizza on a wooden board" loading="lazy">
+          <span class="tag-sticker">Hot out<br>the oven</span>
+        </div>
+        <div class="pizza-copy">
+          <p class="kicker">From the kitchen</p>
+          <h2>Bar pizza worth the drive.</h2>
+          <p>Reviewers keep bringing up two things: the <strong>BBQ pulled pork pizza</strong>, and the <strong>"pizza fry,"</strong> cheesy bread baked the size of a whole pizza. Made for sharing. Or not.</p>
+          <ul class="menu-card">
+            <li><span>BBQ Pulled Pork Pizza</span><span class="dots"></span><span class="price">$ &mdash;</span></li>
+            <li><span>Pizza Fry (giant cheese bread)</span><span class="dots"></span><span class="price">$ &mdash;</span></li>
+            <li><span>House Pepperoni</span><span class="dots"></span><span class="price">$ &mdash;</span></li>
+            <li><span>Build Your Own</span><span class="dots"></span><span class="price">$ &mdash;</span></li>
+          </ul>
+          <p class="placeholder-note">Sample menu. Pizzas beyond the first two and all prices are placeholders for the owner to fill in.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="photo-band">
+      <figure class="pb pb-1"><img src="img/music.jpg" alt="A man in a cowboy hat playing acoustic guitar" loading="lazy"><figcaption>Good tunes</figcaption></figure>
+      <figure class="pb pb-2"><img src="img/whiskey.jpg" alt="Glasses of whiskey over ice" loading="lazy"><figcaption>Good pours</figcaption></figure>
+      <figure class="pb pb-3"><img src="img/cheers.jpg" alt="Two friends clinking pints of beer" loading="lazy"><figcaption>Good company</figcaption></figure>
+    </section>
+
+    <section class="reviews">
+      <div class="wrap">
+        <div class="sec-head light">
+          <p class="kicker">Word around town</p>
+          <h2>4.8 stars and counting.</h2>
+        </div>
+        <div class="review-row">
+          <blockquote class="review"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Great pizzas, especially the pulled pork BBQ.</p><cite>Paraphrased from a public review</cite></blockquote>
+          <blockquote class="review"><span class="qmark" aria-hidden="true">&ldquo;</span><p>A large selection of drinks.</p><cite>Paraphrased from a public review</cite></blockquote>
+          <blockquote class="review"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Plenty of parking if you get there early.</p><cite>Paraphrased from a public review</cite></blockquote>
+        </div>
+        <p class="placeholder-note light">Real quotes (with permission) would go here on the finished site.</p>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div class="visit-card">
+          <p class="kicker">Find us</p>
+          <h2>Come on out.</h2>
+          <address>
+            6484 WI-153<br>Hatley, WI 54440
+          </address>
+          <p class="phone-line"><a href="tel:+17154546656">(715) 454-6656</a></p>
+          <table class="hours">
+            <caption>Hours</caption>
+            <tbody>
+              <tr><th scope="row">Mon &ndash; Thu</th><td><span class="ph">[opens]</span> &ndash; 2 AM</td></tr>
+              <tr><th scope="row">Fri &ndash; Sat</th><td><span class="ph">[opens]</span> &ndash; 2 AM</td></tr>
+              <tr><th scope="row">Sunday</th><td><span class="ph">[opens]</span> &ndash; 2 AM</td></tr>
+            </tbody>
+          </table>
+          <p class="placeholder-note">Google lists the bar as open until 2 AM. Opening times are placeholders for the owner to confirm.</p>
+          <div class="visit-actions">
+            <a class="btn btn-amber" href="https://www.google.com/maps/search/?api=1&query=6484+WI-153+Hatley+WI+54440" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a class="btn btn-denim" href="tel:+17154546656">Call ahead</a>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe title="Map to Family Tradition Bar" src="https://maps.google.com/maps?q=6484%20WI-153%2C%20Hatley%2C%20WI%2054440&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p class="foot-brand">&#9733; Family Tradition Bar &#9733;</p>
+      <p>6484 WI-153, Hatley, WI 54440 &middot; <a href="tel:+17154546656">(715) 454-6656</a></p>
+      <p class="foot-note">Concept design, not the official website of Family Tradition Bar. Facts come from public listings; menu items beyond those named in public reviews, prices and opening times are placeholders. Photos are stock images from <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> (free license), not the bar's own.</p>
+      <p class="foot-note">Please drink responsibly.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky call bar on phones -->
+  <div class="callbar" aria-label="Quick actions">
+    <a href="tel:+17154546656" class="cb-call">&#9742; Call</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=6484+WI-153+Hatley+WI+54440" target="_blank" rel="noopener" class="cb-map">Directions</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
