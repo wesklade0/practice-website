@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept: Allan's Barber Chair | Merrill, WI</title>
+  <meta name="description" content="Allan's Barber Chair, a barber shop at 306 Grand Ave in Merrill, Wisconsin. Call (715) 921-0900 to book.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&family=Yellowtail&display=swap" rel="stylesheet">
+  <!-- This concept has its own stylesheet so it doesn't change the other concept sites -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon"><strong>Concept design.</strong> This is a sample made to show Allan's Barber Chair what a website could look like. It is not their official site. Details come from public listings.</div>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top" aria-label="Allan's Barber Chair, back to top">
+        <span class="mini-pole" aria-hidden="true"></span>
+        <span class="brand-text"><span class="script">Allan's</span> Barber Chair</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#cuts">Cuts</a>
+        <a href="#shop">The shop</a>
+        <a href="#visit">Visit</a>
+        <a class="call" href="tel:+17159210900">(715) 921-0900</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: big photo, barber pole running down the edge -->
+    <section class="hero">
+      <img class="hero-img" src="img/hero.jpg" alt="A barber trimming the top of a customer's hair with scissors and a comb" width="1800" height="1201" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="pole" aria-hidden="true"><span class="pole-cap"></span><span class="pole-glass"><span class="pole-stripes"></span></span><span class="pole-cap"></span></div>
+      <div class="wrap hero-copy">
+        <p class="eyebrow">Grand Avenue &middot; Merrill, Wisconsin</p>
+        <h1>A good haircut,<br><em>no fuss.</em></h1>
+        <p class="lead">Classic cuts, clean fades and beard trims on Grand Ave in downtown Merrill. Call ahead, grab a chair, walk out looking sharp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="tel:+17159210900"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call to book a chair</a>
+          <a class="btn btn-line" href="#cuts">See the cuts</a>
+        </div>
+        <div class="stars" role="img" aria-label="Rated 5.0 out of 5 from 18 Google reviews">
+          <span class="star-row" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span><b>5.0</b> from 18 Google reviews</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRIPE DIVIDER -->
+    <div class="stripe-band" aria-hidden="true"></div>
+
+    <!-- CUTS: price list with an interactive "build your visit" -->
+    <section class="cuts" id="cuts">
+      <div class="wrap cuts-grid">
+        <div class="cuts-head">
+          <p class="kicker">The menu</p>
+          <h2>Cuts &amp; shaves</h2>
+          <p>Tap what you're after. We'll add up the chair time and put it in your call, so booking takes ten seconds.</p>
+          <p class="placeholder-note"><span class="ph">$&nbsp;—</span> Services, times and prices here are samples. The shop fills in the real ones.</p>
+        </div>
+
+        <form class="menu-board" id="menu-board" aria-label="Pick your services">
+          <fieldset>
+            <legend>Haircuts <span>pick one</span></legend>
+            <label class="svc"><input type="radio" name="cut" value="Classic cut" data-min="30" checked><span class="svc-name">Classic cut<small>Scissors and clippers, finished with a hot neck shave</small></span><span class="dots" aria-hidden="true"></span><span class="ph">$&nbsp;—</span></label>
+            <label class="svc"><input type="radio" name="cut" value="Skin fade" data-min="40"><span class="svc-name">Skin fade<small>Blended down to the skin, sharp line-up</small></span><span class="dots" aria-hidden="true"></span><span class="ph">$&nbsp;—</span></label>
+            <label class="svc"><input type="radio" name="cut" value="Buzz cut" data-min="15"><span class="svc-name">Buzz cut<small>One guard all over, cleaned up edges</small></span><span class="dots" aria-hidden="true"></span><span class="ph">$&nbsp;—</span></label>
+            <label class="svc"><input type="radio" name="cut" value="Kid's cut (12 and under)" data-min="20"><span class="svc-name">Kid's cut<small>12 and under. Patience included.</small></span><span class="dots" aria-hidden="true"></span><span class="ph">$&nbsp;—</span></label>
+            <label class="svc"><input type="radio" name="cut" value="Senior cut" data-min="25"><span class="svc-name">Senior cut<small>65 and up</small></span><span class="dots" aria-hidden="true"></span><span class="ph">$&nbsp;—</span></label>
+            <label class="svc"><input type="radio" name="cut" value="" data-min="0"><span class="svc-name">No haircut today</span><span class="dots" aria-hidden="true"></span><span class="ph dim">—</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Add-ons <span>pick any</span></legend>
+            <label class="svc"><input type="checkbox" name="add" value="beard trim" data-min="15"><span class="svc-name">Beard trim &amp; shape</span><span class="dots" aria-hidden="true"></span><span class="ph">$&nbsp;—</span></label>
+            <label class="svc"><input type="checkbox" name="add" value="hot towel shave" data-min="30"><span class="svc-name">Hot towel straight-razor shave</span><span class="dots" aria-hidden="true"></span><span class="ph">$&nbsp;—</span></label>
+            <label class="svc"><input type="checkbox" name="add" value="eyebrow cleanup" data-min="5"><span class="svc-name">Eyebrow cleanup</span><span class="dots" aria-hidden="true"></span><span class="ph">$&nbsp;—</span></label>
+          </fieldset>
+
+          <div class="ticket" aria-live="polite">
+            <div class="ticket-top">
+              <span>Your visit</span>
+              <span class="ticket-time"><b id="t-min">30</b> min in the chair</span>
+            </div>
+            <p class="ticket-say">&ldquo;<span id="t-say">Hi, I'd like to book a classic cut.</span>&rdquo;</p>
+            <a class="btn btn-red btn-wide" id="t-call" href="tel:+17159210900">Call (715) 921-0900 to book</a>
+            <button class="copy" type="button" id="t-copy">Copy what to say</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- THE SHOP: photo strip and why people come back -->
+    <section class="shop" id="shop">
+      <div class="wrap">
+        <div class="shop-head">
+          <p class="kicker light">The shop</p>
+          <h2>Small shop. Full attention.</h2>
+        </div>
+        <div class="shop-grid">
+          <figure class="ph-card tall reveal"><img src="img/clipper.jpg" alt="A barber running clippers up the back of a customer's head" loading="lazy" width="1000" height="667"></figure>
+          <div class="why reveal">
+            <div class="why-item"><span class="num">01</span><div><h3>A barber who knows your cut</h3><p>Tell us once and get the same cut every visit. No explaining it all over again.</p></div></div>
+            <div class="why-item"><span class="num">02</span><div><h3>Right on Grand Ave</h3><p>Downtown Merrill, easy to swing by on your lunch or on the way home.</p></div></div>
+            <div class="why-item"><span class="num">03</span><div><h3>Five stars, every review</h3><p>18 Google reviews and all of them are 5 stars.</p></div></div>
+          </div>
+          <figure class="ph-card reveal"><img src="img/beard.jpg" alt="A barber shaping a customer's full beard with scissors" loading="lazy" width="1000" height="667"></figure>
+          <figure class="ph-card reveal"><img src="img/tools.jpg" alt="Clippers, scissors, a straight razor and combs laid out on a tray" loading="lazy" width="1000" height="667"></figure>
+          <figure class="ph-card reveal"><img src="img/station.jpg" alt="Clippers, a brush and a pomade tin on a barber's station" loading="lazy" width="1000" height="667"></figure>
+          <figure class="ph-card reveal"><img src="img/scissors.jpg" alt="A row of barber scissors hanging on a wooden wall" loading="lazy" width="1000" height="667"></figure>
+        </div>
+        <blockquote class="quote reveal">
+          <p>[Placeholder: a favorite customer review goes here, with the reviewer's first name.]</p>
+          <cite>A Google reviewer</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- VISIT: address, hours, map link -->
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div class="visit-card">
+          <p class="kicker">Come on in</p>
+          <h2>306 Grand Ave</h2>
+          <p class="addr">Merrill, WI 54452</p>
+          <div class="visit-actions">
+          <a class="btn btn-navy" href="https://www.google.com/maps/search/?api=1&amp;query=306+Grand+Ave+Merrill+WI+54452" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-red" href="tel:+17159210900">Call (715) 921-0900</a>
+          </div>
+        </div>
+        <div class="hours-card">
+          <h3>Hours</h3>
+          <table>
+            <tr><td>Monday</td><td class="ph-text">[hours]</td></tr>
+            <tr><td>Tuesday</td><td class="ph-text">[hours]</td></tr>
+            <tr><td>Wednesday</td><td class="ph-text">[hours]</td></tr>
+            <tr><td>Thursday</td><td class="ph-text">[hours]</td></tr>
+            <tr><td>Friday</td><td class="ph-text">[hours]</td></tr>
+            <tr><td>Saturday</td><td class="ph-text">[hours]</td></tr>
+            <tr><td>Sunday</td><td class="ph-text">[hours]</td></tr>
+          </table>
+          <p class="small">Hours are placeholders. This line will also say whether walk-ins are welcome.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="stripe-band thin" aria-hidden="true"></div>
+    <div class="wrap foot-inner">
+      <p class="foot-brand"><span class="script">Allan's</span> Barber Chair</p>
+      <p>306 Grand Ave, Merrill, WI 54452 &middot; <a href="tel:+17159210900">(715) 921-0900</a></p>
+      <p class="fine"><strong>Concept design, not their official site.</strong> Made as a sample for Allan's Barber Chair using details from public listings. Services, prices, hours and the review quote are placeholders. Photos are free stock images from <a href="https://www.pexels.com" rel="noopener">Pexels</a>, not photos of this shop.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky call bar on phones -->
+  <a class="callbar" href="tel:+17159210900"><span class="mini-pole" aria-hidden="true"></span>Call to book &middot; (715) 921-0900</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
