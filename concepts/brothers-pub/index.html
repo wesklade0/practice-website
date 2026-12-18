@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept: Brothers' Pub | Shawano Lake, WI</title>
+  <meta name="description" content="Burgers, homemade pizza, wings and a Friday fish fry on Shawano Lake. 16 taps, 21 TVs and a big outdoor patio where leashed dogs are welcome.">
+  <meta name="theme-color" content="#0d1d36">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon"><strong>Concept design.</strong> A sample made to show Brothers' Pub what a website could look like. Not their official site. Details come from public listings; photos are free stock from Unsplash.</div>
+
+  <header class="top" id="top">
+    <a class="brand" href="#top" aria-label="Brothers' Pub, home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="22" r="11" fill="var(--sun)"/>
+        <rect x="0" y="27" width="48" height="21" fill="var(--navy)"/>
+        <path d="M2 32c4-3 8-3 12 0s8 3 12 0 8-3 12 0 6 2 8 1" stroke="var(--sun)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M8 39c4-3 8-3 12 0s8 3 12 0 8-3 10-1" stroke="var(--foam)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">Brothers' Pub</span><span class="brand-sub">on Shawano Lake</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#friday">Fish fry</a>
+      <a href="#patio">Patio</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-sun" href="tel:+17155245212">Call (715) 524-5212</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-img" src="img/hero.jpg" alt="Wooden dock running out into a calm Wisconsin lake under an orange and pink sunset">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="hero-kicker">Lake Drive &middot; Shawano, Wisconsin</p>
+        <h1>Burgers, taps<br>&amp; sunsets <span>by the lake.</span></h1>
+        <p class="hero-lead">Homemade pizza, festival-style cheese curds, 16 beers on tap and 21 big screens, on Lake Drive by Shawano Lake. Come off the water hungry.</p>
+        <div class="hero-actions">
+          <a class="btn btn-sun" href="#menu">See the menu</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=N5867+Lake+Dr+Shawano+WI+54166">Get directions</a>
+        </div>
+      </div>
+      <ul class="proof" aria-label="At a glance">
+        <li><b>4.6&#9733;</b><span>861 Google reviews</span></li>
+        <li><b>16</b><span>beers on tap</span></li>
+        <li><b>21</b><span>big-screen TVs</span></li>
+        <li><b>Fri</b><span>fish fry</span></li>
+      </ul>
+      <svg class="wave wave-hero" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v40H0z"/></svg>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The menu</p>
+          <h2>Pick a section, pull up a stool.</h2>
+          <p class="note">Items come from public photos and listings. Prices are placeholders until the pub shares its real menu.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Menu sections">
+          <button role="tab" aria-selected="true" aria-controls="p-starters" id="t-starters">Starters</button>
+          <button role="tab" aria-selected="false" aria-controls="p-burgers" id="t-burgers" tabindex="-1">Burgers &amp; sandwiches</button>
+          <button role="tab" aria-selected="false" aria-controls="p-pizza" id="t-pizza" tabindex="-1">Homemade pizza</button>
+          <button role="tab" aria-selected="false" aria-controls="p-fish" id="t-fish" tabindex="-1">Friday fish</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-starters" aria-labelledby="t-starters">
+          <img src="img/curds.jpg" alt="Basket of fried cheese curds with a cup of ranch on a patio table" loading="lazy">
+          <ul class="items">
+            <li><span>Festival-style cheese curds</span><i></i><em>$&nbsp;&ndash;</em><small>Wisconsin curds, beer-battered, ranch on the side</small></li>
+            <li><span>Wings</span><i></i><em>$&nbsp;&ndash;</em><small>Bone-in, tossed in your pick of sauce</small></li>
+            <li><span>Fish tacos</span><i></i><em>$&nbsp;&ndash;</em><small>Crispy fish, slaw and a squeeze of lime</small></li>
+            <li><span>House salad or wrap</span><i></i><em>$&nbsp;&ndash;</em><small>Lighter side for a long day on the boat</small></li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-burgers" aria-labelledby="t-burgers" hidden>
+          <img src="img/burger.jpg" alt="Bacon cheeseburger with a pile of fries" loading="lazy">
+          <ul class="items">
+            <li><span>Pig &amp; Cow Burger</span><i></i><em>$&nbsp;&ndash;</em><small>House favorite. Details to come from the pub</small></li>
+            <li><span>Avocado Southwest</span><i></i><em>$&nbsp;&ndash;</em><small>Try it with sweet potato fries</small></li>
+            <li><span>Spicy Pepperjack</span><i></i><em>$&nbsp;&ndash;</em><small>Pepper jack and jalape&ntilde;os</small></li>
+            <li><span>Ranch Triple Cheeseburger</span><i></i><em>$&nbsp;&ndash;</em><small>Three cheeses, ranch, no apologies</small></li>
+            <li><span>Chicken Bacon Ranch</span><i></i><em>$&nbsp;&ndash;</em><small>Sandwich with bacon and ranch</small></li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-pizza" aria-labelledby="t-pizza" hidden>
+          <img src="img/pizza.jpg" alt="Pepperoni pizza fresh out of the oven" loading="lazy">
+          <ul class="items">
+            <li><span>Pepperoni</span><i></i><em>$&nbsp;&ndash;</em><small>Homemade crust, cupped pepperoni</small></li>
+            <li><span>Supreme</span><i></i><em>$&nbsp;&ndash;</em><small>Sample item, owner to confirm</small></li>
+            <li><span>Build your own</span><i></i><em>$&nbsp;&ndash;</em><small>Sizes and toppings to come from the pub</small></li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-fish" aria-labelledby="t-fish" hidden>
+          <img src="img/tacos.jpg" alt="Fish tacos topped with radish and cilantro" loading="lazy">
+          <ul class="items">
+            <li><span>Friday fish fry</span><i></i><em>$&nbsp;&ndash;</em><small>Fish, sides and the full Friday menu (details to come)</small></li>
+            <li><span>Fish tacos</span><i></i><em>$&nbsp;&ndash;</em><small>Also on the regular menu</small></li>
+          </ul>
+        </div>
+
+        <p class="menu-cta">Want it to go? <a href="tel:+17155245212">Call (715) 524-5212</a> and it'll be ready when you get here.</p>
+      </div>
+    </section>
+
+    <section class="friday" id="friday">
+      <div class="wrap friday-inner">
+        <div class="friday-copy reveal">
+          <p class="script">It's Friday somewhere.</p>
+          <h2>Friday fish fry on the lake.</h2>
+          <p>The Wisconsin tradition, done the pub way. Grab a table inside with the game on, or take it out to the patio while the sun drops behind the water.</p>
+          <p class="countdown" id="fishCountdown" aria-live="polite"></p>
+          <a class="btn btn-sun" href="tel:+17155245212">Call ahead</a>
+        </div>
+        <figure class="friday-photo reveal">
+          <img src="img/sunset-beer.jpg" alt="A glass of beer held up against a sunset over the water" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="patio" id="patio">
+      <div class="wrap">
+        <div class="section-head light">
+          <p class="eyebrow">Inside or out</p>
+          <h2>Something for every kind of lake day.</h2>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">&#9728;</div>
+            <h3>The big patio</h3>
+            <p>A large outdoor seating area for summer nights. Leashed dogs are welcome out here, so bring the boat crew, four legs included.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">&#9654;</div>
+            <h3>21 big screens</h3>
+            <p>Packers Sundays, Brewers nights, Badgers Saturdays. There's a screen in view from every seat.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">&#127866;</div>
+            <h3>16 taps</h3>
+            <p>Sixteen cold ones on tap. The live tap list goes here once the pub sends it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="wrap">
+        <p class="big-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p class="big-number"><b>4.6</b> from <b>861</b> Google reviews</p>
+        <p class="review-note">Space for two or three real review quotes, picked with the owner.</p>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-inner">
+        <div>
+          <p class="eyebrow">Find us</p>
+          <h2>On Lake Drive, Shawano.</h2>
+          <address>N5867 Lake Dr<br>Shawano, WI 54166</address>
+          <p><a class="phone-big" href="tel:+17155245212">(715) 524-5212</a></p>
+          <div class="hero-actions">
+            <a class="btn btn-sun" href="https://www.google.com/maps/search/?api=1&amp;query=N5867+Lake+Dr+Shawano+WI+54166">Directions</a>
+            <a class="btn btn-line" href="https://www.facebook.com/search/top?q=Brothers%27%20Pub%20Shawano">Facebook</a>
+          </div>
+        </div>
+        <div class="hours">
+          <h3>Hours <small>(placeholder)</small></h3>
+          <table id="hoursTable">
+            <tr data-day="1"><td>Monday</td><td>11 am &ndash; close</td></tr>
+            <tr data-day="2"><td>Tuesday</td><td>11 am &ndash; close</td></tr>
+            <tr data-day="3"><td>Wednesday</td><td>11 am &ndash; close</td></tr>
+            <tr data-day="4"><td>Thursday</td><td>11 am &ndash; close</td></tr>
+            <tr data-day="5"><td>Friday</td><td>11 am &ndash; close</td></tr>
+            <tr data-day="6"><td>Saturday</td><td>11 am &ndash; close</td></tr>
+            <tr data-day="0"><td>Sunday</td><td>11 am &ndash; close</td></tr>
+          </table>
+          <p class="note">Real hours to come from the owner. Today is highlighted.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">Brothers' Pub &middot; Shawano Lake, Wisconsin</p>
+    <p>Concept design, not the official website. Business details from public listings (Travel Wisconsin, BringFido, Google). Photos are free stock from <a href="https://unsplash.com">Unsplash</a> by Dave Hoefler, Paul Esch-Laurent, Jonathan Borba, Alan Hardman, Amie Watson and Giulio Del Prete. They are not photos of Brothers' Pub.</p>
+  </footer>
+
+  <div class="callbar">
+    <a href="tel:+17155245212">Call</a>
+    <a href="#menu">Menu</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=N5867+Lake+Dr+Shawano+WI+54166">Directions</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
