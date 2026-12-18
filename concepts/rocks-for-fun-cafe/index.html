@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept: Rocks For Fun Cafe | Pasties in Tigerton, WI</title>
+  <meta name="description" content="Rocks For Fun Cafe on Highway 45 in Tigerton, Wisconsin. Thirty-some kinds of take-and-bake pasties, and hundreds of googly-eyed rock creations on the walls.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&family=Gochi+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon"><strong>Concept design.</strong> A sample made to show Rocks For Fun Cafe what a website could look like. It is not their official site. Details come from public listings and news stories.</div>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top" aria-label="Rocks For Fun Cafe, back to top">
+        <svg class="brand-rock" viewBox="0 0 64 52" aria-hidden="true">
+          <path d="M6 38 C2 26 10 10 26 7 C40 4 56 10 59 24 C62 38 52 47 34 48 C18 49 9 46 6 38 Z" fill="#8a8f98"/>
+          <path d="M14 18 C20 11 30 9 38 10" stroke="#b9bdc4" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="24" cy="27" r="8" fill="#fff" stroke="#1c1d21" stroke-width="2"/><circle cx="26" cy="29" r="3.6" fill="#1c1d21"/>
+          <circle cx="42" cy="26" r="9" fill="#fff" stroke="#1c1d21" stroke-width="2"/><circle cx="40" cy="29" r="4" fill="#1c1d21"/>
+        </svg>
+        <span>Rocks For Fun <em>Cafe</em></span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#pasties">Pasties</a>
+        <a href="#rocks">The Rocks</a>
+        <a href="#story">Story</a>
+        <a href="#visit">Visit</a>
+        <a class="call" href="tel:+17155352008">(715) 535-2008</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <img class="hero-img" src="img/hero-googly.jpg" alt="A pile of big gray stones with googly eyes, all staring at the camera" width="1800" height="1350" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="kicker"><span class="gem g-amethyst"></span> Highway 45 &middot; Tigerton, Wisconsin</p>
+        <h1>Pasties that <span class="wobble">rock.</span><br>Rocks that <span class="look">look back.</span></h1>
+        <p class="lead">Thirty-some kinds of take-and-bake pasties, made with a secret 21 herbs and spices, served in a little roadside cafe where hundreds of googly-eyed rock creations cover every wall.</p>
+        <div class="open-sign" role="status">
+          <span class="bulb" aria-hidden="true"></span>
+          <span id="open-text">Open 8 AM to 5 PM, closed Tuesdays</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-gem" href="tel:+17155352008">Call ahead for pasties</a>
+          <a class="btn btn-line" href="#visit">Get directions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACTS -->
+    <section class="facts" aria-label="Quick facts">
+      <div class="wrap facts-row">
+        <div class="fact"><b data-count="30" data-suffix="+">30+</b><span>pasty varieties</span></div>
+        <div class="fact"><b data-count="558">558</b><span>rock creations, give or take</span></div>
+        <div class="fact"><b data-count="22" data-suffix="+">22+</b><span>countries have visited</span></div>
+        <div class="fact"><b>4.4<small>&#9733;</small></b><span>from 120 Google reviews</span></div>
+      </div>
+    </section>
+
+    <!-- PASTIES: filter + call-in list -->
+    <section class="pasties" id="pasties">
+      <div class="wrap">
+        <div class="menu-intro">
+          <div class="sec-head">
+            <p class="eyebrow">The menu</p>
+            <h2>Pick your pasties.</h2>
+            <p>Every pasty is a hand-folded pocket of flaky crust and a hearty filling. Tap the ones you want and we'll build a list you can read off when you call.</p>
+          </div>
+          <figure class="menu-photo">
+            <img src="img/pasty-cut.jpg" alt="Golden baked pasties on a wooden board, two cut open to show a hearty filling" width="1200" height="896" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="chips" role="group" aria-label="Filter pasties">
+          <button class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="classic" aria-pressed="false">Classics</button>
+          <button class="chip" data-filter="meaty" aria-pressed="false">Hearty &amp; meaty</button>
+          <button class="chip" data-filter="breakfast" aria-pressed="false">Breakfast</button>
+          <button class="chip" data-filter="veggie" aria-pressed="false">No meat</button>
+          <button class="chip" data-filter="oddball" aria-pressed="false">Oddballs</button>
+        </div>
+
+        <div class="menu-layout">
+          <ul class="pasty-grid" id="pasty-grid">
+            <li class="pasty" data-tags="classic meaty" data-gem="amethyst">
+              <span class="tag">Fan favorite</span>
+              <h3>Traditional</h3>
+              <p>Beef, potato, and root vegetables, the way the miners packed them.</p>
+              <button class="add" data-name="Traditional">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty" data-tags="classic meaty" data-gem="citrine">
+              <span class="tag">Fan favorite</span>
+              <h3>Yooper Rutabaga</h3>
+              <p>Beef, potato, rutabaga, carrot, and onion. The real Upper Peninsula deal.</p>
+              <button class="add" data-name="Yooper Rutabaga">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty" data-tags="classic veggie" data-gem="emerald">
+              <h3>Vegetable</h3>
+              <p>All the good stuff from the Yooper, minus the beef.</p>
+              <button class="add" data-name="Vegetable">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty" data-tags="breakfast meaty" data-gem="citrine">
+              <span class="tag">Morning pick</span>
+              <h3>Breakfast</h3>
+              <p>Sausage gravy in a biscuit crust. Basically an omelet you can hold.</p>
+              <button class="add" data-name="Breakfast">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty" data-tags="meaty oddball" data-gem="ruby">
+              <h3>Spaghetti &amp; Meatball</h3>
+              <p>Pasta night, folded up in a crust. Sounds odd, tastes right.</p>
+              <button class="add" data-name="Spaghetti &amp; Meatball">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty" data-tags="meaty" data-gem="sapphire">
+              <h3>Philly Cheesesteak</h3>
+              <p>Shaved beef and melty cheese in a golden pocket.</p>
+              <button class="add" data-name="Philly Cheesesteak">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty" data-tags="meaty" data-gem="emerald">
+              <h3>Chicken</h3>
+              <p>Tender chicken and vegetables. A good one for the kids.</p>
+              <button class="add" data-name="Chicken">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty" data-tags="meaty oddball" data-gem="ruby">
+              <h3>Twin Cheezy Dogs</h3>
+              <p>Two hot dogs and cheddar tucked in one crust. Yes, really.</p>
+              <button class="add" data-name="Twin Cheezy Dogs">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty" data-tags="meaty" data-gem="amethyst">
+              <h3>Reuben</h3>
+              <p>Corned beef, kraut, and Swiss, deli style.</p>
+              <button class="add" data-name="Reuben">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty" data-tags="meaty oddball" data-gem="ruby">
+              <h3>Ribs</h3>
+              <p>Saucy rib meat for the barbecue crowd.</p>
+              <button class="add" data-name="Ribs">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty" data-tags="oddball" data-gem="sapphire">
+              <h3>Tuna</h3>
+              <p>A Friday-style pocket for the fish fans.</p>
+              <button class="add" data-name="Tuna">Add <span aria-hidden="true">+</span></button>
+            </li>
+            <li class="pasty more" data-tags="classic meaty breakfast veggie oddball">
+              <h3>&hellip;and 20-some more</h3>
+              <p>The case changes. Ask what's in the freezer today.</p>
+              <a class="add add-call" href="tel:+17155352008">Call to ask</a>
+            </li>
+          </ul>
+
+          <aside class="order-card" aria-live="polite">
+            <div class="order-top">
+              <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 22 C1 12 9 4 20 4 C31 4 39 12 37 22 C35 29 27 30 20 30 C13 30 5 29 3 22 Z" fill="#d6a756"/><path d="M6 21 Q20 12 34 21" stroke="#b07f32" stroke-width="2" fill="none"/><path d="M8 24 l2 -2 l2 2 l2 -2 l2 2 l2 -2 l2 2 l2 -2 l2 2 l2 -2 l2 2 l2 -2 l2 2" stroke="#b07f32" stroke-width="1.6" fill="none"/></svg>
+              <h3>Your call-in list</h3>
+            </div>
+            <p class="order-empty" id="order-empty">Tap <b>Add</b> on a pasty to start a list.</p>
+            <ul class="order-list" id="order-list"></ul>
+            <div class="order-foot" id="order-foot" hidden>
+              <p class="order-count"><b id="order-total">0</b> pasties</p>
+              <p class="order-tip" id="order-tip">Buy more, save more: the price per pasty drops the more you take home.</p>
+              <a class="btn btn-gem btn-block" href="tel:+17155352008">Call it in</a>
+              <button class="clear" id="order-clear" type="button">Clear list</button>
+            </div>
+          </aside>
+        </div>
+        <p class="note">Pasty names come from news stories about the shop. Descriptions are written for this sample. Prices are not shown because they aren't public; the owner would add them.</p>
+      </div>
+    </section>
+
+    <!-- TAKE AND BAKE -->
+    <section class="bake">
+      <div class="wrap bake-grid">
+        <figure class="bake-photo">
+          <img src="img/take-and-bake.jpg" alt="Rows of unbaked, hand-crimped pasties on a floured board" width="1200" height="1800" loading="lazy">
+          <figcaption>Folded by hand. Frozen for the road.</figcaption>
+        </figure>
+        <div class="bake-text">
+          <p class="eyebrow">Take &amp; bake</p>
+          <h2>Grab a bag for the freezer.</h2>
+          <p>Rocks For Fun is take-out only, and pasties go home frozen so you can stock up. Here's how to cook them:</p>
+          <ol class="steps">
+            <li><span class="step-gem g-citrine">1</span><div><b>Oven</b><p>Best for a flaky, golden crust. Ask at the counter for the time and temperature.</p></div></li>
+            <li><span class="step-gem g-emerald">2</span><div><b>Air fryer</b><p>Nearly as crispy, and quicker on a weeknight.</p></div></li>
+            <li><span class="step-gem g-sapphire">3</span><div><b>Microwave</b><p>About 3 minutes when you're in a hurry. Softer crust, same filling.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROCK GALLERY: eyes follow your pointer -->
+    <section class="rocks" id="rocks">
+      <div class="wrap">
+        <div class="sec-head light">
+          <p class="eyebrow">The collection</p>
+          <h2>Meet the locals.</h2>
+          <p>Hundreds of rocks, each with a pun on its caption card. They're watching you. Tap one and say hi.</p>
+        </div>
+        <ul class="rock-wall" id="rock-wall">
+          <li class="rock-card" data-gem="amethyst">
+            <button class="rock-btn" type="button" aria-label="Rockoon: a stone made into a raccoon">
+              <svg class="rock" viewBox="0 0 160 120" aria-hidden="true">
+                <path class="stone" d="M14 84 C6 52 30 20 72 16 C116 12 150 34 148 70 C146 100 118 110 80 110 C44 110 20 104 14 84 Z" fill="#6f747c"/>
+                <path d="M30 56 C54 44 104 44 130 56 L128 74 C104 64 56 64 32 74 Z" fill="#2c2e33"/>
+                <path d="M40 22 L52 6 L60 24 Z M104 22 L114 6 L124 26 Z" fill="#5c6068"/>
+                <g class="eye"><circle cx="58" cy="62" r="15" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="58" cy="62" r="6.5" fill="#1c1d21"/></g>
+                <g class="eye"><circle cx="102" cy="62" r="15" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="102" cy="62" r="6.5" fill="#1c1d21"/></g>
+                <ellipse cx="80" cy="86" rx="6" ry="4" fill="#1c1d21"/>
+              </svg>
+            </button>
+            <h3>Rockoon</h3>
+            <p class="caption">"Trash panda? I prefer <i>gravel</i> panda."</p>
+          </li>
+          <li class="rock-card" data-gem="ruby">
+            <button class="rock-btn" type="button" aria-label="Jail House Rock: a rock behind bars">
+              <svg class="rock" viewBox="0 0 160 120" aria-hidden="true">
+                <path class="stone" d="M18 88 C10 60 28 28 70 22 C112 16 146 36 144 72 C142 100 112 110 78 110 C46 110 24 106 18 88 Z" fill="#7d8189"/>
+                <g class="eye"><circle cx="62" cy="60" r="14" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="62" cy="60" r="6" fill="#1c1d21"/></g>
+                <g class="eye"><circle cx="100" cy="58" r="12" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="100" cy="58" r="5.5" fill="#1c1d21"/></g>
+                <path d="M68 88 Q80 82 92 88" stroke="#1c1d21" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <g stroke="#2c2e33" stroke-width="6" stroke-linecap="round"><path d="M34 8 V116"/><path d="M64 8 V116"/><path d="M96 8 V116"/><path d="M126 8 V116"/></g>
+                <path d="M20 10 H140" stroke="#2c2e33" stroke-width="7" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <h3>Jail House Rock</h3>
+            <p class="caption">Doing hard time. Mostly granite time.</p>
+          </li>
+          <li class="rock-card" data-gem="sapphire">
+            <button class="rock-btn" type="button" aria-label="Levitating Rock: a rock floating above a shadow">
+              <svg class="rock float" viewBox="0 0 160 120" aria-hidden="true">
+                <ellipse class="shadow" cx="80" cy="112" rx="40" ry="5" fill="rgba(0,0,0,.35)"/>
+                <g class="lift">
+                  <path class="stone" d="M28 62 C22 38 44 14 80 12 C116 10 138 30 134 56 C130 80 108 88 80 88 C52 88 32 82 28 62 Z" fill="#8a8f98"/>
+                  <g class="eye"><circle cx="64" cy="48" r="13" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="64" cy="48" r="5.5" fill="#1c1d21"/></g>
+                  <g class="eye"><circle cx="98" cy="48" r="13" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="98" cy="48" r="5.5" fill="#1c1d21"/></g>
+                  <ellipse cx="81" cy="72" rx="7" ry="5" fill="#1c1d21"/>
+                </g>
+              </svg>
+            </button>
+            <h3>Levitating Rock</h3>
+            <p class="caption">No strings attached. (Please don't check.)</p>
+          </li>
+          <li class="rock-card" data-gem="citrine">
+            <button class="rock-btn" type="button" aria-label="Rocking Stone: a rock sitting in a tiny rocking chair">
+              <svg class="rock rocker" viewBox="0 0 160 120" aria-hidden="true">
+                <g class="sway">
+                  <path d="M40 30 V96 M120 30 V96" stroke="#9a6a3a" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M40 34 H120" stroke="#9a6a3a" stroke-width="5"/>
+                  <path d="M22 104 Q80 124 138 104" stroke="#9a6a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <path class="stone" d="M44 88 C38 66 54 44 80 42 C106 40 124 58 120 80 C118 96 102 100 80 100 C60 100 48 98 44 88 Z" fill="#7d8189"/>
+                  <g class="eye"><circle cx="70" cy="70" r="11" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="70" cy="70" r="5" fill="#1c1d21"/></g>
+                  <g class="eye"><circle cx="96" cy="70" r="11" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="96" cy="70" r="5" fill="#1c1d21"/></g>
+                </g>
+              </svg>
+            </button>
+            <h3>Rocking Stone</h3>
+            <p class="caption">Retired. Takes it slow these days.</p>
+          </li>
+          <li class="rock-card" data-gem="emerald">
+            <button class="rock-btn" type="button" aria-label="Leap Rock: a rock with a little green frog on top">
+              <svg class="rock" viewBox="0 0 160 120" aria-hidden="true">
+                <path class="stone" d="M14 90 C8 64 30 40 72 36 C116 32 150 50 148 80 C146 104 116 112 80 112 C44 112 20 108 14 90 Z" fill="#6f747c"/>
+                <g class="eye"><circle cx="60" cy="76" r="12" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="60" cy="76" r="5.5" fill="#1c1d21"/></g>
+                <g class="eye"><circle cx="100" cy="76" r="12" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="100" cy="76" r="5.5" fill="#1c1d21"/></g>
+                <g class="frog">
+                  <ellipse cx="82" cy="32" rx="20" ry="11" fill="#3fae5a"/>
+                  <circle cx="72" cy="20" r="6" fill="#3fae5a"/><circle cx="92" cy="20" r="6" fill="#3fae5a"/>
+                  <circle cx="72" cy="19" r="2.6" fill="#1c1d21"/><circle cx="92" cy="19" r="2.6" fill="#1c1d21"/>
+                  <path d="M74 34 Q82 39 90 34" stroke="#1d6b33" stroke-width="2" fill="none"/>
+                </g>
+              </svg>
+            </button>
+            <h3>Leap Rock</h3>
+            <p class="caption">Only shows up once every four years. Today's your day.</p>
+          </li>
+          <li class="rock-card" data-gem="amethyst">
+            <button class="rock-btn" type="button" aria-label="Moo-moo Rock: a rock painted like a Holstein cow">
+              <svg class="rock" viewBox="0 0 160 120" aria-hidden="true">
+                <path class="stone" d="M16 86 C8 56 32 24 74 20 C118 16 150 38 146 72 C142 102 112 110 78 110 C44 110 22 106 16 86 Z" fill="#f2f0ea"/>
+                <path d="M30 40 C44 30 60 36 56 50 C52 62 32 60 30 40 Z M108 28 C128 26 140 44 128 54 C116 62 100 44 108 28 Z M40 92 C52 82 70 92 62 102 C54 108 38 104 40 92 Z" fill="#1c1d21"/>
+                <g class="eye"><circle cx="64" cy="62" r="12" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="64" cy="62" r="5.5" fill="#1c1d21"/></g>
+                <g class="eye"><circle cx="98" cy="62" r="12" fill="#fff" stroke="#1c1d21" stroke-width="2.5"/><circle class="pupil" cx="98" cy="62" r="5.5" fill="#1c1d21"/></g>
+                <ellipse cx="82" cy="90" rx="22" ry="12" fill="#f3a6b5"/><circle cx="74" cy="90" r="3" fill="#b3556a"/><circle cx="90" cy="90" r="3" fill="#b3556a"/>
+              </svg>
+            </button>
+            <h3>Moo-moo Rock</h3>
+            <p class="caption">Wisconsin's finest. Ask about the moo-juice.</p>
+          </li>
+        </ul>
+        <p class="note light">Rock names come from news stories about the collection. The drawings and captions here are playful stand-ins; real photos of the rocks would go here.</p>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story" id="story">
+      <div class="wrap story-grid">
+        <div class="story-text">
+          <p class="eyebrow">Our story</p>
+          <h2>One man, a lot of rocks, and a good pasty recipe.</h2>
+          <p>Don McClellan did a little of everything: Navy sailor, factory hand, salesman, mechanic, store owner. Around 2000 he started picking up rocks and seeing what he could turn them into. In 2006 he bought this little cafe on Highway 45 and the rocks moved in with him.</p>
+          <p>Pasties joined the menu in 2008, and they were such a hit that by 2010 they <em>were</em> the menu. Since 2016 the shop has been take-out only. Don passed in 2022, and his son Jim keeps the oven warm, the freezer full, and every googly eye pointed at the door.</p>
+          <blockquote>
+            <p>&ldquo;He liked to take a rock and see what he could do with it, to make someone laugh or smile.&rdquo;</p>
+            <cite>Jim McClellan, on his dad</cite>
+          </blockquote>
+        </div>
+        <figure class="story-photo">
+          <img src="img/rock-table.jpg" alt="Smooth river stones sorted on a dark tray, with shells and pebbles scattered on a wooden floor" width="1200" height="1569" loading="lazy">
+          <span class="sticky-note">Est. 2006<br><small>on Hwy 45</small></span>
+        </figure>
+      </div>
+      <ol class="timeline wrap" aria-label="Timeline">
+        <li><b>~2000</b><span>Don starts making rock art</span></li>
+        <li><b>2006</b><span>Buys the cafe on Hwy 45</span></li>
+        <li><b>2008</b><span>Pasties hit the menu</span></li>
+        <li><b>2016</b><span>Goes take-out only</span></li>
+        <li><b>Today</b><span>Jim carries it on</span></li>
+      </ol>
+    </section>
+
+    <!-- REVIEWS (placeholders) -->
+    <section class="reviews">
+      <div class="wrap">
+        <div class="sec-head center">
+          <p class="eyebrow">What people say</p>
+          <h2>4.4 stars and a lot of smiles.</h2>
+        </div>
+        <div class="review-row">
+          <figure class="review g-b-amethyst"><blockquote>&ldquo;You've never seen more googly eyes outside an arts and crafts store.&rdquo;</blockquote><figcaption>OnlyInYourState</figcaption></figure>
+          <figure class="review g-b-citrine"><blockquote>&ldquo;These aren't just boulders.&rdquo;</blockquote><figcaption>Milwaukee Record</figcaption></figure>
+          <figure class="review g-b-emerald placeholder"><blockquote>&ldquo;A real customer review from Google would go here.&rdquo;</blockquote><figcaption>Placeholder</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div class="visit-card">
+          <p class="eyebrow">Come see us</p>
+          <h2>Find the rocks on Highway 45.</h2>
+          <address>
+            <b>Rocks For Fun Cafe</b><br>
+            N4581 US-45<br>
+            Tigerton, WI 54486
+          </address>
+          <p class="drive">North of Tigerton, on the way up to Wittenberg and Antigo.</p>
+          <div class="visit-actions">
+            <a class="btn btn-gem" href="https://www.google.com/maps/search/?api=1&amp;query=Rocks+For+Fun+Cafe+N4581+US-45+Tigerton+WI+54486" target="_blank" rel="noopener">Open in Maps</a>
+            <a class="btn btn-dark" href="tel:+17155352008">(715) 535-2008</a>
+          </div>
+        </div>
+        <div class="hours-card">
+          <h3>Hours</h3>
+          <table class="hours" id="hours">
+            <tr data-day="1"><td>Monday</td><td>8 AM &ndash; 5 PM</td></tr>
+            <tr data-day="2" class="closed"><td>Tuesday</td><td>Closed</td></tr>
+            <tr data-day="3"><td>Wednesday</td><td>8 AM &ndash; 5 PM</td></tr>
+            <tr data-day="4"><td>Thursday</td><td>8 AM &ndash; 5 PM</td></tr>
+            <tr data-day="5"><td>Friday</td><td>8 AM &ndash; 5 PM</td></tr>
+            <tr data-day="6"><td>Saturday</td><td>8 AM &ndash; 5 PM</td></tr>
+            <tr data-day="0"><td>Sunday</td><td>8 AM &ndash; 5 PM</td></tr>
+          </table>
+          <p class="note">Hours are from public listings, which don't all agree. The owner would confirm them.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p class="foot-brand"><b>Rocks For Fun Cafe</b> &middot; Tigerton, Wisconsin &middot; <a href="tel:+17155352008">(715) 535-2008</a></p>
+      <p>Concept design, not the official website. Photos are free stock images from Unsplash (John Cameron, Patryk Pastewski, Anton, Sunira Moses, Zdenka Sramek), not the shop's own pasties or rocks. Rock drawings are illustrations made for this sample.</p>
+    </div>
+  </footer>
+
+  <a class="mobile-call" href="tel:+17155352008"><span class="gem g-citrine" aria-hidden="true"></span> Call (715) 535-2008</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
