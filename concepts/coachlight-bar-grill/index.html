@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept: Coachlight Bar &amp; Grill | Shawano, WI</title>
+  <meta name="description" content="Friday fish fry, Thursday wings, broasted chicken and cold drinks on Lake Drive near Shawano Lake, Wisconsin.">
+  <meta name="theme-color" content="#2a0a10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/lamps.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon"><strong>Concept design, not their official site.</strong> A sample made to show Coachlight Bar &amp; Grill what a website could look like. Details come from public listings; photos are stock from Unsplash.</div>
+
+  <!-- The coach lamp, drawn once and reused everywhere with <use>. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="lamp" viewBox="0 0 64 100">
+      <path d="M32 2v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M14 30 L32 17 L50 30 Z" fill="currentColor"/>
+      <rect x="12" y="29" width="40" height="5" rx="1.5" fill="currentColor"/>
+      <path d="M16 34 L20 74 H44 L48 34 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M32 34 V74" stroke="currentColor" stroke-width="2"/>
+      <path class="flame" d="M32 46 C27 54 28 62 32 64 C36 62 37 54 32 46 Z"/>
+      <rect x="17" y="74" width="30" height="5" rx="1.5" fill="currentColor"/>
+      <path d="M26 79 L28 90 H36 L38 79" fill="currentColor"/>
+      <path d="M22 96 H42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="top" id="top">
+    <a class="brand" href="#top" aria-label="Coachlight Bar and Grill, home">
+      <svg class="brand-lamp" aria-hidden="true"><use href="#lamp"/></svg>
+      <span class="brand-text"><span class="brand-name">Coachlight</span><span class="brand-sub">Bar &amp; Grill · Shawano</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#tonight">Tonight</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Hours &amp; directions</a>
+      <a class="btn btn-lamp" href="tel:+17155243063">(715) 524-3063</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-img" src="img/lamps.jpg" alt="A row of warm brass lamps glowing along a dark wooden bar">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> <span id="open-status">On Lake Drive, by Shawano Lake</span></p>
+        <h1>The light's on<br><em>at the Coachlight.</em></h1>
+        <p class="lede">Friday fish fry, Thursday wing night, broasted chicken by the dozen, and a seat at the bar with the game on. Pull up a stool.</p>
+        <div class="hero-cta">
+          <a class="btn btn-lamp" href="#tonight">What's on tonight</a>
+          <a class="btn btn-ghost" href="#visit">Get directions</a>
+        </div>
+        <div class="stars" aria-label="Rated 4.4 out of 5 from 258 Google reviews">
+          <span class="star-row" aria-hidden="true">★★★★<span class="half">★</span></span>
+          <span><strong>4.4</strong> from 258 reviews</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive: pick a night, see what's cooking. Today is chosen automatically. -->
+    <section class="tonight" id="tonight">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <svg class="sec-lamp" aria-hidden="true"><use href="#lamp"/></svg>
+          <p class="kicker">Night by night</p>
+          <h2>What's cooking <em>tonight?</em></h2>
+        </div>
+        <div class="days reveal" role="tablist" aria-label="Day of the week">
+          <button role="tab" data-day="0">Sun</button>
+          <button role="tab" data-day="1">Mon</button>
+          <button role="tab" data-day="2">Tue</button>
+          <button role="tab" data-day="3">Wed</button>
+          <button role="tab" data-day="4">Thu</button>
+          <button role="tab" data-day="5">Fri</button>
+          <button role="tab" data-day="6">Sat</button>
+        </div>
+        <article class="special reveal" id="special" role="tabpanel" aria-live="polite">
+          <div class="special-photo"><img id="special-img" src="img/fish.jpg" alt=""></div>
+          <div class="special-body">
+            <p class="special-tag" id="special-tag">Friday</p>
+            <h3 id="special-name">Friday Fish Fry</h3>
+            <p id="special-desc">Cod, haddock or perch, fried golden, with all the fixings. The Wisconsin Friday tradition.</p>
+            <p class="special-hours" id="special-hours"></p>
+            <a class="btn btn-lamp" href="tel:+17155243063">Call ahead</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <svg class="sec-lamp" aria-hidden="true"><use href="#lamp"/></svg>
+          <p class="kicker">From the kitchen</p>
+          <h2>The <em>menu</em></h2>
+          <p class="note">A sample menu built from public listings. Prices are placeholders until the owner fills them in.</p>
+        </div>
+
+        <div class="menu-grid">
+          <div class="menu-card reveal">
+            <img src="img/fish.jpg" alt="Golden fried fish with fries and a lemon wedge" loading="lazy">
+            <div class="menu-list">
+              <h3>Fish Fry <span>Fridays</span></h3>
+              <div class="item"><span>Cod</span><i></i><b>$—</b></div>
+              <div class="item"><span>Haddock</span><i></i><b>$—</b></div>
+              <div class="item"><span>Lake Perch</span><i></i><b>$—</b></div>
+              <p class="desc">With fries or potato, coleslaw and rye. (Sides are placeholders.)</p>
+            </div>
+          </div>
+
+          <div class="menu-card reveal">
+            <img src="img/wings.jpg" alt="A plate of saucy chicken wings with dipping sauces" loading="lazy">
+            <div class="menu-list">
+              <h3>Wings <span>Thursdays</span></h3>
+              <div class="item"><span>Jamaican Jerk Wings</span><i></i><b>$—</b></div>
+              <div class="item"><span>Classic Buffalo Wings</span><i></i><b>$—</b></div>
+              <div class="item"><span>Garlic Parm Wings</span><i></i><b>$—</b></div>
+              <p class="desc">All-you-can-eat on Thursday nights. Flavors besides Jerk are placeholders.</p>
+            </div>
+          </div>
+
+          <div class="menu-card reveal">
+            <img src="img/chicken.jpg" alt="Trays of crispy fried chicken" loading="lazy">
+            <div class="menu-list">
+              <h3>Chicken &amp; Burgers</h3>
+              <div class="item"><span>12-Piece Chicken</span><i></i><b>$—</b></div>
+              <div class="item"><span>Mushroom &amp; Swiss Burger</span><i></i><b>$—</b></div>
+              <div class="item"><span>Western Burger</span><i></i><b>$—</b></div>
+              <div class="item"><span>Philly Sandwich</span><i></i><b>$—</b></div>
+              <p class="desc">Ask your bartender about tonight's extras.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bar">
+      <img class="bar-img" src="img/bulbs.jpg" alt="A long bar lit by hanging filament bulbs" loading="lazy">
+      <div class="bar-shade" aria-hidden="true"></div>
+      <div class="wrap bar-inner">
+        <div class="bar-copy reveal">
+          <p class="kicker">At the bar</p>
+          <h2>Old-school bar. <em>Easy company.</em></h2>
+          <p>Regulars talk about friendly, long-time bartenders and servers, Wisconsin sports on the TVs, a pool table, and music you can still talk over. Stop in after the lake, after work, or after the game.</p>
+          <ul class="perks">
+            <li>Packers, Bucks &amp; Brewers on TV</li>
+            <li>Pool table &amp; bar games</li>
+            <li>Outdoor seating</li>
+            <li>Plenty of parking</li>
+          </ul>
+        </div>
+        <figure class="bar-drink reveal">
+          <img src="img/old-fashioned.jpg" alt="A brandy old fashioned with an orange slice and a cherry" loading="lazy">
+          <figcaption>Brandy old fashioned, sweet. <span>(Photo is a stand-in.)</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div class="visit-card reveal">
+          <svg class="sec-lamp" aria-hidden="true"><use href="#lamp"/></svg>
+          <p class="kicker">Find us</p>
+          <h2>Hours &amp; <em>directions</em></h2>
+          <address>
+            W5814 Lake Dr<br>Shawano, WI 54166
+          </address>
+          <p><a class="phone" href="tel:+17155243063">(715) 524-3063</a></p>
+          <div class="visit-btns">
+            <a class="btn btn-lamp" href="https://www.google.com/maps/search/?api=1&query=W5814+Lake+Dr+Shawano+WI+54166" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a class="btn btn-ghost" href="tel:+17155243063">Call</a>
+          </div>
+        </div>
+        <div class="hours-card reveal">
+          <h3>Hours</h3>
+          <table class="hours" id="hours">
+            <tr data-day="1"><td>Monday</td><td>Call to confirm</td></tr>
+            <tr data-day="2"><td>Tuesday</td><td>1 pm – 2 am</td></tr>
+            <tr data-day="3"><td>Wednesday</td><td>1 pm – 2 am</td></tr>
+            <tr data-day="4"><td>Thursday</td><td>1 pm – 2 am</td></tr>
+            <tr data-day="5"><td>Friday</td><td>1 pm – 2:30 am</td></tr>
+            <tr data-day="6"><td>Saturday</td><td>11 am – 2:30 am</td></tr>
+            <tr data-day="0"><td>Sunday</td><td>11 am – 2 am</td></tr>
+          </table>
+          <p class="note">Hours from public listings. Kitchen hours to be confirmed with the owner.</p>
+          <img class="hours-img" src="img/table-lamp.jpg" alt="A small lamp glowing on a dark bar table" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot-brand"><svg class="brand-lamp" aria-hidden="true"><use href="#lamp"/></svg> Coachlight Bar &amp; Grill · W5814 Lake Dr, Shawano, WI · (715) 524-3063</p>
+      <p><strong>Concept design, not the official website.</strong> Menu items, hours and specials are taken from public listings and may be out of date. Photos are stock from Unsplash (Joey Zhou, Roman, qui nguyen, Hybrid Storytellers, Winston Tjia, Brian Chan, Zayed Ahmed Zadu) and do not show the Coachlight.</p>
+    </div>
+  </footer>
+
+  <!-- Phones: a call bar that stays at the bottom of the screen. -->
+  <div class="callbar" aria-label="Quick actions">
+    <a href="tel:+17155243063"><span aria-hidden="true">☎</span> Call</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=W5814+Lake+Dr+Shawano+WI+54166" target="_blank" rel="noopener"><span aria-hidden="true">➤</span> Directions</a>
+    <a href="#tonight"><span aria-hidden="true">✦</span> Tonight</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
