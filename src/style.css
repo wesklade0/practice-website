@@ -80,3 +80,6 @@ h2 { font-size: 2rem; margin-top: 0; }
 .reserve .hero-buttons { justify-content: center; }
 
 .site-footer { background: var(--text); color: var(--cream); padding: 2rem 0; font-size: .9rem; text-align: center; }
+
+/* Optional photo in the daily special banner */
+.special-photo { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 2px solid #fff; }

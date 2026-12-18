@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Street Grill | Classic American Food</title>
+  <meta name="description" content="Main Street Grill serves burgers, BBQ, wings and homemade pies. See the menu, hours and location, and reserve a table.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER: the bar at the top with the logo and links -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="#top">Main Street <span>Grill</span></a>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#hours">Hours</a>
+        <a href="#visit">Visit</a>
+        <a class="nav-cta" href="#reserve">Reserve</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: the first thing visitors see -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Classic American food since 1998</p>
+        <h1>Smash burgers, slow-smoked BBQ and pie like Grandma made.</h1>
+        <p class="lead">A neighborhood grill on Main Street. Come hungry, sit at the counter, and stay for dessert.</p>
+        <div class="hero-buttons">
+          <a class="button" href="#reserve">Reserve a table</a>
+          <a class="button button-outline" href="tel:{{PHONE_LINK}}">Call to order: {{PHONE}}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY SPECIAL: filled in from content/site.json by build.js -->
+{{SPECIAL}}
+
+    <!-- MENU: filled in from content/site.json by build.js -->
+    <section id="menu" class="section">
+      <div class="container">
+        <h2>Menu</h2>
+        <div class="menu-grid">
+{{MENU}}
+        </div>
+      </div>
+    </section>
+
+    <!-- HOURS -->
+    <section id="hours" class="section alt">
+      <div class="container two-col">
+        <div>
+          <h2>Hours</h2>
+          <table class="hours">
+{{HOURS}}
+          </table>
+        </div>
+        <div id="visit">
+          <h2>Visit us</h2>
+          <p>{{ADDRESS_1}}<br>{{ADDRESS_2}}</p>
+          <p>{{PARKING}}</p>
+          <a class="button" href="https://maps.google.com/?q={{MAPS_QUERY}}" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVE: a phone call is the simplest booking system, and it works on a plain website -->
+    <section id="reserve" class="section">
+      <div class="container reserve">
+        <h2>Reserve a table</h2>
+        <p>Parties of 6 or more, please call ahead. Walk-ins are always welcome.</p>
+        <div class="hero-buttons">
+          <a class="button" href="tel:{{PHONE_LINK}}">Call {{PHONE}}</a>
+          <a class="button button-outline" href="mailto:{{EMAIL}}?subject=Table%20reservation">Email us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Main Street Grill. A practice website, not a real restaurant.</p>
+    </div>
+  </footer>
+</body>
+</html>
