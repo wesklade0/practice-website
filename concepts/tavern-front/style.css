@@ -123,7 +123,7 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
 }
 .glass {
   position: relative; overflow: hidden; border-radius: 2px; text-align: center;
-  padding: 3.6rem 1.5rem 3rem; min-height: 360px;
+  padding: 6.4rem 1.5rem 3rem; min-height: 390px;
   background:
     radial-gradient(ellipse at 50% 120%, rgba(255,190,90,.55), transparent 60%),
     radial-gradient(circle at 20% 85%, rgba(255,200,110,.35), transparent 30%),
