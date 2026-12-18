@@ -56,6 +56,12 @@ h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.12; margin: .5rem 0 1re
 .section.alt { background: var(--cream); }
 h2 { font-size: 2rem; margin-top: 0; }
 
+/* Daily special banner */
+.special { background: var(--accent); color: #fff; padding: 1rem 0; }
+.special-inner { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.special-inner p { margin: 0; }
+.special-tag { background: #fff; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; padding: .3rem .7rem; border-radius: 999px; }
+
 /* Menu */
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 1.5rem; }
 .menu-group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
