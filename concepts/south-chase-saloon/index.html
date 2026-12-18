@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept: South Chase Saloon | Pulaski, WI</title>
+  <meta name="description" content="Cold drinks, bacon cheeseburgers and family chicken dinners at South Chase Saloon on County Road C, Pulaski, Wisconsin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&family=Zilla+Slab:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon"><strong>Concept design.</strong> A sample made to show South Chase Saloon what a website could look like. Not their official site. Details come from public listings; photos are stock from Unsplash.</div>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="South Chase Saloon, home">
+      <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l11 30 32 1-25 20 9 31-27-18-27 18 9-31L7 35l32-1z"/><circle cx="50" cy="52" r="10"/></svg>
+      <span class="brand-text"><span class="brand-small">South Chase</span><span class="brand-big">Saloon</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#wanted">Most Wanted</a>
+      <a href="#grub">Grub</a>
+      <a href="#visit">Find us</a>
+      <a class="btn btn-brass" href="tel:+19208223121">Call (920) 822-3121</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-img" src="img/hero.jpg" alt="Weathered wooden Old West storefronts with a covered porch under dusty hills">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <!-- Batwing doors that swing open on load -->
+      <div class="doors" aria-hidden="true">
+        <div class="door door-l"><span></span><span></span><span></span></div>
+        <div class="door door-r"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="est">&#9733; County Road C &middot; Pulaski, Wisconsin &#9733;</p>
+        <h1><span class="h1-small">South Chase</span> Saloon</h1>
+        <p class="hero-lead">Pull up a stool. Cold drinks, a bacon cheeseburger worth the ride, and family chicken dinners big enough to feed the whole posse.</p>
+        <div class="hero-actions">
+          <a class="btn btn-brass btn-big" href="#wanted">See today's Most Wanted</a>
+          <a class="btn btn-ghost btn-big" href="#visit">Saddle up &amp; find us</a>
+        </div>
+        <p class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.5 on Google from 119 reviews</p>
+      </div>
+
+      <svg class="tumbleweed" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="#a97c45" stroke-width="3" stroke-linecap="round">
+          <circle cx="50" cy="50" r="40"/><path d="M15 40c25 10 45-20 70 0M20 65c20-15 45 10 65-10M35 15c10 25-15 50 10 72M60 12c-15 25 15 45-5 76M12 52c30 5 50 20 76-4"/>
+        </g>
+      </svg>
+    </section>
+
+    <!-- Wanted poster specials board -->
+    <section class="wanted" id="wanted">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">The specials board</p>
+          <h2>Most Wanted</h2>
+          <p class="sub">Pick a day. We'll show you who's wanted and the reward for bringing your appetite. <em>Sample specials, to be swapped for the real lineup.</em></p>
+        </div>
+
+        <div class="days" role="tablist" aria-label="Day of the week"></div>
+
+        <div class="board">
+          <article class="poster" id="poster" aria-live="polite">
+            <p class="p-wanted">Wanted</p>
+            <p class="p-sub">Dead hungry or alive</p>
+            <div class="p-photo"><img id="poster-img" src="img/burger.jpg" alt=""></div>
+            <h3 id="poster-name">Bacon Cheeseburger</h3>
+            <p id="poster-desc" class="p-desc">Last seen with crispy bacon and a pile of fries.</p>
+            <p class="p-reward">Reward <span id="poster-reward">$&ndash;.&ndash;&ndash;</span></p>
+            <p class="p-sheriff">By order of the bartender</p>
+            <span class="stamp" id="stamp">Today</span>
+            <span class="nail nail-1"></span><span class="nail nail-2"></span>
+          </article>
+
+          <aside class="side-posters" aria-label="All week">
+            <ul id="week-list"></ul>
+            <p class="note">Every special here is a placeholder. Prices to be filled in by the saloon.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grub -->
+    <section class="grub" id="grub">
+      <div class="container">
+        <div class="section-head light">
+          <p class="kicker">From the kitchen</p>
+          <h2>Grub &amp; grog</h2>
+          <p class="sub">The plates regulars keep coming back for. Menu and prices are samples for this concept.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <img src="img/burger.jpg" alt="Stacked cheeseburger on a wooden board in a dim bar" loading="lazy">
+            <div class="card-body">
+              <p class="tag">Customer favorite</p>
+              <h3>Bacon Cheeseburger</h3>
+              <p>The one folks name first. Thick patty, melted cheese, crispy bacon, fries on the side.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img src="img/chicken.jpg" alt="Trays of golden fried chicken" loading="lazy">
+            <div class="card-body">
+              <p class="tag">Feeds the family</p>
+              <h3>Family Chicken Dinner</h3>
+              <p>Golden chicken with all the fixings, sized for the whole table. Call ahead for big orders.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img src="img/spread.jpg" alt="Burgers, fries and bottled beer spread on a wooden table" loading="lazy">
+            <div class="card-body">
+              <p class="tag">Customer favorite</p>
+              <h3>The BLT &amp; bar basics</h3>
+              <p>A stacked BLT, burgers and baskets of fries. Bar food done right, priced right.</p>
+            </div>
+          </article>
+        </div>
+
+        <blockquote class="quote reveal">
+          <p>&ldquo;We ordered 3 family chicken dinner specials on Mother's Day&hellip; and the meal was fantastic.&rdquo;</p>
+          <cite>A guest, from a public review</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Drinks strip -->
+    <section class="grog">
+      <img src="img/whiskey.jpg" alt="Glass of whiskey on a polished wooden bar" loading="lazy">
+      <div class="grog-copy reveal">
+        <p class="kicker">Belly up to the bar</p>
+        <h2>Cold beer. Good pours. No strangers.</h2>
+        <p>Out on County Road C, the saloon is where the neighbors end up after work, after the game and after a long week. Pull up a stool and stay a while.</p>
+        <p class="placeholder">[Placeholder: taps, house drinks and events, like a meat raffle or live music, to be filled in.]</p>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="visit" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-card reveal">
+          <p class="kicker">Ride on in</p>
+          <h2>Find the saloon</h2>
+          <p class="addr">494 County Rd C<br>Pulaski, WI 54162</p>
+          <p><a class="phone" href="tel:+19208223121">(920) 822-3121</a></p>
+          <div class="visit-actions">
+            <a class="btn btn-brass" href="https://www.google.com/maps/search/?api=1&amp;query=South+Chase+Saloon+494+County+Rd+C+Pulaski+WI+54162" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn btn-dark" href="tel:+19208223121">Call the bar</a>
+          </div>
+        </div>
+
+        <div class="hours reveal">
+          <h3>Hours</h3>
+          <p class="open-badge" id="open-badge">Hours coming soon</p>
+          <table>
+            <tbody id="hours-body"></tbody>
+          </table>
+          <p class="note">Sample hours. The saloon would confirm real ones.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <p class="foot-brand">South Chase Saloon</p>
+      <p>494 County Rd C, Pulaski, WI 54162 &middot; <a href="tel:+19208223121">(920) 822-3121</a></p>
+      <p class="fine">Concept design, not the official website of South Chase Saloon LLC. Specials, prices, hours and some menu text are placeholders. Photos: Unsplash (Stefan Münz, Fábio Alves, Brian Chan, Drew Beamer, Diego Arenas de Rodrigo).</p>
+    </div>
+  </footer>
+
+  <!-- Sticky call bar on phones -->
+  <div class="callbar">
+    <a href="tel:+19208223121">&#9742; Call</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=South+Chase+Saloon+494+County+Rd+C+Pulaski+WI+54162" target="_blank" rel="noopener">&#10148; Directions</a>
+    <a href="#wanted">&#9733; Specials</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
