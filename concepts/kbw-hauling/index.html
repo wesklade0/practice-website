@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- This page has its own stylesheet so it does not change the other concept sites. -->
+  <link rel="preload" as="image" href="img/loader.webp" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="dirt">
@@ -44,8 +45,8 @@
   <main>
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-photo dirt-only" style="background-image:url(img/loader.jpg)" aria-hidden="true"></div>
-      <div class="hero-photo snow-only" style="background-image:url(img/plow.jpg)" aria-hidden="true"></div>
+      <div class="hero-photo dirt-only" style="background-image:url(img/loader.webp)" aria-hidden="true"></div>
+      <div class="hero-photo snow-only" style="background-image:url(img/plow.webp)" aria-hidden="true"></div>
       <div class="hero-shade" aria-hidden="true"></div>
       <svg class="topo" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-20 420 C 150 360, 260 470, 420 400 S 700 330, 820 380"/>
@@ -123,7 +124,7 @@
             </div>
           </article>
           <article class="card reveal" data-season-tag="dirt">
-            <div class="card-img" style="background-image:url(img/hauling.jpg)"></div>
+            <div class="card-img" style="background-image:url(img/hauling.webp)"></div>
             <div class="card-body">
               <span class="card-num">03</span>
               <h3>Hauling &amp; demolition</h3>
@@ -135,7 +136,7 @@
             </div>
           </article>
           <article class="card reveal" data-season-tag="dirt">
-            <div class="card-img" style="background-image:url(img/deck.jpg)"></div>
+            <div class="card-img" style="background-image:url(img/deck.webp)"></div>
             <div class="card-body">
               <span class="card-num">04</span>
               <h3>Construction &amp; remodeling</h3>
@@ -147,7 +148,7 @@
             </div>
           </article>
           <article class="card reveal" data-season-tag="dirt">
-            <div class="card-img" style="background-image:url(img/grading.jpg)"></div>
+            <div class="card-img" style="background-image:url(img/grading.webp)"></div>
             <div class="card-body">
               <span class="card-num">05</span>
               <h3>Handyman &amp; upkeep</h3>
@@ -159,7 +160,7 @@
             </div>
           </article>
           <article class="card reveal" data-season-tag="snow">
-            <div class="card-img" style="background-image:url(img/snow.jpg)"></div>
+            <div class="card-img" style="background-image:url(img/snow.webp)"></div>
             <div class="card-body">
               <span class="card-num">06</span>
               <h3>Snow removal</h3>
@@ -238,15 +239,15 @@
         </div>
         <div class="g-grid">
           <button type="button" class="g-item" data-c="ex" style="background-image:url(img/excavation.jpg)"><span>Excavation &amp; site prep</span></button>
-          <button type="button" class="g-item tall" data-c="deck" style="background-image:url(img/deck.jpg)"><span>Deck build</span></button>
+          <button type="button" class="g-item tall" data-c="deck" style="background-image:url(img/deck.webp)"><span>Deck build</span></button>
           <button type="button" class="g-item" data-c="dr" style="background-image:url(img/driveway.jpg)"><span>Gravel driveway</span></button>
-          <button type="button" class="g-item" data-c="ha" style="background-image:url(img/hauling.jpg)"><span>Hauling</span></button>
+          <button type="button" class="g-item" data-c="ha" style="background-image:url(img/hauling.webp)"><span>Hauling</span></button>
           <button type="button" class="g-item tall" data-c="ex" style="background-image:url(img/sitework.jpg)"><span>Site work</span></button>
-          <button type="button" class="g-item" data-c="dr" style="background-image:url(img/grading.jpg)"><span>Lawn prep &amp; grading</span></button>
-          <button type="button" class="g-item" data-c="in" style="background-image:url(img/interior.jpg)"><span>Interior remodel</span></button>
-          <button type="button" class="g-item" data-c="sn" style="background-image:url(img/snow.jpg)"><span>Snow removal</span></button>
+          <button type="button" class="g-item" data-c="dr" style="background-image:url(img/grading.webp)"><span>Lawn prep &amp; grading</span></button>
+          <button type="button" class="g-item" data-c="in" style="background-image:url(img/interior.webp)"><span>Interior remodel</span></button>
+          <button type="button" class="g-item" data-c="sn" style="background-image:url(img/snow.webp)"><span>Snow removal</span></button>
           <button type="button" class="g-item" data-c="dr" style="background-image:url(img/gravel.jpg)"><span>Fresh gravel</span></button>
-          <button type="button" class="g-item" data-c="sn" style="background-image:url(img/plow.jpg)"><span>Plowing</span></button>
+          <button type="button" class="g-item" data-c="sn" style="background-image:url(img/plow.webp)"><span>Plowing</span></button>
         </div>
       </div>
       <dialog class="lightbox" id="lightbox">

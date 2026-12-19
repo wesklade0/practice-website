@@ -2,13 +2,13 @@
 (function () {
   // Sample specials. Placeholders for the saloon to replace with the real lineup.
   var week = [
-    { d: "Sun", name: "Family Chicken Dinner", desc: "Last seen feeding a whole table. Call ahead for big orders.", reward: "$\u2013.\u2013\u2013", img: "img/chicken.jpg" },
-    { d: "Mon", name: "Burger & a Beer", desc: "Wanted for starting the week right.", reward: "$\u2013.\u2013\u2013", img: "img/burger.jpg" },
-    { d: "Tue", name: "BLT & Fries", desc: "Stacked high and known to run with a basket of fries.", reward: "$\u2013.\u2013\u2013", img: "img/spread.jpg" },
-    { d: "Wed", name: "Wing Night", desc: "Armed with sauce. Approach with napkins.", reward: "$\u2013.\u2013\u2013", img: "img/chicken.jpg" },
-    { d: "Thu", name: "Bacon Cheeseburger", desc: "Last seen with crispy bacon and a pile of fries.", reward: "$\u2013.\u2013\u2013", img: "img/burger.jpg" },
-    { d: "Fri", name: "Friday Bar Spread", desc: "Burgers, baskets and cold bottles. Bring the whole gang.", reward: "$\u2013.\u2013\u2013", img: "img/spread.jpg" },
-    { d: "Sat", name: "Whiskey Saturday", desc: "Seen pouring neat, on the rocks, or in an old fashioned.", reward: "$\u2013.\u2013\u2013", img: "img/whiskey.jpg" }
+    { d: "Sun", name: "Family Chicken Dinner", desc: "Last seen feeding a whole table. Call ahead for big orders.", reward: "$\u2013.\u2013\u2013", img: "img/chicken.webp" },
+    { d: "Mon", name: "Burger & a Beer", desc: "Wanted for starting the week right.", reward: "$\u2013.\u2013\u2013", img: "img/burger.webp" },
+    { d: "Tue", name: "BLT & Fries", desc: "Stacked high and known to run with a basket of fries.", reward: "$\u2013.\u2013\u2013", img: "img/spread.webp" },
+    { d: "Wed", name: "Wing Night", desc: "Armed with sauce. Approach with napkins.", reward: "$\u2013.\u2013\u2013", img: "img/chicken.webp" },
+    { d: "Thu", name: "Bacon Cheeseburger", desc: "Last seen with crispy bacon and a pile of fries.", reward: "$\u2013.\u2013\u2013", img: "img/burger.webp" },
+    { d: "Fri", name: "Friday Bar Spread", desc: "Burgers, baskets and cold bottles. Bring the whole gang.", reward: "$\u2013.\u2013\u2013", img: "img/spread.webp" },
+    { d: "Sat", name: "Whiskey Saturday", desc: "Seen pouring neat, on the rocks, or in an old fashioned.", reward: "$\u2013.\u2013\u2013", img: "img/whiskey.webp" }
   ];
   // Sample hours. 24h clock; null = closed.
   var hours = [

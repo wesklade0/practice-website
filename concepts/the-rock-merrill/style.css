@@ -77,7 +77,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--river-ice); out
 @keyframes flow { to { transform: translateX(-3%); } }
 
 /* Review quote over chilled droplets */
-.quote { position: relative; padding: 4.5rem 6vw; text-align: center; background: linear-gradient(rgba(27,33,38,.86), rgba(27,33,38,.86)), url("img/droplets.jpg") center/cover; background-blend-mode: normal; }
+.quote { position: relative; padding: 4.5rem 6vw; text-align: center; background: linear-gradient(rgba(27,33,38,.86), rgba(27,33,38,.86)), url("img/droplets.webp") center/cover; background-blend-mode: normal; }
 .quote::before { content: ""; position: absolute; inset: 0; background: rgba(45,106,147,.25); mix-blend-mode: color; pointer-events: none; }
 .quote p { position: relative; margin: 0 auto; max-width: 46rem; font-family: var(--accent); font-style: italic; font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.25; }
 .quote span { position: relative; display: block; margin-top: 1rem; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--river-ice); }

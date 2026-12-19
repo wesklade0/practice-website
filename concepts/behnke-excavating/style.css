@@ -58,7 +58,7 @@ h3 { font-size: 1.55rem; }
 
 /* Hero */
 .hero { position: relative; min-height: min(88vh, 820px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--dirt); }
-.hero-photo { position: absolute; inset: -4% 0 0; background: url("img/hero.jpg") 75% 60% / cover no-repeat; animation: slowpush 18s ease-out both; }
+.hero-photo { position: absolute; inset: -4% 0 0; background: url("img/hero.webp") 75% 60% / cover no-repeat; animation: slowpush 18s ease-out both; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(29,18,8,.92) 0%, rgba(29,18,8,.7) 40%, rgba(29,18,8,.1) 75%), linear-gradient(0deg, rgba(29,18,8,.7), transparent 45%); }
 .hero-inner { position: relative; padding: 5rem 0 5.5rem; }
 .stamp { display: inline-block; font-family: var(--stencil); text-transform: uppercase; letter-spacing: .14em; font-size: .95rem; color: var(--yellow); border: 2px solid var(--yellow); padding: .3rem .8rem; transform: rotate(-2deg); margin: 0 0 1.4rem; }
@@ -172,7 +172,7 @@ input[type="range"] { width: 100%; accent-color: var(--yellow); height: 34px; cu
 
 /* Call band */
 .band { position: relative; padding: 7rem 0; color: #fff; text-align: center; overflow: hidden; }
-.band-photo { position: absolute; inset: 0; background: url("img/dusk.jpg") center 70% / cover no-repeat; }
+.band-photo { position: absolute; inset: 0; background: url("img/dusk.webp") center 70% / cover no-repeat; }
 .band-photo::after { content: ""; position: absolute; inset: 0; background: rgba(29,18,8,.55); }
 .band-inner { position: relative; }
 .band h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); margin-bottom: .6rem; }
