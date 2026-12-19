@@ -1,8 +1,29 @@
-// The Dugout concept. All content comes from data.js (window.DUGOUT).
-(function () {
-  var D = window.DUGOUT;
-  if (!D) return;
-  document.documentElement.classList.add("js");
+// The Dugout concept. All content comes from content.json, which the owner edits
+// in Pages CMS (app.pagescms.org). Times there are plain, like "11 AM" or "2:30 AM".
+document.documentElement.classList.add("js");
+fetch("content.json", { cache: "no-cache" })
+  .then(function (r) { return r.json(); })
+  .then(start)
+  .catch(function (e) { console.error("Could not load content.json", e); });
+
+function start(D) {
+  // Turn "11 AM" / "2:30 am" / "11:00" into minutes after midnight.
+  function toMin(t) {
+    var m = String(t || "").trim().toLowerCase().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm|a|p)?/);
+    if (!m) return null;
+    var h = +m[1] % 12, mm = +(m[2] || 0), ap = m[3];
+    if (!ap) h = +m[1];
+    else if (ap[0] === "p") h += 12;
+    return h * 60 + mm;
+  }
+  D.hours.forEach(function (d) {
+    var o = toMin(d.open), c = toMin(d.close);
+    if (d.closed || o == null || c == null) { d.closed = true; return; }
+    if (c <= o) c += 1440; // closes after midnight
+    d.o = o; d.c = c;
+    d.key = d.day.slice(0, 3).toUpperCase();
+  });
+  D.sauces = D.sauces.map(function (s) { return typeof s === "string" ? s : s.name; });
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
@@ -13,14 +34,13 @@
   }
 
   /* ---------- Hours helpers (Merrill is Central time) ---------- */
-  function mins(t) { var p = t.split(":"); return (+p[0]) * 60 + (+p[1]); }
   function fmt(t) {
-    var m = mins(t) % 1440, h = Math.floor(m / 60), mm = m % 60;
+    var m = t % 1440, h = Math.floor(m / 60), mm = m % 60;
     if (m === 0) return "midnight";
     var ap = h >= 12 ? " PM" : " AM"; h = h % 12 || 12;
     return h + (mm ? ":" + String(mm).padStart(2, "0") : "") + ap;
   }
-  function hoursText(d) { return d.closed ? "Closed" : fmt(d.open) + " to " + fmt(d.close); }
+  function hoursText(d) { return d.closed ? "Closed" : fmt(d.o) + " to " + fmt(d.c); }
 
   // Current time in Wisconsin, whatever the visitor's own time zone is.
   function wiNow() {
@@ -36,12 +56,12 @@
 
   function openState() {
     var n = wiNow(), today = D.hours[n.day], y = D.hours[(n.day + 6) % 7];
-    if (!y.closed && mins(y.close) > 1440 && n.t < mins(y.close) - 1440) return { open: true, until: y.close };
-    if (!today.closed && n.t >= mins(today.open) && n.t < mins(today.close)) return { open: true, until: today.close };
-    if (!today.closed && n.t < mins(today.open)) return { open: false, msg: "Opens today at " + fmt(today.open) };
+    if (!y.closed && y.c > 1440 && n.t < y.c - 1440) return { open: true, until: y.c };
+    if (!today.closed && n.t >= today.o && n.t < today.c) return { open: true, until: today.c };
+    if (!today.closed && n.t < today.o) return { open: false, msg: "Opens today at " + fmt(today.o) };
     for (var i = 1; i <= 7; i++) {
       var d = D.hours[(n.day + i) % 7];
-      if (!d.closed) return { open: false, msg: "Closed now \u00b7 opens " + (i === 1 ? "tomorrow" : d.day) + " at " + fmt(d.open) };
+      if (!d.closed) return { open: false, msg: "Closed now \u00b7 opens " + (i === 1 ? "tomorrow" : d.day) + " at " + fmt(d.o) };
     }
     return { open: false, msg: "Closed" };
   }
@@ -67,7 +87,7 @@
       b.setAttribute("aria-label", d.day);
       b.dataset.i = i;
       b.appendChild(el("span", "k", d.key));
-      b.appendChild(el("span", "n", d.closed ? "OFF" : fmt(d.open).replace(":00", "").replace(" ", "")));
+      b.appendChild(el("span", "n", d.closed ? "OFF" : fmt(d.o).replace(" ", "")));
       b.addEventListener("click", function () { pickDay(i); });
       grid.appendChild(b);
       dayBtns.push(b);
@@ -118,7 +138,7 @@
       var nm = el("h3", "mi-name", it.name);
       top.appendChild(nm);
       top.appendChild(el("span", "mi-dots"));
-      top.appendChild(el("span", "mi-price", it.price ? "$" + it.price.replace(/ \/ /, " / $") : "Ask"));
+      top.appendChild(el("span", "mi-price", it.price || "Ask"));
       li.appendChild(top);
       if (it.fav) li.appendChild(el("span", "mi-fav", "Fan favorite"));
       if (it.desc) li.appendChild(el("p", "mi-desc", it.desc));
@@ -143,7 +163,23 @@
     showMenu(0);
   }
 
-  /* ---------- Baseball cards flip ---------- */
+  /* ---------- Baseball cards (starting lineup) ---------- */
+  var cardsEl = $("cards");
+  if (cardsEl) (D.lineup || []).forEach(function (c) {
+    var li = el("li"), b = el("button", "bcard");
+    b.type = "button"; b.setAttribute("aria-pressed", "false");
+    var f = el("span", "bcard-front");
+    if (c.photo) { var img = el("img"); img.src = c.photo; img.alt = ""; img.loading = "lazy"; f.appendChild(img); }
+    f.appendChild(el("span", "bcard-pos", c.spot));
+    f.appendChild(el("span", "bcard-name", c.name));
+    var bk = el("span", "bcard-back");
+    bk.appendChild(el("span", "bcard-pos", "Stats"));
+    bk.appendChild(el("span", "bcard-name", c.name));
+    if (c.stats) bk.appendChild(el("span", "bcard-line", c.stats));
+    if (c.price) bk.appendChild(el("span", "bcard-price", c.price));
+    if (c.note) bk.appendChild(el("span", "bcard-note", c.note));
+    b.appendChild(f); b.appendChild(bk); li.appendChild(b); cardsEl.appendChild(li);
+  });
   document.querySelectorAll(".bcard").forEach(function (c) {
     c.addEventListener("click", function () {
       var on = c.getAttribute("aria-pressed") !== "true";
@@ -166,20 +202,21 @@
     "Old-school buffalo. Get the blue cheese.",
     "Fruit first, then the fire. Order a pitcher."
   ];
-  var heat = $("heat");
+  var heat = $("heat"), N = D.sauces.length;
+  function pick(arr, i) { return arr[Math.round(i / Math.max(1, N - 1) * (arr.length - 1))]; }
   function paintHeat() {
-    var v = +heat.value, i = v - 1, pct = (v - 1) / 10;
-    $("sauceCount").textContent = v + " of 11";
+    var v = +heat.value, i = v - 1, pct = (v - 1) / Math.max(1, N - 1);
+    $("sauceCount").textContent = v + " of " + N;
     $("sauceName").textContent = D.sauces[i];
-    $("sauceCall").textContent = calls[i];
-    $("sauceLine").textContent = lines[i];
+    $("sauceCall").textContent = N === 11 ? calls[i] : pick(calls, i);
+    $("sauceLine").textContent = N === 11 ? lines[i] : "";
     heat.style.setProperty("--p", (pct * 100) + "%");
-    heat.setAttribute("aria-valuetext", D.sauces[i] + ", " + v + " of 11");
+    heat.setAttribute("aria-valuetext", D.sauces[i] + ", " + v + " of " + N);
     $("thermoFill").style.height = (12 + pct * 88) + "%";
-    var f = $("flames"); f.dataset.level = v <= 3 ? 1 : v <= 6 ? 2 : v <= 9 ? 3 : 4;
+    $("flames").dataset.level = pct < .25 ? 1 : pct < .55 ? 2 : pct < .85 ? 3 : 4;
     $("wingCall").textContent = "Call in " + D.sauces[i] + " wings";
   }
-  if (heat) { heat.addEventListener("input", paintHeat); paintHeat(); }
+  if (heat && N) { heat.max = N; heat.value = Math.min(5, N); heat.addEventListener("input", paintHeat); paintHeat(); }
 
   /* ---------- Reviews slider ---------- */
   var track = $("rvTrack"), rvTabs = $("rvTabs"), rvBtns = [], cur = 0, n = D.reviews.length;
@@ -233,6 +270,7 @@
   function readNote() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function paintNote() {
     var s = readNote(), bar = $("notice");
+    if (!s.msg && D.note && D.note.show && D.note.text) s = { msg: D.note.text, on: true };
     if (s.on && s.msg) { $("noticeText").textContent = s.msg; bar.hidden = false; }
     else bar.hidden = true;
   }
@@ -256,4 +294,4 @@
     });
   }
   paintNote();
-})();
+}

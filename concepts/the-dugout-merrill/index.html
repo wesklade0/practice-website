@@ -106,72 +106,7 @@
           <p>Tap a card to flip it and see the stats.</p>
         </header>
 
-        <ol class="cards">
-          <li>
-            <button class="bcard" type="button" aria-pressed="false">
-              <span class="bcard-front">
-                <img src="img/burger-beer.webp" alt="Burger and fries next to a tall beer" width="900" height="1348" loading="lazy">
-                <span class="bcard-pos">Batting 1st</span>
-                <span class="bcard-name">Homerun Burger</span>
-              </span>
-              <span class="bcard-back">
-                <span class="bcard-pos">Stats</span>
-                <span class="bcard-name">Homerun Burger</span>
-                <span class="bcard-line">Fried onion &middot; jalape&ntilde;o &middot; bacon &middot; pepper jack &middot; chipotle ranch</span>
-                <span class="bcard-price">$8.50</span>
-                <span class="bcard-note">Cousins on the bench: the Grand Slam and the Curds Burger.</span>
-              </span>
-            </button>
-          </li>
-          <li>
-            <button class="bcard" type="button" aria-pressed="false">
-              <span class="bcard-front">
-                <img src="img/curds.webp" alt="Golden fried cheese bites on paper with a dipping sauce" width="852" height="1200" loading="lazy">
-                <span class="bcard-pos">Batting 2nd</span>
-                <span class="bcard-name">Better Than Fair Curds</span>
-              </span>
-              <span class="bcard-back">
-                <span class="bcard-pos">Stats</span>
-                <span class="bcard-name">Better Than Fair Curds</span>
-                <span class="bcard-line">Wisconsin cheese curds, fried golden, squeak guaranteed</span>
-                <span class="bcard-price">$6.00</span>
-                <span class="bcard-note">The curds come up again and again in reviews.</span>
-              </span>
-            </button>
-          </li>
-          <li>
-            <button class="bcard" type="button" aria-pressed="false">
-              <span class="bcard-front">
-                <img src="img/chicago-dog.webp" alt="Two loaded hot dogs held up in a hand" width="675" height="1200" loading="lazy">
-                <span class="bcard-pos">Batting 3rd</span>
-                <span class="bcard-name">Chicago Dog</span>
-              </span>
-              <span class="bcard-back">
-                <span class="bcard-pos">Stats</span>
-                <span class="bcard-name">Authentic Chicago Dog</span>
-                <span class="bcard-line">Poppy seed bun &middot; mustard &middot; relish &middot; dill spear &middot; tomato &middot; sport peppers &middot; celery salt</span>
-                <span class="bcard-price">2 for $8 on Wednesdays</span>
-                <span class="bcard-note">Never ketchup. That's the rule.</span>
-              </span>
-            </button>
-          </li>
-          <li>
-            <button class="bcard" type="button" aria-pressed="false">
-              <span class="bcard-front">
-                <img src="img/wings.webp" alt="Glazed chicken wings with a cup of dip" width="900" height="1087" loading="lazy">
-                <span class="bcard-pos">Cleanup</span>
-                <span class="bcard-name">Wings</span>
-              </span>
-              <span class="bcard-back">
-                <span class="bcard-pos">Stats</span>
-                <span class="bcard-name">Wings, 11 sauces</span>
-                <span class="bcard-line">Bone-in 6 pc $8.50 &middot; boneless 10 pc $7.50</span>
-                <span class="bcard-price">Mild to Mango Habanero</span>
-                <span class="bcard-note">Find your heat on the meter below.</span>
-              </span>
-            </button>
-          </li>
-        </ol>
+        <ol class="cards" id="cards"></ol>
       </div>
     </section>
 
@@ -209,7 +144,7 @@
         </header>
         <div class="tabs" role="tablist" aria-label="Menu sections" id="menuTabs"></div>
         <div class="menu-panel" id="menuPanel" role="tabpanel" aria-live="polite"></div>
-        <p class="fine">Items and prices are from a menu photo posted online and may be out of date. The owner updates them in one file.</p>
+        <p class="fine">Items and prices are from a menu photo posted online and may be out of date. The owner updates them from their phone.</p>
       </div>
     </section>
 
@@ -218,8 +153,8 @@
       <div class="wrap wings-grid">
         <div class="wings-copy">
           <p class="eyebrow">Pick your heat</p>
-          <h2>11 sauces. One count.</h2>
-          <p class="lead">Slide from mild to hottest. Their menu lists every sauce in this order, so this is the real heat ladder.</p>
+          <h2>Every sauce. One count.</h2>
+          <p class="lead">Slide from mild to hottest. Their menu lists all 11 sauces in this order, so this is the real heat ladder.</p>
 
           <div class="meter">
             <label for="heat" class="sr-only">Heat level, 1 to 11</label>
@@ -228,9 +163,9 @@
           </div>
 
           <div class="sauce-out" aria-live="polite">
-            <span class="sauce-count" id="sauceCount">5 of 11</span>
-            <span class="sauce-name" id="sauceName">Firecracker</span>
-            <span class="sauce-call" id="sauceCall">Fastball</span>
+            <span class="sauce-count" id="sauceCount">&nbsp;</span>
+            <span class="sauce-name" id="sauceName">&nbsp;</span>
+            <span class="sauce-call" id="sauceCall">&nbsp;</span>
             <span class="sauce-line" id="sauceLine"></span>
           </div>
 
@@ -266,7 +201,7 @@
             <button class="rv-arrow" type="button" id="rvNext" aria-label="Next review">&rarr;</button>
           </div>
         </div>
-        <p class="fine">Quoted word for word from public reviews. The owner can add Google and Facebook reviews in the same file.</p>
+        <p class="fine">Quoted word for word from public reviews. The owner can add Google and Facebook reviews any time.</p>
       </div>
     </section>
 
@@ -349,7 +284,6 @@
     <a href="#menu">Menu</a>
   </nav>
 
-  <script src="data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

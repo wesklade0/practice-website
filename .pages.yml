@@ -1,8 +1,12 @@
 # Pages CMS settings: this turns content/site.json into simple forms for the owner.
 # Owner logs in at https://app.pagescms.org, edits, clicks Save, and Vercel publishes.
 media:
-  input: images
-  output: /images
+  - name: images
+    input: images
+    output: /images
+  - name: dugout
+    input: concepts/the-dugout-merrill/img
+    output: /concepts/the-dugout-merrill/img
 
 content:
   - name: site
@@ -49,3 +53,76 @@ content:
           - { name: address_line_1, label: Street address, type: string }
           - { name: address_line_2, label: City and state, type: string }
           - { name: parking_note, label: Parking note, type: string }
+
+  # ---- The Dugout (concept demo): what the owner would see after logging in ----
+  - name: dugout
+    label: The Dugout (demo site)
+    type: file
+    path: concepts/the-dugout-merrill/content.json
+    fields:
+      - name: note
+        label: Tonight's note (banner at the top of the site)
+        type: object
+        fields:
+          - { name: show, label: Show the banner, type: boolean, default: false }
+          - { name: text, label: Note (like "Packers at noon, $2 off pitchers"), type: string }
+      - name: hours
+        label: Hours and daily specials
+        type: object
+        list: { min: 7, max: 7, collapsible: { collapsed: true, summary: "{day}" } }
+        fields:
+          - { name: day, label: Day, type: string }
+          - { name: closed, label: Closed all day, type: boolean }
+          - { name: open, label: Opens (like 11 AM), type: string }
+          - { name: close, label: Closes (like 2:30 AM), type: string }
+          - { name: special, label: Special for this day, type: string }
+          - { name: sample, label: Show "(sample)" tag, type: boolean }
+      - name: lineup
+        label: Starting lineup (the 4 flip cards)
+        type: object
+        list: { min: 1, max: 4, collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: spot, label: Card label (like Batting 1st), type: string }
+          - { name: name, label: Dish name, type: string }
+          - { name: photo, label: Photo, type: image, options: { media: dugout, maxsize: 15728640, extensions: [jpg, jpeg, png, webp] } }
+          - { name: stats, label: What's on it, type: string }
+          - { name: price, label: Price, type: string }
+          - { name: note, label: Fun line on the back, type: string }
+      - name: menu
+        label: Menu
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{tab}" } }
+        fields:
+          - { name: tab, label: Section name (like Burgers), type: string, required: true }
+          - { name: note, label: Note under the section (optional), type: string }
+          - name: items
+            label: Items
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{name}" } }
+            fields:
+              - { name: name, label: Item name, type: string, required: true }
+              - { name: price, label: Price (like $8.50), type: string }
+              - { name: desc, label: Description (optional), type: string }
+              - { name: fav, label: Fan favorite tag, type: boolean }
+      - name: sauces
+        label: Wing sauces (mildest first, hottest last)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, label: Sauce, type: string }
+      - name: reviews
+        label: Reviews
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{from}" } }
+        fields:
+          - { name: text, label: Review text, type: text }
+          - { name: from, label: From (like Google review), type: string }
+      - name: events
+        label: Events
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{title}" } }
+        fields:
+          - { name: when, label: When (like Every Sunday), type: string }
+          - { name: title, label: Event name, type: string }
+          - { name: text, label: Details, type: string }
+          - { name: sample, label: Show "(sample)" tag, type: boolean }
