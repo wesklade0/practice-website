@@ -1,0 +1,247 @@
+{
+  "business": {
+    "type": "trades",
+    "schema_type": "RoofingContractor",
+    "name": "Northline Roofing",
+    "kind": "Roofing & siding contractor",
+    "town": "Merrill",
+    "state": "WI",
+    "tagline": "Roofs built for Wisconsin winters. Free estimates, usually within the week.",
+    "intro": "Family-owned and working out of Merrill. We tear off, re-roof, side and gutter homes and farm buildings across Lincoln and Marathon counties, and we clean up like we were never there.",
+    "founded": "2004",
+    "licensed": true,
+    "warranty": "10-year",
+    "radius": "40 miles of Merrill",
+    "hero_image": "/images/hero-crew.jpg",
+    "hero_alt": "Roofing crew nailing down new shingles",
+    "primary_action": "quote"
+  },
+  "contact": {
+    "phone": "(715) 555-0199",
+    "text_ok": true,
+    "email": "quotes@example.com",
+    "street": "",
+    "city_state_zip": "Merrill, WI 54452",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#15202b",
+    "paper": "#f3f4f1",
+    "brand": "#1f3b57",
+    "accent": "#ffb000",
+    "accent_ink": "#241800",
+    "second": "#a2461b",
+    "display_font": "Barlow Condensed",
+    "display_weight": "800",
+    "body_font": "Barlow",
+    "radius": "4px"
+  },
+  "notice": {
+    "show": true,
+    "title": "Booking spring tear-offs now.",
+    "text": "Get on the list this winter and lock in this year's shingle prices.",
+    "until": ""
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3 PM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": "Storm emergencies: call or text"
+    },
+    {
+      "day": "Sunday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    }
+  ],
+  "hours_note": "Leak or storm damage after hours? Call or text, we answer.",
+  "closures": [],
+  "menu": [],
+  "services": [
+    {
+      "name": "Roof replacement",
+      "description": "Full tear-off down to the deck, ice and water shield, new architectural shingles or steel.",
+      "price_from": "From $9,500 for most homes",
+      "photo": "/images/tear-off.jpg",
+      "details": "We strip the old roof down to the wood deck so we can see every soft spot. Bad decking gets replaced before anything goes back on.\n\nThen comes ice and water shield along the eaves and valleys, synthetic underlayment everywhere else, new drip edge and flashing, and architectural shingles or standing-seam steel. Most homes are done in one or two days.\n\nWe magnet-sweep the yard and driveway for nails twice and haul every scrap away. You get a written workmanship warranty on top of the manufacturer's."
+    },
+    {
+      "name": "Siding and trim",
+      "description": "Vinyl, steel and LP SmartSide, plus soffit, fascia and window wraps.",
+      "price_from": "Free measure and quote",
+      "photo": "/images/siding-metal.jpg",
+      "details": "Vinyl, steel or LP SmartSide, with new soffit, fascia and window wraps so the whole outside matches.\n\nWe check the sheathing and house wrap as we go and fix what's behind the siding, not just what you can see."
+    },
+    {
+      "name": "Repairs and ice dams",
+      "description": "Leaks, missing shingles, flashing and the ice dams that show up every February.",
+      "price_from": "Most repairs under $800",
+      "photo": "/images/winter-house.jpg",
+      "details": "Leaks, blown-off shingles, failed flashing around chimneys and vents, and the ice dams that show up every February.\n\nFor ice dams we clear the eaves safely with steam, never with hammers, then look at why it happened: usually attic insulation or ventilation. Fixing that keeps it from coming back next winter."
+    }
+  ],
+  "process": [
+    {
+      "step": "Call or text",
+      "text": "Tell us what's going on. Photos help."
+    },
+    {
+      "step": "Free estimate",
+      "text": "We come out, get on the roof and give you a written price."
+    },
+    {
+      "step": "We do the work",
+      "text": "Most roofs take one or two days. We tarp, magnet-sweep and haul everything away."
+    },
+    {
+      "step": "Final walk-through",
+      "text": "You check it with us, then we hand you the warranty."
+    }
+  ],
+  "service_area": [
+    {
+      "town": "Merrill"
+    },
+    {
+      "town": "Wausau"
+    },
+    {
+      "town": "Tomahawk"
+    },
+    {
+      "town": "Rhinelander"
+    },
+    {
+      "town": "Gleason"
+    },
+    {
+      "town": "Irma"
+    },
+    {
+      "town": "Athens"
+    },
+    {
+      "town": "Rib Mountain"
+    }
+  ],
+  "events": [],
+  "gallery": [],
+  "projects": [
+    {
+      "title": "Full tear-off and re-roof",
+      "town": "Merrill",
+      "kind": "Ranch home",
+      "text": "Two layers off, new ice and water shield, charcoal architectural shingles. Done in a day and a half.",
+      "photos": [
+        "/images/tear-off.jpg"
+      ],
+      "service": "Roof replacement"
+    },
+    {
+      "title": "New deck and steps",
+      "town": "Wausau",
+      "kind": "Back yard",
+      "text": "Pressure-treated frame, composite boards, and steps down to the patio.",
+      "photos": [
+        "/images/deck.jpg"
+      ],
+      "service": ""
+    },
+    {
+      "title": "Steel siding",
+      "town": "Gleason",
+      "kind": "Farm shop",
+      "text": "Replaced rusted panels with new 29-gauge steel and trim.",
+      "photos": [
+        "/images/siding-metal.jpg"
+      ],
+      "service": "Siding and trim"
+    },
+    {
+      "title": "Driveway regrade",
+      "town": "Tomahawk",
+      "kind": "Gravel drive",
+      "text": "Fixed the washout, crowned it and topped it with fresh gravel.",
+      "photos": [
+        "/images/driveway.jpg"
+      ],
+      "service": ""
+    }
+  ],
+  "reviews": [
+    {
+      "quote": "They showed up when they said, the price didn't change, and I couldn't find a single nail in the yard afterwards.",
+      "name": "Tom B.",
+      "source": "Google"
+    },
+    {
+      "quote": "Fixed an ice dam leak the same week I called. Explained everything without the sales pitch.",
+      "name": "Linda S.",
+      "source": "Facebook"
+    },
+    {
+      "quote": "Third roof they've done in our family. That says it.",
+      "name": "Gary P.",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the estimate really free?",
+      "a": "Yes. We come out, look at the roof and give you a written price. No pressure and no charge."
+    },
+    {
+      "q": "Do you work with insurance after storm damage?",
+      "a": "Yes. We document the damage with photos and meet your adjuster on site."
+    },
+    {
+      "q": "Can you roof in winter?",
+      "a": "Repairs, yes. Full replacements we usually schedule from April to November, when shingles seal properly."
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business."
+}

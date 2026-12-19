@@ -1,0 +1,308 @@
+{
+  "business": {
+    "type": "restaurant",
+    "schema_type": "BarOrPub",
+    "name": "Copper Pine Tap",
+    "kind": "Bar & Grill",
+    "town": "Merrill",
+    "state": "WI",
+    "tagline": "Cold taps, hot baskets, and a booth with your name on it.",
+    "intro": "A Northwoods corner bar with a real kitchen. Friday fish fry, Packers on every screen, and the walleye our regulars drive in for.",
+    "founded": "1987",
+    "price_range": "$$",
+    "cuisine": "American, Wisconsin bar food",
+    "hero_image": "/images/bar-crowd.jpg",
+    "hero_alt": "A busy bar on game night",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 555-0142",
+    "text_ok": true,
+    "email": "hello@example.com",
+    "street": "123 Main Street",
+    "city_state_zip": "Merrill, WI 54452",
+    "map_link": "",
+    "parking": "Free lot behind the building, plus street parking on Main.",
+    "facebook": "https://www.facebook.com/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#13201a",
+    "paper": "#eef1ec",
+    "brand": "#17352b",
+    "accent": "#f2b33d",
+    "accent_ink": "#2a1a00",
+    "second": "#2f5d7c",
+    "display_font": "Big Shoulders Display",
+    "display_weight": "800",
+    "body_font": "Public Sans",
+    "radius": "6px"
+  },
+  "notice": {
+    "show": true,
+    "title": "Friday fish fry is back",
+    "text": "Beer-battered cod, walleye or perch with rye bread, slaw and your choice of potato. 4 to 9 PM.",
+    "until": ""
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "3 PM",
+      "close": "11 PM",
+      "note": "Kitchen till 9"
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "3 PM",
+      "close": "11 PM",
+      "note": "Kitchen till 9"
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "12 AM",
+      "note": "Kitchen till 10"
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": "Fish fry 4 to 9"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": "Kitchen till 10"
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "10 AM",
+      "close": "10 PM",
+      "note": "Bloody Mary bar till 2"
+    }
+  ],
+  "hours_note": "Holiday hours are posted here and on Facebook.",
+  "closures": [
+    {
+      "from": "2026-12-24",
+      "to": "2026-12-25",
+      "note": "Closed for Christmas"
+    },
+    {
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "note": "Closed New Year's Day"
+    }
+  ],
+  "menu_note": "Ask about today's soup. Gluten-free buns available.",
+  "menu": [
+    {
+      "category": "Baskets & starters",
+      "items": [
+        {
+          "name": "White cheddar curds",
+          "price": "9",
+          "description": "Ellsworth curds, beer batter, ranch on the side.",
+          "tag": "Regulars' pick",
+          "photo": ""
+        },
+        {
+          "name": "Wings, a dozen",
+          "price": "14",
+          "description": "Buffalo, garlic parm or Door County cherry BBQ.",
+          "tag": "",
+          "photo": "/images/wings.jpg"
+        },
+        {
+          "name": "Pretzel and beer cheese",
+          "price": "10",
+          "description": "Warm soft pretzel with spicy brown mustard.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Burgers",
+      "items": [
+        {
+          "name": "The Copper Pine",
+          "price": "15",
+          "description": "Half-pound patty, aged cheddar, bacon, fried onion, brioche.",
+          "tag": "House favorite",
+          "photo": "/images/burger.jpg"
+        },
+        {
+          "name": "Butter burger",
+          "price": "12",
+          "description": "Two thin patties, American cheese, a pat of Wisconsin butter.",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Black bean burger",
+          "price": "13",
+          "description": "Pepper jack, avocado, chipotle mayo.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Friday fish fry",
+      "items": [
+        {
+          "name": "Walleye",
+          "price": "19",
+          "description": "Lightly breaded, lemon, tartar.",
+          "tag": "Sells out",
+          "photo": "/images/fish-fry.jpg"
+        },
+        {
+          "name": "Beer-battered cod",
+          "price": "16",
+          "description": "Three pieces, rye bread, slaw.",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Lake perch",
+          "price": "18",
+          "description": "Pan-fried, rye bread, slaw.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "On tap",
+      "items": [
+        {
+          "name": "Spotted Cow",
+          "price": "5",
+          "description": "New Glarus, the one everyone asks for.",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Leinenkugel's seasonal",
+          "price": "5",
+          "description": "Ask what's pouring.",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Old fashioned, brandy sweet",
+          "price": "8",
+          "description": "Muddled the Wisconsin way.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [
+    {
+      "date": "2026-12-26",
+      "time": "7 PM",
+      "title": "Meat raffle",
+      "text": "Every Saturday. Proceeds go to the Merrill youth hockey program."
+    },
+    {
+      "date": "2027-01-02",
+      "time": "8 PM",
+      "title": "Live music: Pine River Band",
+      "text": "Classic country and rock on the back stage. No cover."
+    },
+    {
+      "date": "2027-01-09",
+      "time": "12 PM",
+      "title": "Packers playoff watch party",
+      "text": "$3 Spotted Cow during the game, wings by the dozen."
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/images/booth.jpg",
+      "caption": "Grab a booth"
+    },
+    {
+      "image": "/images/live-band.jpg",
+      "caption": "Live music on the back stage"
+    },
+    {
+      "image": "/images/mug.jpg",
+      "caption": "Coffee with Sunday brunch"
+    },
+    {
+      "image": "/images/cold-mug.jpg",
+      "caption": "Ice-cold mugs, always"
+    },
+    {
+      "image": "/images/snow.jpg",
+      "caption": "Plowed lot, warm inside"
+    }
+  ],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Best walleye between Wausau and Tomahawk, and the bartender remembered my order the second time in.",
+      "name": "Jenny R.",
+      "source": "Google"
+    },
+    {
+      "quote": "Stopped for curds on the way up north. Ended up staying for the Packers game.",
+      "name": "Mike T.",
+      "source": "Facebook"
+    },
+    {
+      "quote": "Friendly, fast, fair prices. The butter burger is the real deal.",
+      "name": "Dale K.",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you take reservations?",
+      "a": "For groups of 8 or more, call ahead and we'll hold the back booths. Everyone else, just come in."
+    },
+    {
+      "q": "Is the kitchen open as late as the bar?",
+      "a": "No. The kitchen closes earlier than the bar most nights. Check the note next to each day in our hours."
+    },
+    {
+      "q": "Can I bring the kids?",
+      "a": "Yes, until 9 PM. We have a kids' basket menu."
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business.",
+  "extras": {
+    "css": "examples/extras/tap-list.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "examples/extras/tap-list.html",
+        "nav": "On tap"
+      }
+    ]
+  }
+}
