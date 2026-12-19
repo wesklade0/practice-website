@@ -33,6 +33,7 @@ const isTrades = b.type === "trades";
 const esc = (v) => String(v ?? "")
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
   .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const slugify = (v) => String(v || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const has = (list) => Array.isArray(list) && list.length > 0;
 const digits = (s) => String(s || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
 const telHref = c.phone ? `tel:+1${digits(c.phone)}` : "";
@@ -237,7 +238,7 @@ function services() {
     <h2>What we do</h2>
     <div class="service-list">${site.services.map((s) => `<article class="service">
       ${s.photo ? img(s.photo, s.name, { sizes: "(min-width: 900px) 33vw, 100vw", ratio: "4/3" }) : ""}
-      <h3>${esc(s.name)}</h3><p>${esc(s.description)}</p>${s.price_from ? `<p class="from">${esc(s.price_from)}</p>` : ""}
+      <h3><a href="services/${slugify(s.name)}/">${esc(s.name)}</a></h3><p>${esc(s.description)}</p>${s.price_from ? `<p class="from">${esc(s.price_from)}</p>` : ""}<p><a class="more" href="services/${slugify(s.name)}/">More about ${esc(s.name.toLowerCase())}</a></p>
     </article>`).join("")}</div>
   </div></section>`;
 }
@@ -401,7 +402,7 @@ async function main() {
   const desc = b.intro || b.tagline || "";
   const hoursJson = JSON.stringify((site.hours || []).map((h) => ({ d: String(h.day).slice(0, 3).toLowerCase(), c: !!h.closed, o: toMinutes(h.open), x: toMinutes(h.close), n: h.note || "" })));
 
-  const html = `<!doctype html>
+  const page = ({ title, desc, body, self = "", image = ogImage }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -413,18 +414,19 @@ ${CONCEPT ? '<meta name="robots" content="noindex, nofollow">' : ""}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
-${ogImage ? `<meta property="og:image" content="${SITE_URL ? SITE_URL + "/" : ""}${ogImage}">` : ""}
-${SITE_URL ? `<link rel="canonical" href="${SITE_URL}/">` : ""}
+${self ? `<base href="${"../".repeat(self.split("/").filter(Boolean).length)}">` : ""}
+${image ? `<meta property="og:image" content="${SITE_URL ? SITE_URL + "/" : ""}${image}">` : ""}
+${SITE_URL ? `<link rel="canonical" href="${SITE_URL}/${self}">` : ""}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='${t.brand || "#222"}'/><text x='32' y='45' font-family='Arial' font-weight='bold' font-size='38' text-anchor='middle' fill='${t.accent || "#fc0"}'>${esc(String(b.name || "?").trim()[0])}</text></svg>`)}">
 ${f.head}
 <style>${f.css}\n${vars}\n${css}\n${extraCss}</style>
-${schema()}
+${self ? "" : schema()}
 </head>
 <body${isTrades ? ' class="trades"' : ""}>
-<a class="skip" href="#main-content">Skip to content</a>
+<a class="skip" href="${self}#main-content">Skip to content</a>
 ${CONCEPT ? `<div class="demo-ribbon">Sample website made for ${esc(b.name)}. Not their official site yet.</div>` : ""}
 <div class="topbar"><div class="wrap topbar-inner">
-  <a class="brand" href="#top">${esc(b.name)}</a>
+  <a class="brand" href="${self ? "./" : "#top"}">${esc(b.name)}</a>
   <nav class="nav" aria-label="Sections">${nav}</nav>
   ${telHref ? `<a class="top-call" href="${telHref}">${esc(c.phone)}</a>` : ""}
 </div></div>
@@ -442,10 +444,40 @@ ${actionBar()}
 </body>
 </html>
 `;
+    const html = page({ title, desc, body });
   fs.writeFileSync(path.join(out, "index.html"), html.replace(/\n{2,}/g, "\n"));
+  // One page per service: Google's #1 on-site local ranking factor is "a dedicated page for each service".
+  const servicePages = [];
+  for (const sv of (isTrades ? site.services || [] : [])) {
+    const slug = slugify(sv.name);
+    const self = `services/${slug}/`;
+    servicePages.push(self);
+    const svTitle = `${sv.name} in ${where} | ${b.name}`;
+    const paras = String(sv.details || "").split(/\n\s*\n/).filter((x) => x.trim()).map((x) => `<p>${esc(x.trim())}</p>`).join("");
+    const jobs = (site.projects || []).filter((p) => p.service === sv.name);
+    const others = (site.services || []).filter((o) => o !== sv).map((o) => `<a href="services/${slugify(o.name)}/">${esc(o.name)}</a>`).join("");
+    const svBody = `<header class="sub-hero"><div class="wrap">
+      <p class="crumbs"><a href="./">${esc(b.name)}</a> / Services</p>
+      <h1>${esc(sv.name)} in ${esc(where)}</h1>
+      <p class="tagline">${esc(sv.description)}</p>
+      ${sv.price_from ? `<p class="from">${esc(sv.price_from)}</p>` : ""}
+      <div class="actions"><a class="btn" href="./#quote">Get a free quote</a>${telHref ? `<a class="btn ghost-dark" href="${telHref}">Call ${esc(c.phone)}</a>` : ""}</div>
+    </div></header>
+    <main class="sub-main wrap">
+      ${sv.photo ? img(sv.photo, sv.name, { sizes: "(min-width: 900px) 1100px, 100vw", cls: "sub-photo", eager: true }) : ""}
+      <div class="sub-text">${paras || `<p>${esc(sv.description)}</p>`}
+      ${has(site.service_area) ? `<p class="area"><b>We do ${esc(sv.name.toLowerCase())} in:</b> ${site.service_area.map((a) => esc(a.town || a)).join(", ")}${b.radius ? `, and anywhere within ${esc(b.radius)}` : ""}.</p>` : ""}</div>
+      ${jobs.length ? `<h2>Recent ${esc(sv.name.toLowerCase())} jobs</h2><div class="project-grid light">${jobs.map((p) => `<figure class="project">${img((p.photos || [])[0], p.title, { sizes: "(min-width: 900px) 50vw, 100vw", ratio: "4/3" })}<figcaption><b>${esc(p.title)}</b><span>${esc([p.town, p.kind].filter(Boolean).join(", "))}</span>${p.text ? `<p>${esc(p.text)}</p>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
+      ${others ? `<p class="other-services"><b>Other services:</b> ${others}</p>` : ""}
+    </main>
+    ${reviews()}`;
+    const dir = path.join(out, self);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), page({ title: svTitle, desc: sv.description, body: svBody, self }).replace(/\n{2,}/g, "\n"));
+  }
   await writeImages(out);
   if (!CONCEPT && SITE_URL) {
-    fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE_URL}/</loc><lastmod>${today}</lastmod></url></urlset>\n`);
+    fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...servicePages].map((u) => `<url><loc>${SITE_URL}/${u}</loc><lastmod>${today}</lastmod></url>`).join("")}</urlset>\n`);
     fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
   }
   console.log(`Built ${path.relative(process.cwd(), out) || "."}/index.html (${imageJobs.size} photos, ${sections.length} sections)`);

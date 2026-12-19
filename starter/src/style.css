@@ -170,3 +170,17 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 .action-bar a{display:flex;align-items:center;justify-content:center;min-height:56px;color:#fff;text-decoration:none;font-weight:700;border-right:1px solid rgba(255,255,255,.12)}
 .action-bar a.hot{background:var(--accent);color:var(--accent-ink)}
 @media (min-width:900px){.action-bar{display:none}}
+
+/* service pages (trades): one page per service */
+.service h3 a{text-decoration:none}.service h3 a:hover{text-decoration:underline}
+.more{font-weight:700;color:var(--brand)}
+.sub-hero{background:color-mix(in srgb,var(--brand) 8%,var(--paper));padding:3rem 0 2.5rem}
+.sub-hero h1{font:var(--display-weight) clamp(2.4rem,7vw,4.5rem)/.95 var(--display);color:var(--brand);text-transform:uppercase;margin-bottom:.75rem}
+.crumbs{font-size:.9rem;margin-bottom:1rem}.crumbs a{color:var(--second)}
+.sub-main{padding-block:2.5rem 4rem}
+.sub-photo{width:100%;max-height:520px;object-fit:cover;border-radius:var(--radius);margin-bottom:2rem}
+.sub-text{max-width:68ch;font-size:1.08rem}
+.sub-main h2{margin-top:3rem}
+.project-grid.light{color:var(--ink)}
+.other-services{margin-top:3rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline}
+.other-services a{color:var(--brand);font-weight:600}

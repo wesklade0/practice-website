@@ -25,6 +25,7 @@ everything the research said the best local sites have, so we never forget it an
 | Photos resized into 480/960/1600 px WebP copies automatically | An owner's 6 MB phone photo becomes ~60 KB on a phone. |
 | Google Fonts downloaded and served from the site | Removes a slow request that blocks the page from drawing. |
 | Google business data (JSON-LD), Facebook preview tags, favicon | Better Google results and nice link previews when we send the link. |
+| Trades: a separate page for every service ("Roof replacement in Merrill, WI") | Google's local ranking survey (Whitespark 2026) puts "a dedicated page for each service" first among on-site factors. |
 | Trades: services with price notes, recent jobs with town names, 4-step process, service-area towns, quote form that opens a pre-written text | What the top contractor sites all have. The form needs no server or monthly fee. |
 
 Speed check (Lighthouse, phone, local): **Performance 100, Accessibility 100**.

@@ -198,6 +198,7 @@ content:
           - { name: name, label: Service, type: string, required: true }
           - { name: description, label: Description, type: text }
           - { name: price_from, label: "Price note (like From $4,500 for most homes)", type: string }
+          - { name: details, label: "Longer description for this service's own page (optional, blank line between paragraphs)", type: text }
           - { name: photo, label: Photo, type: image, options: { maxsize: 15MB } }
       - name: projects
         label: Recent jobs
@@ -207,5 +208,6 @@ content:
           - { name: title, label: "Job name (like Full roof tear-off)", type: string, required: true }
           - { name: town, label: Town, type: string }
           - { name: kind, label: "Type of job", type: string }
+          - { name: service, label: "Which service was it (shows the job on that service's page)", type: string }
           - { name: text, label: What we did (optional), type: text }
           - { name: photos, label: Photos (first one shows), type: image, options: { multiple: { max: 6 }, maxsize: 15MB } }

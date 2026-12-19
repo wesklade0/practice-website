@@ -315,6 +315,19 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 .action-bar a{display:flex;align-items:center;justify-content:center;min-height:56px;color:#fff;text-decoration:none;font-weight:700;border-right:1px solid rgba(255,255,255,.12)}
 .action-bar a.hot{background:var(--accent);color:var(--accent-ink)}
 @media (min-width:900px){.action-bar{display:none}}
+/* service pages (trades): one page per service */
+.service h3 a{text-decoration:none}.service h3 a:hover{text-decoration:underline}
+.more{font-weight:700;color:var(--brand)}
+.sub-hero{background:color-mix(in srgb,var(--brand) 8%,var(--paper));padding:3rem 0 2.5rem}
+.sub-hero h1{font:var(--display-weight) clamp(2.4rem,7vw,4.5rem)/.95 var(--display);color:var(--brand);text-transform:uppercase;margin-bottom:.75rem}
+.crumbs{font-size:.9rem;margin-bottom:1rem}.crumbs a{color:var(--second)}
+.sub-main{padding-block:2.5rem 4rem}
+.sub-photo{width:100%;max-height:520px;object-fit:cover;border-radius:var(--radius);margin-bottom:2rem}
+.sub-text{max-width:68ch;font-size:1.08rem}
+.sub-main h2{margin-top:3rem}
+.project-grid.light{color:var(--ink)}
+.other-services{margin-top:3rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline}
+.other-services a{color:var(--brand);font-weight:600}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RoofingContractor","name":"Northline Roofing","description":"Family-owned and working out of Merrill. We tear off, re-roof, side and gutter homes and farm buildings across Lincoln and Marathon counties, and we clean up like we were never there.","telephone":"(715) 555-0199","email":"quotes@example.com","foundingDate":"2004","areaServed":["Merrill","Wausau","Tomahawk","Rhinelander","Gleason","Irma","Athens","Rib Mountain"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"07:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"07:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"07:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"07:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"07:00","closes":"15:00"}],"sameAs":[]}</script>
 </head>
@@ -344,13 +357,13 @@ section{padding-block:clamp(3rem,8vw,6rem)}
     <h2>What we do</h2>
     <div class="service-list"><article class="service">
       <img src="images/_r/tear-off-960.webp" srcset="images/_r/tear-off-480.webp 480w, images/_r/tear-off-960.webp 960w, images/_r/tear-off-1200.webp 1200w" sizes="(min-width: 900px) 33vw, 100vw" width="960" height="640" alt="Roof replacement" style="aspect-ratio:4/3" loading="lazy" decoding="async">
-      <h3>Roof replacement</h3><p>Full tear-off down to the deck, ice and water shield, new architectural shingles or steel.</p><p class="from">From $9,500 for most homes</p>
+      <h3><a href="services/roof-replacement/">Roof replacement</a></h3><p>Full tear-off down to the deck, ice and water shield, new architectural shingles or steel.</p><p class="from">From $9,500 for most homes</p><p><a class="more" href="services/roof-replacement/">More about roof replacement</a></p>
     </article><article class="service">
       <img src="images/_r/siding-metal-960.webp" srcset="images/_r/siding-metal-480.webp 480w, images/_r/siding-metal-960.webp 960w, images/_r/siding-metal-1200.webp 1200w" sizes="(min-width: 900px) 33vw, 100vw" width="960" height="640" alt="Siding and trim" style="aspect-ratio:4/3" loading="lazy" decoding="async">
-      <h3>Siding and trim</h3><p>Vinyl, steel and LP SmartSide, plus soffit, fascia and window wraps.</p><p class="from">Free measure and quote</p>
+      <h3><a href="services/siding-and-trim/">Siding and trim</a></h3><p>Vinyl, steel and LP SmartSide, plus soffit, fascia and window wraps.</p><p class="from">Free measure and quote</p><p><a class="more" href="services/siding-and-trim/">More about siding and trim</a></p>
     </article><article class="service">
       <img src="images/_r/winter-house-960.webp" srcset="images/_r/winter-house-480.webp 480w, images/_r/winter-house-960.webp 960w, images/_r/winter-house-1600.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw" width="960" height="640" alt="Repairs and ice dams" style="aspect-ratio:4/3" loading="lazy" decoding="async">
-      <h3>Repairs and ice dams</h3><p>Leaks, missing shingles, flashing and the ice dams that show up every February.</p><p class="from">Most repairs under $800</p>
+      <h3><a href="services/repairs-and-ice-dams/">Repairs and ice dams</a></h3><p>Leaks, missing shingles, flashing and the ice dams that show up every February.</p><p class="from">Most repairs under $800</p><p><a class="more" href="services/repairs-and-ice-dams/">More about repairs and ice dams</a></p>
     </article></div>
   </div></section>
 <section class="projects" id="work"><div class="wrap"><h2>Recent work</h2>
