@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CONCEPT ONLY: keep search engines from listing this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept B: The Dugout | Bar &amp; Grill in Merrill, WI</title>
+  <meta name="description" content="The Dugout, a ballpark-style bar and grill on County Rd K in Merrill, WI. Better Than Fair Curds, Homerun Burgers, Weinie Wednesday Chicago dogs, Friday fish fry and every game on.">
+  <meta name="theme-color" content="#1b2a4a">
+  <meta property="og:title" content="The Dugout | Bar & Grill in Merrill, WI">
+  <meta property="og:image" content="img/postcard.jpg">
+  <link rel="preload" href="fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon"><strong>Concept design B, not their official site.</strong> A sample made to show The Dugout what a website could look like. Facts come from public listings; photos are stock.</div>
+
+  <!-- Owner's note for today. Set "notice" in data.js, or try the demo in "For the owner". -->
+  <div class="notice" id="notice" hidden>
+    <p><span class="notice-tag">Today's chalk</span> <span id="noticeText"></span></p>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="#main" aria-label="The Dugout, back to top">
+      <span class="brand-ball" aria-hidden="true"></span>
+      <span class="brand-text"><span class="brand-the">The</span> Dugout</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#program">Menu</a>
+      <a href="#scorecard">Hours</a>
+      <a href="#order">Order</a>
+      <a href="#events">Events</a>
+      <a href="#visit">Find us</a>
+    </nav>
+    <a class="btn btn-red top-call" href="tel:+17155368870">Call <span class="hide-sm">(715) 536-8870</span></a>
+  </header>
+
+  <main id="main">
+    <!-- HERO: navy pinstripes + a live "admit one" ticket for today -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <h1 class="kicker" id="hero-title">Bar &amp; Grill in Merrill, WI</h1>
+          <p class="hero-display">Take me out to <span>The&nbsp;Dugout</span></p>
+          <p class="hero-sub">Cold beer, Better Than Fair Curds, Chicago dogs and every game on the TVs. Out on County K, just outside Merrill.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-red btn-lg" href="tel:+17155368870">Call (715) 536-8870</a>
+            <a class="btn btn-cream btn-lg" href="#program">See the menu</a>
+          </div>
+          <p class="hero-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=N2472+County+Rd+K+Merrill+WI+54452">N2472 County Rd K, Merrill, WI 54452 &rarr; directions</a></p>
+        </div>
+
+        <!-- Today's ticket: filled in from the hours in data.js -->
+        <a class="ticket" href="#scorecard" aria-label="Today's hours and special. Open the full scorecard.">
+          <div class="ticket-main">
+            <p class="ticket-top"><span>Admit one</span><span>Sec. Bar &middot; Row 1</span></p>
+            <p class="ticket-team">The Dugout</p>
+            <p class="ticket-day" id="ticketDay">Today</p>
+            <p class="ticket-hours" id="ticketHours">Checking the hours&hellip;</p>
+            <p class="ticket-special" id="ticketSpecial"></p>
+            <p class="ticket-fine">Rain or shine &middot; Patio &middot; Curbside pickup</p>
+          </div>
+          <div class="ticket-stub" aria-hidden="true">
+            <span class="stub-label">Rain check</span>
+            <span class="stub-num" id="stubNum">No. 0001</span>
+          </div>
+          <span class="stamp" id="stamp" hidden></span>
+        </a>
+      </div>
+
+      <!-- Pennants: quick actions -->
+      <nav class="pennants wrap" aria-label="Quick links">
+        <a class="pennant p-red" href="#program"><b>Menu</b><span>for the table</span></a>
+        <a class="pennant p-gold" href="#order"><b>Call ahead</b><span>curbside pickup</span></a>
+        <a class="pennant p-cream" href="#visit"><b>Find us</b><span>out on County K</span></a>
+      </nav>
+    </section>
+
+    <!-- POSTCARD: about + proof -->
+    <section class="postcard-sec wrap" aria-labelledby="about-title">
+      <figure class="postcard">
+        <picture>
+          <source type="image/webp" srcset="img/postcard-700.webp 700w, img/postcard-1200.webp 1200w" sizes="(min-width: 900px) 560px, 92vw">
+          <img src="img/postcard.jpg" alt="" width="1200" height="744" loading="lazy">
+        </picture>
+        <figcaption><span class="pc-greet">Greetings from</span> <span class="pc-name">Merrill, Wis.</span></figcaption>
+      </figure>
+      <div class="postcard-back">
+        <p class="eyebrow">Wish you were here</p>
+        <h2 id="about-title">A neighborhood ballpark that happens to pour beer</h2>
+        <p>Grab a stool, find your game on a TV and order the curds. The Dugout is the bar on County K where the burgers are named after home runs, Wednesday means Chicago dogs, and Friday means fish fry.</p>
+        <ul class="box-score" aria-label="By the numbers">
+          <li><b>4.6&#9733;</b><span>92 reviews</span></li>
+          <li><b>100%</b><span>recommend on Facebook</span></li>
+          <li><b>3.3K</b><span>Facebook fans</span></li>
+          <li><b>2:30</b><span>AM close Fri &amp; Sat</span></li>
+        </ul>
+        <p class="sig">See you at the bar. <span>&mdash; The Dugout crew</span></p>
+      </div>
+    </section>
+
+    <!-- CONCESSIONS: four favorites -->
+    <section class="concessions" aria-labelledby="conc-title">
+      <div class="wrap">
+        <p class="eyebrow eyebrow-light">At the concession stand</p>
+        <h2 id="conc-title" class="h-light">Get your curds here!</h2>
+        <div class="conc-grid">
+          <article class="conc">
+            <img src="img/curds-card.webp" alt="A basket of fried cheese curds with dip" width="560" height="700" loading="lazy">
+            <div class="conc-body"><h3>Better Than Fair Curds</h3><p>Wisconsin curds, fried golden. The thing reviewers bring up again and again.</p></div>
+            <span class="price-badge">$6</span>
+          </article>
+          <article class="conc">
+            <img src="img/burger-beer-card.webp" alt="A loaded burger next to a beer" width="560" height="700" loading="lazy">
+            <div class="conc-body"><h3>Homerun Burger</h3><p>Fried onion, jalape&ntilde;o, bacon, pepper jack, chipotle ranch.</p></div>
+            <span class="price-badge">$8.50</span>
+          </article>
+          <article class="conc">
+            <img src="img/chicago-dog-card.webp" alt="A hot dog with mustard on a bun" width="560" height="700" loading="lazy">
+            <div class="conc-body"><h3>Weinie Wednesday</h3><p>Two authentic Chicago dogs plus home fries. Never ketchup.</p></div>
+            <span class="price-badge">2 for $8</span>
+          </article>
+          <article class="conc">
+            <img src="img/wings-card.webp" alt="Glazed chicken wings with ranch" width="560" height="700" loading="lazy">
+            <div class="conc-body"><h3>Wings, 11 sauces</h3><p>From honey mustard all the way up to mango habanero.</p></div>
+            <span class="price-badge">$8.50</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCORECARD: hours + what's on each day, today circled in pencil -->
+    <section class="scorecard-sec wrap" id="scorecard" aria-labelledby="sc-title">
+      <div class="sec-head">
+        <p class="eyebrow">Official scorecard</p>
+        <h2 id="sc-title">Hours &amp; what's on each day</h2>
+        <p class="lede">Today is circled for you. The red stamp tells you if we're open right now.</p>
+      </div>
+      <div class="scorecard">
+        <div class="sc-head">
+          <span>The Dugout vs. Your Week</span>
+          <span class="sc-stamp" id="scStamp"></span>
+        </div>
+        <table>
+          <caption class="sr-only">Opening hours and daily specials</caption>
+          <thead><tr><th scope="col">Day</th><th scope="col">Gates open</th><th scope="col">Last call</th><th scope="col">On deck</th></tr></thead>
+          <tbody id="scBody"></tbody>
+        </table>
+        <p class="sc-note">Hours from public listings. Wednesday, Thursday and Friday specials are from their menu; days marked * are samples for the owner to fill in. Holiday hours go in the note at the top.</p>
+      </div>
+    </section>
+
+    <!-- PROGRAM: full menu, every item addable to the order card -->
+    <section class="program-sec" id="program" aria-labelledby="pg-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Official program &middot; 5&cent;</p>
+          <h2 id="pg-title">The full menu</h2>
+          <p class="lede">Tap <b>+</b> on anything to add it to your order card, then call it in for curbside pickup.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs"></div>
+        <div class="program" id="programBody"></div>
+        <div class="bullpen">
+          <h3>The bullpen: 11 wing sauces, mild to hottest</h3>
+          <ol id="sauces"></ol>
+        </div>
+        <p class="fine">Items and prices are from a menu photo posted online and may be out of date. The owner changes them in one file.</p>
+      </div>
+    </section>
+
+    <!-- ORDER CARD: running ticket of what you picked -->
+    <section class="order-sec wrap" id="order" aria-labelledby="order-title">
+      <div class="order-card">
+        <div class="order-left">
+          <p class="eyebrow">Call ahead &middot; curbside pickup</p>
+          <h2 id="order-title">Fill out your order card</h2>
+          <p>Pick your food from the menu above and it lands here with a running total. When you're ready, tap <b>Call it in</b> and read your card to the bartender.</p>
+          <p class="fine">No online payment in this demo. Prices are a guide; the bar has the final word.</p>
+        </div>
+        <div class="order-ticket" aria-live="polite">
+          <p class="ot-head"><span>Order card</span><span id="otCount">0 items</span></p>
+          <ul id="otList"><li class="ot-empty">Nothing yet. Try the curds.</li></ul>
+          <p class="ot-total"><span>Total about</span><b id="otTotal">$0.00</b></p>
+          <div class="ot-actions">
+            <a class="btn btn-red" href="tel:+17155368870">Call it in</a>
+            <button class="btn btn-ghost" type="button" id="otClear">Clear card</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRESS BOX: reviews as newspaper clippings -->
+    <section class="press-sec" aria-labelledby="press-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">From the press box</p>
+          <h2 id="press-title">What people are saying</h2>
+        </div>
+        <div class="clippings" id="clippings"></div>
+        <p class="fine">Quoted word for word from public reviews. The owner can add Google and Facebook reviews in the same file.</p>
+      </div>
+    </section>
+
+    <!-- EVENTS: upcoming games as ticket stubs -->
+    <section class="events-sec wrap" id="events" aria-labelledby="ev-title">
+      <div class="sec-head">
+        <p class="eyebrow">Upcoming games</p>
+        <h2 id="ev-title">Game days &amp; good nights</h2>
+      </div>
+      <div class="stubs" id="stubs"></div>
+      <p class="center"><a class="text-link" href="https://www.facebook.com/thedugoutmerrill">Follow The Dugout on Facebook &rarr;</a></p>
+    </section>
+
+    <!-- OWNER: try changing today's chalk -->
+    <section class="owner-sec" aria-labelledby="owner-title">
+      <div class="wrap owner-grid">
+        <div>
+          <p class="eyebrow eyebrow-light">For the owner</p>
+          <h2 id="owner-title" class="h-light">Update it yourself, from your phone</h2>
+          <p>Out of fish early? New special tonight? Type it in and it shows up across the top of the site. Try it right here.</p>
+          <ul class="checks">
+            <li>Menu, prices and specials live in one simple list</li>
+            <li>Swap in your own photos from your phone</li>
+            <li>Change the hours once and the ticket, stamp and scorecard all follow</li>
+          </ul>
+        </div>
+        <form class="chalk" id="chalkForm">
+          <p class="chalk-tag">Demo &middot; saves on this device only</p>
+          <label for="chalkInput">Today's chalk</label>
+          <input id="chalkInput" type="text" maxlength="90" placeholder="e.g. Fish fry till 9 &middot; Packers at noon">
+          <div class="chalk-actions">
+            <button class="btn btn-red" type="submit">Post it</button>
+            <button class="btn btn-ghost-light" type="button" id="chalkClear">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit-sec wrap" id="visit" aria-labelledby="visit-title">
+      <div class="visit-card">
+        <p class="eyebrow">Directions to the ballpark</p>
+        <h2 id="visit-title">Out on County K</h2>
+        <address>N2472 County Rd K<br>Merrill, WI 54452</address>
+        <p><a class="phone-link" href="tel:+17155368870">(715) 536-8870</a></p>
+        <p class="status-line" id="statusLine"></p>
+        <p class="fine">Dine-in &middot; patio &middot; curbside pickup</p>
+        <div class="visit-ctas">
+          <a class="btn btn-red" href="tel:+17155368870">Call the bar</a>
+          <a class="btn btn-navy" href="https://www.google.com/maps/search/?api=1&amp;query=N2472+County+Rd+K+Merrill+WI+54452">Open in Maps</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="Map to The Dugout, N2472 County Rd K, Merrill" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=N2472%20County%20Rd%20K%2C%20Merrill%2C%20WI%2054452&amp;z=12&amp;output=embed"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot-brand">The Dugout</p>
+      <p>N2472 County Rd K, Merrill, WI 54452 &middot; <a href="tel:+17155368870">(715) 536-8870</a> &middot; <a href="https://www.facebook.com/thedugoutmerrill">Facebook</a></p>
+      <p class="foot-fine">Concept design, not the official website of The Dugout. Hours, menu items and reviews come from public listings (Restaurantji, Travel Wisconsin, Facebook) and may be out of date. Sample specials and events are marked as samples in the site's data file. Photos are stock from Unsplash and Pexels and do not show The Dugout.</p>
+    </div>
+  </footer>
+
+  <!-- Phone action bar -->
+  <nav class="actionbar" aria-label="Quick actions">
+    <a href="tel:+17155368870">Call</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=N2472+County+Rd+K+Merrill+WI+54452">Directions</a>
+    <a href="#order" id="barOrder">Order <span id="barCount" hidden></span></a>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
