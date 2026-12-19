@@ -154,6 +154,8 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 .hours small{display:block;color:color-mix(in srgb,var(--ink) 65%,transparent)}
 .hours tr.today th,.hours tr.today td{font-weight:800;color:var(--brand)}
 .hours tr.today th::after{content:" (today)";font-weight:600}
+.closures{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.4rem}
+.closures li{background:#fff;border-left:4px solid var(--accent);padding:.5rem .8rem;border-radius:var(--radius)}
 .addr{font-size:1.25rem;font-weight:600}
 .area b{color:var(--brand)}
 

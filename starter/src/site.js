@@ -11,16 +11,20 @@
   function fmt(m) { m = m % 1440; var h = Math.floor(m / 60), mm = m % 60; var ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + (mm ? ":" + String(mm).padStart(2, "0") : "") + " " + ap; }
   function openSpan(r) { if (!r || r.c || r.o == null || r.x == null) return null; var x = r.x <= r.o ? r.x + 1440 : r.x; return [r.o, x]; }
   var today = row(di), yday = row(di - 1);
-  var text = "", cls = "";
+  var text = "", cls = "", noteRow = null;
   var y = openSpan(yday), t = openSpan(today);
-  if (y && mins + 1440 < y[1]) { text = "Open now until " + fmt(y[1]); cls = "open"; }       // after midnight on a late night
-  else if (t && mins >= t[0] && mins < t[1]) { text = "Open now until " + fmt(t[1]); cls = "open"; }
-  else if (t && mins < t[0]) { text = "Opens today at " + fmt(t[0]); cls = "soon"; }
+  if (y && mins + 1440 < y[1]) { text = "Open now until " + fmt(y[1]); cls = "open"; noteRow = yday; }       // after midnight on a late night
+  else if (t && mins >= t[0] && mins < t[1]) { text = "Open now until " + fmt(t[1]); cls = "open"; noteRow = today; }
+  else if (t && mins < t[0]) { text = "Opens today at " + fmt(t[0]); cls = "soon"; noteRow = today; }
   else {
     for (var k = 1; k <= 7; k++) { var n = openSpan(row(di + k)); if (n) { var name = k === 1 ? "tomorrow" : ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][(di + k) % 7]; text = "Closed now. Opens " + name + " at " + fmt(n[0]); break; } }
   }
+  // Holiday closures the owner entered win over the weekly hours.
+  var isoToday = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  var closed = (window.CLOSURES || []).find(function (c) { return c.from <= isoToday && isoToday <= (c.to || c.from); });
+  if (closed) { text = closed.note || "Closed today"; cls = ""; noteRow = null; }
   if (badge && text) { badge.textContent = text; badge.className = "status " + cls; badge.hidden = false; }
-  if (today && today.n && badge && cls) badge.textContent += " (" + today.n.toLowerCase() + ")";
+  if (noteRow && noteRow.n && badge) badge.textContent += " (" + noteRow.n.toLowerCase() + ")";
   document.querySelectorAll(".hours tr").forEach(function (tr) {
     if ((tr.getAttribute("data-day") || "").slice(0, 3).toLowerCase() === days[di]) tr.classList.add("today");
   });

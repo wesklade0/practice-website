@@ -48,47 +48,193 @@
     "until": ""
   },
   "hours": [
-    { "day": "Monday", "closed": false, "open": "7 AM", "close": "5 PM", "note": "" },
-    { "day": "Tuesday", "closed": false, "open": "7 AM", "close": "5 PM", "note": "" },
-    { "day": "Wednesday", "closed": false, "open": "7 AM", "close": "5 PM", "note": "" },
-    { "day": "Thursday", "closed": false, "open": "7 AM", "close": "5 PM", "note": "" },
-    { "day": "Friday", "closed": false, "open": "7 AM", "close": "3 PM", "note": "" },
-    { "day": "Saturday", "closed": true, "open": "", "close": "", "note": "Storm emergencies: call or text" },
-    { "day": "Sunday", "closed": true, "open": "", "close": "", "note": "" }
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3 PM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": "Storm emergencies: call or text"
+    },
+    {
+      "day": "Sunday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    }
   ],
   "hours_note": "Leak or storm damage after hours? Call or text, we answer.",
+  "closures": [],
   "menu": [],
   "services": [
-    { "name": "Roof replacement", "description": "Full tear-off down to the deck, ice and water shield, new architectural shingles or steel.", "price_from": "From $9,500 for most homes", "photo": "/images/tear-off.jpg" },
-    { "name": "Siding and trim", "description": "Vinyl, steel and LP SmartSide, plus soffit, fascia and window wraps.", "price_from": "Free measure and quote", "photo": "/images/siding-metal.jpg" },
-    { "name": "Repairs and ice dams", "description": "Leaks, missing shingles, flashing and the ice dams that show up every February.", "price_from": "Most repairs under $800", "photo": "/images/winter-house.jpg" }
+    {
+      "name": "Roof replacement",
+      "description": "Full tear-off down to the deck, ice and water shield, new architectural shingles or steel.",
+      "price_from": "From $9,500 for most homes",
+      "photo": "/images/tear-off.jpg"
+    },
+    {
+      "name": "Siding and trim",
+      "description": "Vinyl, steel and LP SmartSide, plus soffit, fascia and window wraps.",
+      "price_from": "Free measure and quote",
+      "photo": "/images/siding-metal.jpg"
+    },
+    {
+      "name": "Repairs and ice dams",
+      "description": "Leaks, missing shingles, flashing and the ice dams that show up every February.",
+      "price_from": "Most repairs under $800",
+      "photo": "/images/winter-house.jpg"
+    }
   ],
   "process": [
-    { "step": "Call or text", "text": "Tell us what's going on. Photos help." },
-    { "step": "Free estimate", "text": "We come out, get on the roof and give you a written price." },
-    { "step": "We do the work", "text": "Most roofs take one or two days. We tarp, magnet-sweep and haul everything away." },
-    { "step": "Final walk-through", "text": "You check it with us, then we hand you the warranty." }
+    {
+      "step": "Call or text",
+      "text": "Tell us what's going on. Photos help."
+    },
+    {
+      "step": "Free estimate",
+      "text": "We come out, get on the roof and give you a written price."
+    },
+    {
+      "step": "We do the work",
+      "text": "Most roofs take one or two days. We tarp, magnet-sweep and haul everything away."
+    },
+    {
+      "step": "Final walk-through",
+      "text": "You check it with us, then we hand you the warranty."
+    }
   ],
   "service_area": [
-    { "town": "Merrill" }, { "town": "Wausau" }, { "town": "Tomahawk" }, { "town": "Rhinelander" }, { "town": "Gleason" }, { "town": "Irma" }, { "town": "Athens" }, { "town": "Rib Mountain" }
+    {
+      "town": "Merrill"
+    },
+    {
+      "town": "Wausau"
+    },
+    {
+      "town": "Tomahawk"
+    },
+    {
+      "town": "Rhinelander"
+    },
+    {
+      "town": "Gleason"
+    },
+    {
+      "town": "Irma"
+    },
+    {
+      "town": "Athens"
+    },
+    {
+      "town": "Rib Mountain"
+    }
   ],
   "events": [],
   "gallery": [],
   "projects": [
-    { "title": "Full tear-off and re-roof", "town": "Merrill", "kind": "Ranch home", "text": "Two layers off, new ice and water shield, charcoal architectural shingles. Done in a day and a half.", "photos": ["/images/tear-off.jpg"] },
-    { "title": "New deck and steps", "town": "Wausau", "kind": "Back yard", "text": "Pressure-treated frame, composite boards, and steps down to the patio.", "photos": ["/images/deck.jpg"] },
-    { "title": "Steel siding", "town": "Gleason", "kind": "Farm shop", "text": "Replaced rusted panels with new 29-gauge steel and trim.", "photos": ["/images/siding-metal.jpg"] },
-    { "title": "Driveway regrade", "town": "Tomahawk", "kind": "Gravel drive", "text": "Fixed the washout, crowned it and topped it with fresh gravel.", "photos": ["/images/driveway.jpg"] }
+    {
+      "title": "Full tear-off and re-roof",
+      "town": "Merrill",
+      "kind": "Ranch home",
+      "text": "Two layers off, new ice and water shield, charcoal architectural shingles. Done in a day and a half.",
+      "photos": [
+        "/images/tear-off.jpg"
+      ]
+    },
+    {
+      "title": "New deck and steps",
+      "town": "Wausau",
+      "kind": "Back yard",
+      "text": "Pressure-treated frame, composite boards, and steps down to the patio.",
+      "photos": [
+        "/images/deck.jpg"
+      ]
+    },
+    {
+      "title": "Steel siding",
+      "town": "Gleason",
+      "kind": "Farm shop",
+      "text": "Replaced rusted panels with new 29-gauge steel and trim.",
+      "photos": [
+        "/images/siding-metal.jpg"
+      ]
+    },
+    {
+      "title": "Driveway regrade",
+      "town": "Tomahawk",
+      "kind": "Gravel drive",
+      "text": "Fixed the washout, crowned it and topped it with fresh gravel.",
+      "photos": [
+        "/images/driveway.jpg"
+      ]
+    }
   ],
   "reviews": [
-    { "quote": "They showed up when they said, the price didn't change, and I couldn't find a single nail in the yard afterwards.", "name": "Tom B.", "source": "Google" },
-    { "quote": "Fixed an ice dam leak the same week I called. Explained everything without the sales pitch.", "name": "Linda S.", "source": "Facebook" },
-    { "quote": "Third roof they've done in our family. That says it.", "name": "Gary P.", "source": "Google" }
+    {
+      "quote": "They showed up when they said, the price didn't change, and I couldn't find a single nail in the yard afterwards.",
+      "name": "Tom B.",
+      "source": "Google"
+    },
+    {
+      "quote": "Fixed an ice dam leak the same week I called. Explained everything without the sales pitch.",
+      "name": "Linda S.",
+      "source": "Facebook"
+    },
+    {
+      "quote": "Third roof they've done in our family. That says it.",
+      "name": "Gary P.",
+      "source": "Google"
+    }
   ],
   "faq": [
-    { "q": "Is the estimate really free?", "a": "Yes. We come out, look at the roof and give you a written price. No pressure and no charge." },
-    { "q": "Do you work with insurance after storm damage?", "a": "Yes. We document the damage with photos and meet your adjuster on site." },
-    { "q": "Can you roof in winter?", "a": "Repairs, yes. Full replacements we usually schedule from April to November, when shingles seal properly." }
+    {
+      "q": "Is the estimate really free?",
+      "a": "Yes. We come out, look at the roof and give you a written price. No pressure and no charge."
+    },
+    {
+      "q": "Do you work with insurance after storm damage?",
+      "a": "Yes. We document the damage with photos and meet your adjuster on site."
+    },
+    {
+      "q": "Can you roof in winter?",
+      "a": "Repairs, yes. Full replacements we usually schedule from April to November, when shingles seal properly."
+    }
   ],
   "credits": "Sample site. Photos are stock images and do not show this business."
 }

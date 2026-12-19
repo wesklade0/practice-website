@@ -301,6 +301,8 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 .hours small{display:block;color:color-mix(in srgb,var(--ink) 65%,transparent)}
 .hours tr.today th,.hours tr.today td{font-weight:800;color:var(--brand)}
 .hours tr.today th::after{content:" (today)";font-weight:600}
+.closures{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.4rem}
+.closures li{background:#fff;border-left:4px solid var(--accent);padding:.5rem .8rem;border-radius:var(--radius)}
 .addr{font-size:1.25rem;font-weight:600}
 .area b{color:var(--brand)}
 /* footer */
@@ -440,7 +442,7 @@ section{padding-block:clamp(3rem,8vw,6rem)}
     <div class="quotes"><blockquote><p>Best walleye between Wausau and Tomahawk, and the bartender remembered my order the second time in.</p><footer>Jenny R., on Google</footer></blockquote><blockquote><p>Stopped for curds on the way up north. Ended up staying for the Packers game.</p><footer>Mike T., on Facebook</footer></blockquote><blockquote><p>Friendly, fast, fair prices. The butter burger is the real deal.</p><footer>Dale K., on Google</footer></blockquote></div></div></section>
 <section class="faq wrap" id="faq"><h2>Questions</h2><details><summary>Do you take reservations?</summary><p>For groups of 8 or more, call ahead and we&#39;ll hold the back booths. Everyone else, just come in.</p></details><details><summary>Is the kitchen open as late as the bar?</summary><p>No. The kitchen closes earlier than the bar most nights. Check the note next to each day in our hours.</p></details><details><summary>Can I bring the kids?</summary><p>Yes, until 9 PM. We have a kids&#39; basket menu.</p></details></section>
 <section class="visit" id="visit"><div class="wrap visit-grid">
-    <div><h2>Hours</h2><table class="hours"><tr data-day="Monday"><th scope="row">Monday</th><td>Closed</td></tr><tr data-day="Tuesday"><th scope="row">Tuesday</th><td>3 PM to 11 PM<small>Kitchen till 9</small></td></tr><tr data-day="Wednesday"><th scope="row">Wednesday</th><td>3 PM to 11 PM<small>Kitchen till 9</small></td></tr><tr data-day="Thursday"><th scope="row">Thursday</th><td>11 AM to 12 AM<small>Kitchen till 10</small></td></tr><tr data-day="Friday"><th scope="row">Friday</th><td>11 AM to 2 AM<small>Fish fry 4 to 9</small></td></tr><tr data-day="Saturday"><th scope="row">Saturday</th><td>11 AM to 2 AM<small>Kitchen till 10</small></td></tr><tr data-day="Sunday"><th scope="row">Sunday</th><td>10 AM to 10 PM<small>Bloody Mary bar till 2</small></td></tr></table><p class="section-note">Holiday hours are posted here and on Facebook.</p></div>
+    <div><h2>Hours</h2><table class="hours"><tr data-day="Monday"><th scope="row">Monday</th><td>Closed</td></tr><tr data-day="Tuesday"><th scope="row">Tuesday</th><td>3 PM to 11 PM<small>Kitchen till 9</small></td></tr><tr data-day="Wednesday"><th scope="row">Wednesday</th><td>3 PM to 11 PM<small>Kitchen till 9</small></td></tr><tr data-day="Thursday"><th scope="row">Thursday</th><td>11 AM to 12 AM<small>Kitchen till 10</small></td></tr><tr data-day="Friday"><th scope="row">Friday</th><td>11 AM to 2 AM<small>Fish fry 4 to 9</small></td></tr><tr data-day="Saturday"><th scope="row">Saturday</th><td>11 AM to 2 AM<small>Kitchen till 10</small></td></tr><tr data-day="Sunday"><th scope="row">Sunday</th><td>10 AM to 10 PM<small>Bloody Mary bar till 2</small></td></tr></table><p class="section-note">Holiday hours are posted here and on Facebook.</p><ul class="closures"><li data-until="2026-12-25"><b>Thu, Dec 24 to Fri, Dec 25</b> Closed for Christmas</li><li data-until="2027-01-01"><b>Fri, Jan 1</b> Closed New Year&#39;s Day</li></ul></div>
     <div><h2>Visit</h2>
       <p class="addr">123 Main Street<br>Merrill, WI 54452</p>
       <p>Free lot behind the building, plus street parking on Main.</p>
@@ -455,7 +457,7 @@ section{padding-block:clamp(3rem,8vw,6rem)}
   <p class="credits">Sample site. Photos are stock images and do not show this business.</p>
 </div></footer>
 <nav class="action-bar" aria-label="Quick actions"><a href="tel:+17155550142">Call</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Copper%20Pine%20Tap%20123%20Main%20Street%2C%20Merrill%2C%20WI%2054452">Directions</a><a href="#menu" class="hot">Menu</a></nav>
-<script>window.HOURS=[{"d":"mon","c":true,"o":null,"x":null,"n":""},{"d":"tue","c":false,"o":900,"x":1380,"n":"Kitchen till 9"},{"d":"wed","c":false,"o":900,"x":1380,"n":"Kitchen till 9"},{"d":"thu","c":false,"o":660,"x":0,"n":"Kitchen till 10"},{"d":"fri","c":false,"o":660,"x":120,"n":"Fish fry 4 to 9"},{"d":"sat","c":false,"o":660,"x":120,"n":"Kitchen till 10"},{"d":"sun","c":false,"o":600,"x":1320,"n":"Bloody Mary bar till 2"}];</script>
+<script>window.HOURS=[{"d":"mon","c":true,"o":null,"x":null,"n":""},{"d":"tue","c":false,"o":900,"x":1380,"n":"Kitchen till 9"},{"d":"wed","c":false,"o":900,"x":1380,"n":"Kitchen till 9"},{"d":"thu","c":false,"o":660,"x":0,"n":"Kitchen till 10"},{"d":"fri","c":false,"o":660,"x":120,"n":"Fish fry 4 to 9"},{"d":"sat","c":false,"o":660,"x":120,"n":"Kitchen till 10"},{"d":"sun","c":false,"o":600,"x":1320,"n":"Bloody Mary bar till 2"}];window.CLOSURES=[{"from":"2026-12-24","to":"2026-12-25","note":"Closed for Christmas"},{"from":"2027-01-01","to":"2027-01-01","note":"Closed New Year's Day"}];</script>
 <script>// Small extras. The site works without this file; it only adds the live touches.
 (function () {
   // 1) "Open now" badge + highlight today's row, from the hours the owner typed.
@@ -469,16 +471,20 @@ section{padding-block:clamp(3rem,8vw,6rem)}
   function fmt(m) { m = m % 1440; var h = Math.floor(m / 60), mm = m % 60; var ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + (mm ? ":" + String(mm).padStart(2, "0") : "") + " " + ap; }
   function openSpan(r) { if (!r || r.c || r.o == null || r.x == null) return null; var x = r.x <= r.o ? r.x + 1440 : r.x; return [r.o, x]; }
   var today = row(di), yday = row(di - 1);
-  var text = "", cls = "";
+  var text = "", cls = "", noteRow = null;
   var y = openSpan(yday), t = openSpan(today);
-  if (y && mins + 1440 < y[1]) { text = "Open now until " + fmt(y[1]); cls = "open"; }       // after midnight on a late night
-  else if (t && mins >= t[0] && mins < t[1]) { text = "Open now until " + fmt(t[1]); cls = "open"; }
-  else if (t && mins < t[0]) { text = "Opens today at " + fmt(t[0]); cls = "soon"; }
+  if (y && mins + 1440 < y[1]) { text = "Open now until " + fmt(y[1]); cls = "open"; noteRow = yday; }       // after midnight on a late night
+  else if (t && mins >= t[0] && mins < t[1]) { text = "Open now until " + fmt(t[1]); cls = "open"; noteRow = today; }
+  else if (t && mins < t[0]) { text = "Opens today at " + fmt(t[0]); cls = "soon"; noteRow = today; }
   else {
     for (var k = 1; k <= 7; k++) { var n = openSpan(row(di + k)); if (n) { var name = k === 1 ? "tomorrow" : ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][(di + k) % 7]; text = "Closed now. Opens " + name + " at " + fmt(n[0]); break; } }
   }
+  // Holiday closures the owner entered win over the weekly hours.
+  var isoToday = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  var closed = (window.CLOSURES || []).find(function (c) { return c.from <= isoToday && isoToday <= (c.to || c.from); });
+  if (closed) { text = closed.note || "Closed today"; cls = ""; noteRow = null; }
   if (badge && text) { badge.textContent = text; badge.className = "status " + cls; badge.hidden = false; }
-  if (today && today.n && badge && cls) badge.textContent += " (" + today.n.toLowerCase() + ")";
+  if (noteRow && noteRow.n && badge) badge.textContent += " (" + noteRow.n.toLowerCase() + ")";
   document.querySelectorAll(".hours tr").forEach(function (tr) {
     if ((tr.getAttribute("data-day") || "").slice(0, 3).toLowerCase() === days[di]) tr.classList.add("today");
   });

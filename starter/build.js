@@ -306,13 +306,20 @@ function visit() {
   const area = has(site.service_area) ? `<p class="area"><b>We work in:</b> ${site.service_area.map((a) => esc(a.town || a)).join(", ")}${b.radius ? `, and anywhere within ${esc(b.radius)}` : ""}.</p>` : "";
   if (!rows && !address) return "";
   return `<section class="visit" id="visit"><div class="wrap visit-grid">
-    ${rows ? `<div><h2>Hours</h2><table class="hours">${rows}</table>${site.hours_note ? `<p class="section-note">${esc(site.hours_note)}</p>` : ""}</div>` : ""}
+    ${rows ? `<div><h2>Hours</h2><table class="hours">${rows}</table>${site.hours_note ? `<p class="section-note">${esc(site.hours_note)}</p>` : ""}${closuresHtml()}</div>` : ""}
     <div><h2>${isTrades ? "Find us" : "Visit"}</h2>
       ${address ? `<p class="addr">${esc(c.street)}<br>${esc(c.city_state_zip)}</p>` : ""}
       ${c.parking ? `<p>${esc(c.parking)}</p>` : ""}${area}
       <p class="actions">${mapHref ? `<a class="btn" href="${esc(mapHref)}">Open in Maps</a>` : ""}${telHref ? `<a class="btn ghost-dark" href="${telHref}">${esc(c.phone)}</a>` : ""}</p>
       ${c.gift_card_link ? `<p><a href="${esc(c.gift_card_link)}">Buy a gift card</a></p>` : ""}
     </div></div></section>`;
+}
+
+function closuresHtml() {
+  const list = (site.closures || []).filter((x) => x.from && (x.to || x.from) >= today);
+  if (!list.length) return "";
+  const d = (iso) => new Date(iso + "T12:00:00").toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  return `<ul class="closures">${list.map((x) => `<li data-until="${esc(x.to || x.from)}"><b>${esc(x.from === (x.to || x.from) ? d(x.from) : d(x.from) + " to " + d(x.to))}</b> ${esc(x.note || "Closed")}</li>`).join("")}</ul>`;
 }
 
 function actionBar() {
@@ -430,7 +437,7 @@ ${body}
   ${site.credits ? `<p class="credits">${esc(site.credits)}</p>` : ""}
 </div></footer>
 ${actionBar()}
-<script>window.HOURS=${hoursJson.replace(/</g, "\\u003c")};</script>
+<script>window.HOURS=${hoursJson.replace(/</g, "\\u003c")};window.CLOSURES=${JSON.stringify((site.closures || []).filter((x) => x.from && (x.to || x.from) >= today)).replace(/</g, "\\u003c")};</script>
 <script>${js}</script>
 </body>
 </html>

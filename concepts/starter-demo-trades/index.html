@@ -301,6 +301,8 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 .hours small{display:block;color:color-mix(in srgb,var(--ink) 65%,transparent)}
 .hours tr.today th,.hours tr.today td{font-weight:800;color:var(--brand)}
 .hours tr.today th::after{content:" (today)";font-weight:600}
+.closures{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.4rem}
+.closures li{background:#fff;border-left:4px solid var(--accent);padding:.5rem .8rem;border-radius:var(--radius)}
 .addr{font-size:1.25rem;font-weight:600}
 .area b{color:var(--brand)}
 /* footer */
@@ -397,7 +399,7 @@ section{padding-block:clamp(3rem,8vw,6rem)}
   <p class="credits">Sample site. Photos are stock images and do not show this business.</p>
 </div></footer>
 <nav class="action-bar" aria-label="Quick actions"><a href="tel:+17155550199">Call</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Northline%20Roofing%20Merrill%2C%20WI%2054452">Directions</a><a href="#quote" class="hot">Free quote</a></nav>
-<script>window.HOURS=[{"d":"mon","c":false,"o":420,"x":1020,"n":""},{"d":"tue","c":false,"o":420,"x":1020,"n":""},{"d":"wed","c":false,"o":420,"x":1020,"n":""},{"d":"thu","c":false,"o":420,"x":1020,"n":""},{"d":"fri","c":false,"o":420,"x":900,"n":""},{"d":"sat","c":true,"o":null,"x":null,"n":"Storm emergencies: call or text"},{"d":"sun","c":true,"o":null,"x":null,"n":""}];</script>
+<script>window.HOURS=[{"d":"mon","c":false,"o":420,"x":1020,"n":""},{"d":"tue","c":false,"o":420,"x":1020,"n":""},{"d":"wed","c":false,"o":420,"x":1020,"n":""},{"d":"thu","c":false,"o":420,"x":1020,"n":""},{"d":"fri","c":false,"o":420,"x":900,"n":""},{"d":"sat","c":true,"o":null,"x":null,"n":"Storm emergencies: call or text"},{"d":"sun","c":true,"o":null,"x":null,"n":""}];window.CLOSURES=[];</script>
 <script>// Small extras. The site works without this file; it only adds the live touches.
 (function () {
   // 1) "Open now" badge + highlight today's row, from the hours the owner typed.
@@ -411,16 +413,20 @@ section{padding-block:clamp(3rem,8vw,6rem)}
   function fmt(m) { m = m % 1440; var h = Math.floor(m / 60), mm = m % 60; var ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + (mm ? ":" + String(mm).padStart(2, "0") : "") + " " + ap; }
   function openSpan(r) { if (!r || r.c || r.o == null || r.x == null) return null; var x = r.x <= r.o ? r.x + 1440 : r.x; return [r.o, x]; }
   var today = row(di), yday = row(di - 1);
-  var text = "", cls = "";
+  var text = "", cls = "", noteRow = null;
   var y = openSpan(yday), t = openSpan(today);
-  if (y && mins + 1440 < y[1]) { text = "Open now until " + fmt(y[1]); cls = "open"; }       // after midnight on a late night
-  else if (t && mins >= t[0] && mins < t[1]) { text = "Open now until " + fmt(t[1]); cls = "open"; }
-  else if (t && mins < t[0]) { text = "Opens today at " + fmt(t[0]); cls = "soon"; }
+  if (y && mins + 1440 < y[1]) { text = "Open now until " + fmt(y[1]); cls = "open"; noteRow = yday; }       // after midnight on a late night
+  else if (t && mins >= t[0] && mins < t[1]) { text = "Open now until " + fmt(t[1]); cls = "open"; noteRow = today; }
+  else if (t && mins < t[0]) { text = "Opens today at " + fmt(t[0]); cls = "soon"; noteRow = today; }
   else {
     for (var k = 1; k <= 7; k++) { var n = openSpan(row(di + k)); if (n) { var name = k === 1 ? "tomorrow" : ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][(di + k) % 7]; text = "Closed now. Opens " + name + " at " + fmt(n[0]); break; } }
   }
+  // Holiday closures the owner entered win over the weekly hours.
+  var isoToday = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  var closed = (window.CLOSURES || []).find(function (c) { return c.from <= isoToday && isoToday <= (c.to || c.from); });
+  if (closed) { text = closed.note || "Closed today"; cls = ""; noteRow = null; }
   if (badge && text) { badge.textContent = text; badge.className = "status " + cls; badge.hidden = false; }
-  if (today && today.n && badge && cls) badge.textContent += " (" + today.n.toLowerCase() + ")";
+  if (noteRow && noteRow.n && badge) badge.textContent += " (" + noteRow.n.toLowerCase() + ")";
   document.querySelectorAll(".hours tr").forEach(function (tr) {
     if ((tr.getAttribute("data-day") || "").slice(0, 3).toLowerCase() === days[di]) tr.classList.add("today");
   });

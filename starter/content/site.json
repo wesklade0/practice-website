@@ -98,6 +98,18 @@
     }
   ],
   "hours_note": "Holiday hours are posted here and on Facebook.",
+  "closures": [
+    {
+      "from": "2026-12-24",
+      "to": "2026-12-25",
+      "note": "Closed for Christmas"
+    },
+    {
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "note": "Closed New Year's Day"
+    }
+  ],
   "menu_note": "Ask about today's soup. Gluten-free buns available.",
   "menu": [
     {

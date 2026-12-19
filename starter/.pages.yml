@@ -110,6 +110,15 @@ content:
           - { name: close, label: Closes, type: string }
           - { name: note, label: "Note (like Kitchen till 9)", type: string }
       - { name: hours_note, label: Note under the hours (holidays etc.), type: string }
+      - name: closures
+        label: Holiday closures
+        description: 'The site shows these under the hours and says "Closed today" on those days. Past ones hide themselves.'
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{from} {note}" } }
+        fields:
+          - { name: from, label: First day closed, type: date, required: true }
+          - { name: to, label: Last day closed (leave empty for one day), type: date }
+          - { name: note, label: "Note (like Closed for Christmas)", type: string }
 
   - name: reviews
     label: Reviews and questions
