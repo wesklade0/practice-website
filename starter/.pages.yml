@@ -1,0 +1,202 @@
+# Pages CMS settings for a client site made from the starter kit.
+# The owner logs in at https://app.pagescms.org with the GitHub account (or the email invite) you set up,
+# edits a form, clicks Save, and Vercel rebuilds the site in about a minute.
+#
+# Photos: owners can upload straight from their phone. The build shrinks every photo into small WebP copies,
+# so a 6 MB phone picture never slows the site down. 15 MB is the upload limit below.
+#
+# Copy this file to the root of the client's repository (next to build.js). Delete any block the
+# business doesn't need (a roofer has no menu, a bar has no services) so the owner only sees what matters.
+
+# IMPORTANT: every form below saves into the same content/site.json. "merge: true" makes Pages CMS
+# only change the fields in that form and leave the rest of the file alone. Without it, saving the
+# Menu form would wipe the hours, photos and everything else.
+settings:
+  content:
+    merge: true
+
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp, heic]
+
+content:
+  # ---------- things owners change every week ----------
+  - name: specials
+    label: "Banner: special or announcement"
+    type: file
+    path: content/site.json
+    fields:
+      - name: notice
+        label: Top banner
+        type: object
+        fields:
+          - { name: show, label: Show the banner, type: boolean, default: true }
+          - { name: title, label: Headline (short), type: string, description: "Like: Friday fish fry is back" }
+          - { name: text, label: Details, type: text }
+          - { name: until, label: Hide it after this date (optional), type: date, description: "Leave empty to keep it up until you turn it off." }
+
+  - name: menu
+    label: Menu
+    type: file
+    path: content/site.json
+    fields:
+      - { name: menu_note, label: Note at the top of the menu (optional), type: string }
+      - name: menu
+        label: Menu sections
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{category}" } }
+        fields:
+          - { name: category, label: "Section name (like Burgers)", type: string, required: true }
+          - name: items
+            label: Dishes
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{name}  ${price}" } }
+            fields:
+              - { name: name, label: Dish name, type: string, required: true }
+              - { name: price, label: "Price (numbers only, like 12 or 12.50)", type: string }
+              - { name: description, label: Description (optional), type: text }
+              - name: tag
+                label: Badge (optional)
+                type: select
+                options:
+                  values: ["", "House favorite", "Regulars' pick", "New", "Spicy", "Sells out", "Seasonal", "Gluten-free"]
+              - { name: photo, label: Photo (optional), type: image, options: { maxsize: 15MB } }
+
+  - name: events
+    label: Events
+    type: file
+    path: content/site.json
+    fields:
+      - name: events
+        label: Upcoming events (past ones hide themselves)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{date} {title}" } }
+        fields:
+          - { name: date, label: Date, type: date, required: true }
+          - { name: time, label: "Time (like 7 PM)", type: string }
+          - { name: title, label: What is it, type: string, required: true }
+          - { name: text, label: Details (optional), type: text }
+
+  - name: photos
+    label: Photos
+    type: file
+    path: content/site.json
+    fields:
+      - name: gallery
+        label: Photo gallery
+        description: Drag to reorder. Upload straight from your phone, the site resizes them for you.
+        type: object
+        list: { max: 24, collapsible: { collapsed: true, summary: "{caption}" } }
+        fields:
+          - { name: image, label: Photo, type: image, required: true, options: { maxsize: 15MB } }
+          - { name: caption, label: "Caption (also read aloud to blind visitors)", type: string }
+
+  # ---------- things owners change a few times a year ----------
+  - name: hours
+    label: Hours
+    type: file
+    path: content/site.json
+    fields:
+      - name: hours
+        label: Opening hours
+        description: 'Type times like 11 AM, 2:30 PM or midnight. The "Open now" badge on the site reads these.'
+        type: object
+        list: { min: 7, max: 7 }
+        fields:
+          - { name: day, label: Day, type: select, options: { values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] } }
+          - { name: closed, label: Closed all day, type: boolean }
+          - { name: open, label: Opens, type: string }
+          - { name: close, label: Closes, type: string }
+          - { name: note, label: "Note (like Kitchen till 9)", type: string }
+      - { name: hours_note, label: Note under the hours (holidays etc.), type: string }
+
+  - name: reviews
+    label: Reviews and questions
+    type: file
+    path: content/site.json
+    fields:
+      - name: reviews
+        label: Reviews to show
+        type: object
+        list: { max: 6, collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: quote, label: What they said, type: text, required: true }
+          - { name: name, label: "Name (like Jenny R.)", type: string }
+          - { name: source, label: Where, type: select, options: { values: [Google, Facebook, Yelp, In person] } }
+      - name: faq
+        label: Common questions
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{q}" } }
+        fields:
+          - { name: q, label: Question, type: string, required: true }
+          - { name: a, label: Answer, type: text, required: true }
+
+  - name: business
+    label: Business info
+    type: file
+    path: content/site.json
+    fields:
+      - name: business
+        label: About the business
+        type: object
+        fields:
+          - { name: tagline, label: Big line under the name, type: string }
+          - { name: intro, label: Short intro paragraph, type: text }
+          - { name: hero_image, label: Main photo at the top, type: image, options: { maxsize: 15MB } }
+          - { name: hero_alt, label: "Describe the main photo in a few words", type: string }
+          # Set up by the developer, hidden from the owner (listed so saving never drops them):
+          - { name: type, type: string, hidden: true }
+          - { name: schema_type, type: string, hidden: true }
+          - { name: name, type: string, hidden: true }
+          - { name: kind, type: string, hidden: true }
+          - { name: town, type: string, hidden: true }
+          - { name: state, type: string, hidden: true }
+          - { name: founded, type: string, hidden: true }
+          - { name: price_range, type: string, hidden: true }
+          - { name: cuisine, type: string, hidden: true }
+          - { name: primary_action, type: string, hidden: true }
+          - { name: licensed, type: boolean, hidden: true }
+          - { name: warranty, type: string, hidden: true }
+          - { name: radius, type: string, hidden: true }
+      - name: contact
+        label: Contact and links
+        type: object
+        fields:
+          - { name: phone, label: Phone, type: string }
+          - { name: email, label: Email, type: string }
+          - { name: street, label: Street address, type: string }
+          - { name: city_state_zip, label: "City, state, zip", type: string }
+          - { name: parking, label: Parking note, type: string }
+          - { name: facebook, label: Facebook page link, type: string }
+          - { name: instagram, label: Instagram link, type: string }
+          - { name: order_link, label: Online ordering link (optional), type: string }
+          - { name: gift_card_link, label: Gift card link (optional), type: string }
+          - { name: text_ok, type: boolean, hidden: true }
+          - { name: map_link, type: string, hidden: true }
+
+  # ---------- trades businesses only (delete for restaurants and bars) ----------
+  - name: work
+    label: Services and job photos
+    type: file
+    path: content/site.json
+    fields:
+      - name: services
+        label: Services
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, label: Service, type: string, required: true }
+          - { name: description, label: Description, type: text }
+          - { name: price_from, label: "Price note (like From $4,500 for most homes)", type: string }
+          - { name: photo, label: Photo, type: image, options: { maxsize: 15MB } }
+      - name: projects
+        label: Recent jobs
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{title}" } }
+        fields:
+          - { name: title, label: "Job name (like Full roof tear-off)", type: string, required: true }
+          - { name: town, label: Town, type: string }
+          - { name: kind, label: "Type of job", type: string }
+          - { name: text, label: What we did (optional), type: text }
+          - { name: photos, label: Photos (first one shows), type: image, options: { multiple: { max: 6 }, maxsize: 15MB } }

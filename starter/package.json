@@ -1,0 +1,14 @@
+{
+  "name": "site-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Starter kit for small-business sites: content in one JSON file, owner edits in Pages CMS, photos shrink automatically.",
+  "scripts": {
+    "build": "node build.js",
+    "demos": "node build.js content/site.json ../concepts/starter-demo --concept && node build.js content/examples/trades.json ../concepts/starter-demo-trades --concept"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
