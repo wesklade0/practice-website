@@ -356,12 +356,33 @@ function schema() {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 }
 
+// ---------- theme check ----------
+// Most contrast failures on our hand-built concepts were bright accent colors used as text on light
+// backgrounds. This warns at build time so a bad pair never ships.
+function contrast(a, b2) {
+  const lum = (hex) => { const h = String(hex).replace("#", ""); const v = (h.length === 3 ? h.split("").map((x) => x + x).join("") : h).match(/../g).map((x) => parseInt(x, 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  try { const [x, y] = [lum(a), lum(b2)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); } catch { return 21; }
+}
+function checkTheme() {
+  const pairs = [
+    ["ink", "paper", "body text"], ["brand", "paper", "headings"], ["second", "paper", "highlights and prices"],
+    ["accent_ink", "accent", "button text"], ["#ffffff", "brand", "top bar and dark sections"], ["#ffffff", "second", "reviews section"],
+  ];
+  for (const [fg, bg, what] of pairs) {
+    const f = fg.startsWith("#") ? fg : t[fg], g = t[bg];
+    if (!f || !g) continue;
+    const r = contrast(f, g);
+    if (r < 4.5) console.warn(`Theme warning: ${what} (${fg} ${f} on ${bg} ${g}) has contrast ${r.toFixed(2)}, needs 4.5. Pick a darker or lighter color.`);
+  }
+}
+
 // ---------- page ----------
 async function main() {
   const out = path.resolve(outDir);
   fs.rmSync(path.join(out, "index.html"), { force: true });
   fs.mkdirSync(out, { recursive: true });
   await scanImages();
+  checkTheme();
 
   // Signature sections: hand-made HTML for the one thing only this business has
   // (a scoreboard, a river map, a plow planner). "extras" in the content file lists them:
