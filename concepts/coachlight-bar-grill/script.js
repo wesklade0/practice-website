@@ -3,13 +3,13 @@
 // What's on each night. Thursday and Friday come from public listings; the rest are placeholders
 // for the owner to fill in.
 const SPECIALS = {
-  0: { name: "Sunday Broasted Chicken", desc: "12-piece chicken to share, plus the game on every TV. (Sunday special is a placeholder for the owner to confirm.)", img: "img/chicken.jpg", alt: "Trays of crispy fried chicken" },
-  1: { name: "Call for Monday Hours", desc: "Monday hours aren't in the public listings yet. Give the bar a call before you head over.", img: "img/table-lamp.jpg", alt: "A small lamp glowing on a dark bar table" },
-  2: { name: "Burger Night", desc: "Mushroom & Swiss or the Western, with a cold one. (Tuesday special is a placeholder.)", img: "img/bulbs.jpg", alt: "A long bar lit by hanging filament bulbs" },
-  3: { name: "Midweek at the Bar", desc: "Pool table, bar games and Wisconsin sports. (Wednesday special is a placeholder.)", img: "img/lamps.jpg", alt: "A row of brass lamps glowing along a bar" },
-  4: { name: "All-You-Can-Eat Wings", desc: "Thursday is wing night. Regulars say the Jamaican Jerk wings are the ones to get.", img: "img/wings.jpg", alt: "A plate of saucy chicken wings" },
-  5: { name: "Friday Fish Fry", desc: "Cod, haddock or lake perch, fried golden. The Wisconsin Friday tradition.", img: "img/fish.jpg", alt: "Golden fried fish with fries and a lemon wedge" },
-  6: { name: "Saturday Night", desc: "Doors open at 11 am. Lunch, the game, and a brandy old fashioned when the lamps come on. (Saturday special is a placeholder.)", img: "img/old-fashioned.jpg", alt: "A brandy old fashioned with an orange slice" },
+  0: { name: "Sunday Broasted Chicken", desc: "12-piece chicken to share, plus the game on every TV. (Sunday special is a placeholder for the owner to confirm.)", img: "img/chicken.webp", alt: "Trays of crispy fried chicken" },
+  1: { name: "Call for Monday Hours", desc: "Monday hours aren't in the public listings yet. Give the bar a call before you head over.", img: "img/table-lamp.webp", alt: "A small lamp glowing on a dark bar table" },
+  2: { name: "Burger Night", desc: "Mushroom & Swiss or the Western, with a cold one. (Tuesday special is a placeholder.)", img: "img/bulbs.webp", alt: "A long bar lit by hanging filament bulbs" },
+  3: { name: "Midweek at the Bar", desc: "Pool table, bar games and Wisconsin sports. (Wednesday special is a placeholder.)", img: "img/lamps.webp", alt: "A row of brass lamps glowing along a bar" },
+  4: { name: "All-You-Can-Eat Wings", desc: "Thursday is wing night. Regulars say the Jamaican Jerk wings are the ones to get.", img: "img/wings.webp", alt: "A plate of saucy chicken wings" },
+  5: { name: "Friday Fish Fry", desc: "Cod, haddock or lake perch, fried golden. The Wisconsin Friday tradition.", img: "img/fish.webp", alt: "Golden fried fish with fries and a lemon wedge" },
+  6: { name: "Saturday Night", desc: "Doors open at 11 am. Lunch, the game, and a brandy old fashioned when the lamps come on. (Saturday special is a placeholder.)", img: "img/old-fashioned.webp", alt: "A brandy old fashioned with an orange slice" },
 };
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 // Open hours from public listings, in minutes after midnight (closing past midnight runs into the next day).

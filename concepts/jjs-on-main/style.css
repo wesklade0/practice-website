@@ -42,7 +42,7 @@ nav a:not(.nav-call):hover { color: var(--brick); }
 
 /* hero */
 .hero { position: relative; min-height: min(88vh, 760px); display: flex; align-items: center; color: var(--cream); overflow: hidden; background: var(--brick-dk); }
-.hero-photo { position: absolute; inset: 0; background: url(img/hero-dining.jpg) center/cover; transform: scale(1.08); animation: slowzoom 18s ease-out forwards; }
+.hero-photo { position: absolute; inset: 0; background: url(img/hero-dining.webp) center/cover; transform: scale(1.08); animation: slowzoom 18s ease-out forwards; }
 .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(60,14,8,.92) 0%, rgba(94,26,18,.75) 45%, rgba(94,26,18,.15) 100%); }
 @keyframes slowzoom { to { transform: scale(1); } }
 .awning { position: absolute; top: 0; left: 0; right: 0; height: 58px; z-index: 2;
@@ -109,7 +109,7 @@ nav a:not(.nav-call):hover { color: var(--brick); }
 
 /* catering */
 .catering { position: relative; color: var(--cream); overflow: hidden; background: var(--brick-dk); }
-.cat-photo { position: absolute; inset: 0; background: url(img/catering.jpg) center/cover; opacity: .28; filter: saturate(.8); }
+.cat-photo { position: absolute; inset: 0; background: url(img/catering.webp) center/cover; opacity: .28; filter: saturate(.8); }
 .cat-inner { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: start; }
 .catering h2 { color: var(--cream); font-size: clamp(2.6rem, 6vw, 4.4rem); }
 .catering .script { color: var(--mustard); }

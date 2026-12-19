@@ -4,25 +4,25 @@
   // ----- Jukebox: each button swaps the "now playing" card -----
   var picks = {
     pizza: {
-      code: "A1", title: "Pizza night", img: "img/pizza.jpg",
+      code: "A1", title: "Pizza night", img: "img/pizza.webp",
       alt: "A pepperoni pizza cut into squares on a wooden board",
       text: "Folks rave about the pizza here, especially the BBQ pulled pork. Grab a pie for the table and a pitcher to go with it.",
       link: "#pizza", linkText: "See the pizza \u2192"
     },
     cold: {
-      code: "A2", title: "Something cold", img: "img/cheers.jpg",
+      code: "A2", title: "Something cold", img: "img/cheers.webp",
       alt: "Two friends clinking pints of beer",
       text: "Reviewers mention a big drink selection. Ice-cold beer, a stool at the rail, and nowhere you need to be.",
       link: "#visit", linkText: "Plan your stop \u2192"
     },
     neat: {
-      code: "B1", title: "Whiskey, neat", img: "img/whiskey.jpg",
+      code: "B1", title: "Whiskey, neat", img: "img/whiskey.webp",
       alt: "Glasses of whiskey over ice",
       text: "Slow night? Ask what's on the back bar and take your time with it. Last call isn't until 2 AM.",
       link: "#visit", linkText: "Check the hours \u2192"
     },
     crew: {
-      code: "B2", title: "Bring the crew", img: "img/music.jpg",
+      code: "B2", title: "Bring the crew", img: "img/music.webp",
       alt: "A man in a cowboy hat playing acoustic guitar",
       text: "Birthdays, after-work rounds, the whole team after the game. Call ahead for a big group. There's plenty of parking if you come early.",
       link: "tel:+17154546656", linkText: "Call (715) 454-6656 \u2192"

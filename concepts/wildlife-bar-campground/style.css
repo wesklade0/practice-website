@@ -196,7 +196,7 @@ section { position: relative; }
 
 /* Planner */
 .plan { padding: clamp(4rem, 9vw, 7rem) clamp(1.2rem, 6vw, 5rem); overflow: hidden; }
-.plan-bg { position: absolute; inset: 0; background: url("img/lake-night.jpg") center / cover; z-index: -1; }
+.plan-bg { position: absolute; inset: 0; background: url("img/lake-night.webp") center / cover; z-index: -1; }
 .plan-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,26,19,.95) 0%, rgba(13,26,19,.78) 50%, rgba(13,26,19,.6) 100%); }
 .plan-inner { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; max-width: 1200px; margin: 0 auto; }
 .plan-copy p:last-child { color: #d9d2c0; }

@@ -78,7 +78,7 @@ nav .call:hover { color: var(--coal); background: #ffc94d; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
 /* facts */
-.facts { background: var(--coal) url("img/pebbles.jpg") center/cover; position: relative; color: #fff; }
+.facts { background: var(--coal) url("img/pebbles.webp") center/cover; position: relative; color: #fff; }
 .facts::before { content: ""; position: absolute; inset: 0; background: rgba(28,29,33,.84); }
 .facts-row { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 34px 0; }
 .fact { text-align: center; padding: 6px; }
@@ -147,7 +147,7 @@ nav .call:hover { color: var(--coal); background: #ffc94d; }
 
 /* rocks gallery */
 .rocks { padding: 100px 0; background: radial-gradient(ellipse at 50% -10%, #3b3e46, var(--coal) 70%); color: #fff; position: relative; overflow: hidden; }
-.rocks::before { content: ""; position: absolute; inset: 0; background: url("img/pebbles.jpg") center/cover; opacity: .07; }
+.rocks::before { content: ""; position: absolute; inset: 0; background: url("img/pebbles.webp") center/cover; opacity: .07; }
 .rocks .wrap { position: relative; }
 .sec-head.light p:not(.eyebrow) { color: #c9ccd2; }
 .sec-head.light .eyebrow { color: #b88cff; }
@@ -209,7 +209,7 @@ blockquote { margin: 26px 0 0; }
 .review.placeholder blockquote { color: #8a8f98; }
 
 /* visit */
-.visit { padding: 96px 0; background: var(--slate) url("img/pebbles.jpg") center/cover; position: relative; }
+.visit { padding: 96px 0; background: var(--slate) url("img/pebbles.webp") center/cover; position: relative; }
 .visit::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(28,29,33,.92), rgba(43,45,51,.75)); }
 .visit-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; }
 .visit-card, .hours-card { background: var(--paper); border-radius: var(--r); padding: 34px; }

@@ -55,17 +55,17 @@ render();
 // ---- Seasons switcher ----
 const seasons = {
   summer: {
-    img: "img/cheers.jpg", alt: "Two friends clinking beer bottles at sunset",
+    img: "img/cheers.webp", alt: "Two friends clinking beer bottles at sunset",
     title: "Long days on the water",
     items: ["Swim off the dock and take a loaner boat out", "Fish the largest lake in Marathon County", "Cold drinks at the bar as the sun goes down"],
   },
   fall: {
-    img: "img/cabin.jpg", alt: "A small cabin among pine trees at sunset",
+    img: "img/cabin.webp", alt: "A small cabin among pine trees at sunset",
     title: "Quiet weekends, warm cabins",
     items: ["Cooler nights and a quieter lake", "Steak and a cold one at the grill after a day outside", "Color along the shoreline and back roads"],
   },
   winter: {
-    img: "img/winter.jpg", alt: "A cabin with lit windows beside a snowy lake and pines",
+    img: "img/winter.webp", alt: "A cabin with lit windows beside a snowy lake and pines",
     title: "Sleds, skis and a warm bar",
     items: ["Ride right in: the resort sits on a major snowmobile trail", "Granite Peak ski hill is about 18 miles away", "A cabin to warm up in and supper when you get back"],
   },
@@ -89,4 +89,4 @@ tabs.forEach((t) => t.addEventListener("click", () => {
   title.parentElement.classList.remove("fade-in"); void title.parentElement.offsetWidth; title.parentElement.classList.add("fade-in");
 }));
 // Preload the other season photos so switching is instant
-["img/cabin.jpg", "img/winter.jpg"].forEach((src) => { const i = new Image(); i.src = src; });
+["img/cabin.webp", "img/winter.webp"].forEach((src) => { const i = new Image(); i.src = src; });
