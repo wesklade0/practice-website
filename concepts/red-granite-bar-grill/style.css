@@ -225,3 +225,6 @@ address { font-style: normal; font-size: 1.3rem; margin: 1.4rem 0 .6rem; line-he
   .callbar a { display: grid; place-items: center; height: 58px; font-weight: 700; font-size: .95rem; text-decoration: none; color: var(--bone); border-left: 1px solid rgba(217,179,166,.12); }
   .callbar .callbar-call { background: var(--red); color: #fff; border-left: 0; font-size: 1.05rem; }
 }
+
+/* Readability fixes (text contrast 4.5:1, WCAG AA) */
+#menu .eyebrow { color: #db5547; }

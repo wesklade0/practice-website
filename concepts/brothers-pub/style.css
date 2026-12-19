@@ -3,6 +3,7 @@
   --navy-2: #16305a;
   --lake: #1f4f7a;
   --sun: #ff7a33;
+  --sun-text: #ba4100; /* darker copy of --sun for text on light backgrounds (contrast 4.5+) */
   --sun-2: #ffb347;
   --rose: #e8577a;
   --foam: #f4ede2;
@@ -65,7 +66,7 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
 /* Menu */
 .menu { padding: 70px 0 80px; }
 .section-head { max-width: 640px; margin-bottom: 28px; }
-.eyebrow { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .78rem; color: var(--sun); margin: 0 0 8px; }
+.eyebrow { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .78rem; color: var(--sun-text); margin: 0 0 8px; }
 .note { color: var(--muted); font-size: .9rem; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
 .tabs button { font: 600 .95rem var(--body); border: 2px solid var(--navy); background: transparent; color: var(--navy); padding: 10px 18px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
@@ -81,10 +82,10 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
 .items li:last-child { border-bottom: 0; }
 .items span { font-weight: 700; font-size: 1.05rem; }
 .items i { border-bottom: 2px dotted #c3cad5; transform: translateY(-4px); }
-.items em { font-style: normal; font-weight: 700; color: var(--sun); }
+.items em { font-style: normal; font-weight: 700; color: var(--sun-text); }
 .items small { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
 .menu-cta { margin-top: 22px; font-weight: 500; }
-.menu-cta a { color: var(--sun); font-weight: 700; }
+.menu-cta a { color: var(--sun-text); font-weight: 700; }
 
 /* Friday */
 .friday { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 60%, #3a2b52 100%); color: var(--foam); padding: 90px 0; position: relative; overflow: hidden; }
@@ -107,9 +108,9 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
 
 /* Reviews */
 .reviews { padding: 70px 0; text-align: center; }
-.big-stars { color: var(--sun); font-size: 2rem; letter-spacing: .2em; margin: 0; }
+.big-stars { color: var(--sun-text); font-size: 2rem; letter-spacing: .2em; margin: 0; }
 .big-number { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.8rem); text-transform: uppercase; margin: 6px 0; }
-.big-number b { font-weight: 400; color: var(--sun); }
+.big-number b { font-weight: 400; color: var(--sun-text); }
 .review-note { color: var(--muted); }
 
 /* Visit */

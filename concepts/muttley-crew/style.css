@@ -1,6 +1,6 @@
 /* Muttley Crew concept: teal + sunny yellow, bubbly type, paw prints. */
 :root {
-  --teal: #0f8b8d;
+  --teal: #0e7d7f;
   --teal-dark: #0a4f57;
   --teal-ink: #08363c;
   --sun: #ffd23f;
@@ -301,3 +301,6 @@ cite { font-style: normal; font-weight: 800; color: #8a6a12; font-size: .9rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; translate: 0 0; }
 }
+
+/* Readability fixes (text contrast 4.5:1, WCAG AA) */
+.sticker-a, .pin span { color: var(--teal-ink); }
