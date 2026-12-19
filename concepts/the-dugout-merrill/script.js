@@ -1,82 +1,259 @@
-// The Dugout concept: scoreboard of hours + specials, one column per day.
-// SAMPLE DATA: no public hours were found. The owner would replace these.
+// The Dugout concept. All content comes from data.js (window.DUGOUT).
 (function () {
-  var days = [
-    { key: "SUN", name: "Sunday",    open: "11:00", close: "22:00", special: "Football Sunday: pails of beer + wing baskets" },
-    { key: "MON", name: "Monday",    open: "15:00", close: "23:00", special: "Burger night" },
-    { key: "TUE", name: "Tuesday",   open: "15:00", close: "23:00", special: "Taco Tuesday" },
-    { key: "WED", name: "Wednesday", open: "15:00", close: "23:00", special: "Wing night" },
-    { key: "THU", name: "Thursday",  open: "15:00", close: "24:00", special: "Pint night + bar dice" },
-    { key: "FRI", name: "Friday",    open: "11:00", close: "26:00", special: "Fish fry, lunch and dinner" },
-    { key: "SAT", name: "Saturday",  open: "11:00", close: "26:00", special: "Game day: whatever's on, it's on here" }
-  ];
+  var D = window.DUGOUT;
+  if (!D) return;
+  document.documentElement.classList.add("js");
 
-  var grid = document.getElementById("sbGrid");
-  if (!grid) return;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
 
+  /* ---------- Hours helpers (Merrill is Central time) ---------- */
   function mins(t) { var p = t.split(":"); return (+p[0]) * 60 + (+p[1]); }
   function fmt(t) {
     var m = mins(t) % 1440, h = Math.floor(m / 60), mm = m % 60;
-    var ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12;
+    if (m === 0) return "midnight";
+    var ap = h >= 12 ? " PM" : " AM"; h = h % 12 || 12;
     return h + (mm ? ":" + String(mm).padStart(2, "0") : "") + ap;
   }
-  function hoursText(d) { return fmt(d.open) + " - " + (mins(d.close) >= 1440 && mins(d.close) % 1440 === 0 ? "midnight" : fmt(d.close)); }
+  function hoursText(d) { return d.closed ? "Closed" : fmt(d.open) + " to " + fmt(d.close); }
 
-  // Order the board Monday first, like a week reads.
-  var order = [1, 2, 3, 4, 5, 6, 0];
-  var buttons = [];
-  order.forEach(function (i) {
-    var d = days[i];
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "sb-day";
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-label", d.name);
-    b.dataset.i = i;
-    b.innerHTML = '<span class="k">' + d.key + '</span><span class="n">' + fmt(d.open).replace(/(am|pm)/, "<small>$1</small>") + "</span>";
-    b.addEventListener("click", function () { select(i, true); });
-    grid.appendChild(b);
-    buttons.push(b);
-  });
+  // Current time in Wisconsin, whatever the visitor's own time zone is.
+  function wiNow() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
+      return { day: day, t: (+o.hour % 24) * 60 + (+o.minute) };
+    } catch (e) {
+      var n = new Date(); return { day: n.getDay(), t: n.getHours() * 60 + n.getMinutes() };
+    }
+  }
 
-  var dDay = document.getElementById("dDay"),
-      dHours = document.getElementById("dHours"),
-      dSpecial = document.getElementById("dSpecial");
+  function openState() {
+    var n = wiNow(), today = D.hours[n.day], y = D.hours[(n.day + 6) % 7];
+    if (!y.closed && mins(y.close) > 1440 && n.t < mins(y.close) - 1440) return { open: true, until: y.close };
+    if (!today.closed && n.t >= mins(today.open) && n.t < mins(today.close)) return { open: true, until: today.close };
+    if (!today.closed && n.t < mins(today.open)) return { open: false, msg: "Opens today at " + fmt(today.open) };
+    for (var i = 1; i <= 7; i++) {
+      var d = D.hours[(n.day + i) % 7];
+      if (!d.closed) return { open: false, msg: "Closed now \u00b7 opens " + (i === 1 ? "tomorrow" : d.day) + " at " + fmt(d.open) };
+    }
+    return { open: false, msg: "Closed" };
+  }
 
-  function select(i, user) {
-    var d = days[i];
-    buttons.forEach(function (b) {
+  function paintStatus() {
+    var s = openState();
+    var text = s.open ? "Open now \u00b7 till " + fmt(s.until) : s.msg;
+    [["liveBadge", "liveText"], ["sbStatus", "sbStatusText"]].forEach(function (ids) {
+      var box = $(ids[0]); if (!box) return;
+      box.classList.toggle("open", s.open);
+      $(ids[1]).textContent = text;
+    });
+  }
+
+  /* ---------- Scoreboard ---------- */
+  var grid = $("sbGrid"), dayBtns = [];
+  if (grid) {
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (i) {
+      var d = D.hours[i];
+      var b = el("button", "sb-day");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-label", d.day);
+      b.dataset.i = i;
+      b.appendChild(el("span", "k", d.key));
+      b.appendChild(el("span", "n", d.closed ? "OFF" : fmt(d.open).replace(":00", "").replace(" ", "")));
+      b.addEventListener("click", function () { pickDay(i); });
+      grid.appendChild(b);
+      dayBtns.push(b);
+    });
+  }
+  function pickDay(i) {
+    var d = D.hours[i], today = wiNow().day;
+    dayBtns.forEach(function (b) {
       var on = +b.dataset.i === i;
       b.classList.toggle("on", on);
+      b.classList.toggle("today", +b.dataset.i === today);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    [dDay, dHours, dSpecial].forEach(function (el) { el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); });
-    dDay.textContent = d.name + (i === new Date().getDay() ? " (today)" : "");
-    dHours.textContent = hoursText(d);
-    dSpecial.textContent = d.special;
+    ["dDay", "dHours", "dSpecial"].forEach(function (id) { var e = $(id); e.classList.remove("flip"); void e.offsetWidth; e.classList.add("flip"); });
+    $("dDay").textContent = d.day + (i === today ? " (today)" : "");
+    $("dHours").textContent = hoursText(d);
+    $("dSpecial").textContent = d.special + (d.sample ? " (sample)" : "");
+  }
+  if (grid) pickDay(wiNow().day);
+
+  /* ---------- Hours table ---------- */
+  var ht = $("hoursTable");
+  if (ht) {
+    var today = wiNow().day;
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (i) {
+      var d = D.hours[i], tr = el("tr");
+      if (i === today) tr.className = "is-today";
+      tr.appendChild(el("th", null, d.day));
+      tr.appendChild(el("td", null, hoursText(d)));
+      ht.appendChild(tr);
+    });
   }
 
-  // Open-now check, including after-midnight closing from the night before.
-  function openNow() {
-    var now = new Date(), t = now.getHours() * 60 + now.getMinutes(), today = now.getDay();
-    var d = days[today];
-    if (t >= mins(d.open) && t < mins(d.close)) return { open: true, until: d.close };
-    var y = days[(today + 6) % 7];
-    if (mins(y.close) > 1440 && t < mins(y.close) - 1440) return { open: true, until: y.close };
-    return { open: false, next: d.open, today: t < mins(d.open) };
+  paintStatus();
+  setInterval(paintStatus, 60000);
+
+  /* ---------- Menu tabs ---------- */
+  var tabs = $("menuTabs"), panel = $("menuPanel"), tabBtns = [];
+  function showMenu(k) {
+    var sec = D.menu[k];
+    tabBtns.forEach(function (b, j) { b.setAttribute("aria-selected", j === k ? "true" : "false"); b.tabIndex = j === k ? 0 : -1; });
+    panel.innerHTML = "";
+    if (sec.note) panel.appendChild(el("p", "menu-note", sec.note));
+    var ul = el("ul", "menu-list");
+    sec.items.forEach(function (it) {
+      var li = el("li", "mi" + (it.fav ? " fav" : ""));
+      var top = el("div", "mi-top");
+      var nm = el("h3", "mi-name", it.name);
+      top.appendChild(nm);
+      top.appendChild(el("span", "mi-dots"));
+      top.appendChild(el("span", "mi-price", it.price ? "$" + it.price.replace(/ \/ /, " / $") : "Ask"));
+      li.appendChild(top);
+      if (it.fav) li.appendChild(el("span", "mi-fav", "Fan favorite"));
+      if (it.desc) li.appendChild(el("p", "mi-desc", it.desc));
+      ul.appendChild(li);
+    });
+    panel.appendChild(ul);
+  }
+  if (tabs) {
+    D.menu.forEach(function (sec, k) {
+      var b = el("button", "tab", sec.tab);
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.addEventListener("click", function () { showMenu(k); });
+      b.addEventListener("keydown", function (e) {
+        var n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!n) return;
+        var t = (k + n + D.menu.length) % D.menu.length; showMenu(t); tabBtns[t].focus();
+      });
+      tabs.appendChild(b);
+      tabBtns.push(b);
+    });
+    showMenu(0);
   }
 
-  var st = document.getElementById("sbStatus"), stText = document.getElementById("sbStatusText");
-  function status() {
-    var s = openNow();
-    st.classList.toggle("open", s.open);
-    stText.textContent = s.open ? "Open now · till " + fmt(s.until) : (s.today ? "Opens " + fmt(s.next) + " today" : "Closed · see you tomorrow");
+  /* ---------- Baseball cards flip ---------- */
+  document.querySelectorAll(".bcard").forEach(function (c) {
+    c.addEventListener("click", function () {
+      var on = c.getAttribute("aria-pressed") !== "true";
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+
+  /* ---------- Wing heat meter ---------- */
+  var calls = ["Tee-ball", "Tee-ball", "Change-up", "Change-up", "Fastball", "Fastball", "Heater", "Heater", "Chin music", "Chin music", "Grand slam heat"];
+  var lines = [
+    "Sweet and easy. A walk to first.",
+    "Buttery, garlicky, zero sweat.",
+    "The classic. Smoky and sticky.",
+    "Sweet first, a little kick on the way out.",
+    "Now we're playing ball. A real pop of heat.",
+    "Creamy, smoky, sneaky warm.",
+    "Sweet up front, a sting at the end. Hence the name.",
+    "Honey to start, sriracha to finish.",
+    "Deep, savory heat that builds every bite.",
+    "Old-school buffalo. Get the blue cheese.",
+    "Fruit first, then the fire. Order a pitcher."
+  ];
+  var heat = $("heat");
+  function paintHeat() {
+    var v = +heat.value, i = v - 1, pct = (v - 1) / 10;
+    $("sauceCount").textContent = v + " of 11";
+    $("sauceName").textContent = D.sauces[i];
+    $("sauceCall").textContent = calls[i];
+    $("sauceLine").textContent = lines[i];
+    heat.style.setProperty("--p", (pct * 100) + "%");
+    heat.setAttribute("aria-valuetext", D.sauces[i] + ", " + v + " of 11");
+    $("thermoFill").style.height = (12 + pct * 88) + "%";
+    var f = $("flames"); f.dataset.level = v <= 3 ? 1 : v <= 6 ? 2 : v <= 9 ? 3 : 4;
+    $("wingCall").textContent = "Call in " + D.sauces[i] + " wings";
+  }
+  if (heat) { heat.addEventListener("input", paintHeat); paintHeat(); }
+
+  /* ---------- Reviews slider ---------- */
+  var track = $("rvTrack"), rvTabs = $("rvTabs"), rvBtns = [], cur = 0, n = D.reviews.length;
+  function goRv(k) {
+    cur = (k + n) % n;
+    track.style.transform = "translateX(" + (-100 * cur) + "%)";
+    rvBtns.forEach(function (b, j) { b.setAttribute("aria-selected", j === cur ? "true" : "false"); });
+    [].forEach.call(track.children, function (li, j) { li.setAttribute("aria-hidden", j === cur ? "false" : "true"); });
+    $("rvBar").style.width = ((cur + 1) / n * 100) + "%";
+  }
+  if (track) {
+    D.reviews.forEach(function (r, j) {
+      var li = el("li", "rv-slide");
+      var q = el("blockquote");
+      q.appendChild(el("p", "rv-text", "\u201c" + r.text + "\u201d"));
+      q.appendChild(el("footer", "rv-from", r.from));
+      li.appendChild(q);
+      track.appendChild(li);
+      var b = el("button", "rv-tab", String(j + 1));
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-label", "Review " + (j + 1));
+      b.addEventListener("click", function () { goRv(j); });
+      rvTabs.appendChild(b);
+      rvBtns.push(b);
+    });
+    $("rvPrev").addEventListener("click", function () { goRv(cur - 1); });
+    $("rvNext").addEventListener("click", function () { goRv(cur + 1); });
+    var x0 = null;
+    track.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener("touchend", function (e) {
+      if (x0 == null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) goRv(cur + (dx < 0 ? 1 : -1));
+    });
+    goRv(0);
   }
 
-  select(new Date().getDay(), false);
-  status();
-  setInterval(status, 60000);
+  /* ---------- Events ---------- */
+  var ev = $("eventsList");
+  if (ev) D.events.forEach(function (e) {
+    var li = el("li", "ev");
+    li.appendChild(el("span", "ev-when", e.when));
+    li.appendChild(el("h3", "ev-title", e.title));
+    li.appendChild(el("p", "ev-text", e.text + (e.sample ? " (sample)" : "")));
+    ev.appendChild(li);
+  });
+
+  /* ---------- Owner demo: notice bar ---------- */
+  var KEY = "dugout-owner-note";
+  function readNote() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function paintNote() {
+    var s = readNote(), bar = $("notice");
+    if (s.on && s.msg) { $("noticeText").textContent = s.msg; bar.hidden = false; }
+    else bar.hidden = true;
+  }
+  var form = $("ownerForm");
+  if (form) {
+    var s0 = readNote();
+    $("ownerMsg").value = s0.msg || "";
+    $("ownerOn").checked = !!s0.on;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var s = { msg: $("ownerMsg").value.trim(), on: $("ownerOn").checked };
+      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (err) {}
+      paintNote();
+      $("ownerDone").textContent = s.on && s.msg ? "Saved. Scroll up: it's at the top of the site now." : "Saved. The note is hidden.";
+    });
+    $("ownerClear").addEventListener("click", function () {
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      $("ownerMsg").value = ""; $("ownerOn").checked = false;
+      paintNote();
+      $("ownerDone").textContent = "Cleared.";
+    });
+  }
+  paintNote();
 })();
-
-// Draw the chalk lines once the hero is on screen (CSS handles the motion).
-document.documentElement.classList.add("js");
