@@ -1,0 +1,441 @@
+{
+  "note": {
+    "show": false,
+    "text": ""
+  },
+  "hours": [
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "12 PM",
+      "close": "11 PM",
+      "special": "Game day. Every game on every TV, cold pitchers all afternoon.",
+      "sample": true
+    },
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "special": "Closed. Rest up, slugger. See you Tuesday.",
+      "sample": false
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "11 PM",
+      "special": "Ask the bartender about today's special.",
+      "sample": true
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "special": "Weinie Wednesday: 2 authentic Chicago dogs + home fries for $8.",
+      "sample": false
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "special": "Italian Thursday: spaghetti, lasagna or alfredo from $11, garlic bread included.",
+      "sample": false
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "special": "Friday fish fry, a customer favorite. Open till 2:30 AM.",
+      "sample": false
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "12 PM",
+      "close": "2:30 AM",
+      "special": "Late game? We're open till 2:30 AM.",
+      "sample": true
+    }
+  ],
+  "lineup": [
+    {
+      "spot": "Batting 1st",
+      "name": "Homerun Burger",
+      "photo": "/concepts/the-dugout-merrill/img/burger-beer.webp",
+      "stats": "Fried onion, jalapeño, bacon, pepper jack, chipotle ranch",
+      "price": "$8.50",
+      "note": "Cousins on the bench: the Grand Slam and the Curds Burger."
+    },
+    {
+      "spot": "Batting 2nd",
+      "name": "Better Than Fair Curds",
+      "photo": "/concepts/the-dugout-merrill/img/curds.webp",
+      "stats": "Wisconsin cheese curds, fried golden, squeak guaranteed",
+      "price": "$6.00",
+      "note": "The curds come up again and again in reviews."
+    },
+    {
+      "spot": "Batting 3rd",
+      "name": "Chicago Dog",
+      "photo": "/concepts/the-dugout-merrill/img/chicago-dog.webp",
+      "stats": "Poppy seed bun, mustard, relish, dill spear, tomato, sport peppers, celery salt",
+      "price": "2 for $8 on Wednesdays",
+      "note": "Never ketchup. That is the rule."
+    },
+    {
+      "spot": "Cleanup",
+      "name": "Wings",
+      "photo": "/concepts/the-dugout-merrill/img/wings.webp",
+      "stats": "Bone-in 6 pc $8.50, boneless 10 pc $7.50",
+      "price": "11 sauces",
+      "note": "Find your heat on the meter below."
+    }
+  ],
+  "menu": [
+    {
+      "tab": "Starters",
+      "note": "",
+      "items": [
+        {
+          "name": "“Better Than Fair Curds”",
+          "price": "$6.00",
+          "desc": "Wisconsin cheese curds, fried golden. Better than the ones at the fair, and you don't have to park.",
+          "fav": true
+        },
+        {
+          "name": "Hodge Podge",
+          "price": "$12.00",
+          "desc": "A little of everything: onion rings, mozzarella sticks, chicken strips and more. Built for the whole table.",
+          "fav": false
+        },
+        {
+          "name": "Waffle Fries",
+          "price": "$3.00 / $5.00",
+          "desc": "Small or large.",
+          "fav": false
+        },
+        {
+          "name": "Chicken Tenders",
+          "price": "$6.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Onion Rings",
+          "price": "$5.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Jalapeño Poppers",
+          "price": "$5.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Fried Pickle Slices",
+          "price": "$5.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Mozzarella Sticks",
+          "price": "$5.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Homemade Egg Rolls",
+          "price": "$2.50 ea",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Broccoli Bites",
+          "price": "$5.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Soft Pretzel with Cheese",
+          "price": "$4.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Chili Cheese Dog",
+          "price": "$3.00",
+          "desc": "",
+          "fav": false
+        }
+      ]
+    },
+    {
+      "tab": "Burgers",
+      "note": "",
+      "items": [
+        {
+          "name": "Homerun Burger",
+          "price": "$8.50",
+          "desc": "Fried onion, jalapeño, bacon, pepper jack and chipotle ranch.",
+          "fav": true
+        },
+        {
+          "name": "Grand Slam Burger",
+          "price": "$8.50",
+          "desc": "Onion rings, bacon, pepper jack and BBQ sauce.",
+          "fav": false
+        },
+        {
+          "name": "“Better Than Fair Curds” Burger",
+          "price": "$8.50",
+          "desc": "Bacon, American cheese and a pile of fried curds.",
+          "fav": false
+        },
+        {
+          "name": "Chicken Heater",
+          "price": "$8.00",
+          "desc": "Spicy chicken, pepper jack, jalapeños and buffalo sauce.",
+          "fav": false
+        },
+        {
+          "name": "Mushroom & Swiss",
+          "price": "$8.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Patty Melt",
+          "price": "$8.00",
+          "desc": "Fried onions and Swiss on toasted bread.",
+          "fav": false
+        },
+        {
+          "name": "Single ¼ lb Burger",
+          "price": "$6.00",
+          "desc": "",
+          "fav": true
+        },
+        {
+          "name": "Double ¼ lb Burger",
+          "price": "$8.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Crispy or Grilled Chicken",
+          "price": "$6.50",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Lamb Gyro",
+          "price": "$6.00",
+          "desc": "Authentic Grecian lamb, tomato, raw onion and tzatziki on pita. Regulars ask for extra meat.",
+          "fav": false
+        }
+      ]
+    },
+    {
+      "tab": "Wraps",
+      "note": "Every wrap comes with chips.",
+      "items": [
+        {
+          "name": "Chicken Bacon Avocado",
+          "price": "$8.00",
+          "desc": "Grilled chicken, bacon, lettuce, tomato, avocado and ranch.",
+          "fav": true
+        },
+        {
+          "name": "Buffalo Chicken",
+          "price": "$8.00",
+          "desc": "Breaded spicy chicken, cabbage, shredded cheese, buffalo sauce and blue cheese.",
+          "fav": false
+        },
+        {
+          "name": "Chicken Caesar",
+          "price": "$8.00",
+          "desc": "Grilled chicken, lettuce, parmesan, croutons and Caesar.",
+          "fav": false
+        },
+        {
+          "name": "Southwest Steak",
+          "price": "$8.00",
+          "desc": "Steak, onion, tomato, pepper jack, red onion and chipotle.",
+          "fav": false
+        },
+        {
+          "name": "Philly Cheese Steak",
+          "price": "$8.00",
+          "desc": "Sirloin, onion, peppers and cheese.",
+          "fav": false
+        },
+        {
+          "name": "BLT",
+          "price": "$8.00",
+          "desc": "Bacon, lettuce, tomato and mayo.",
+          "fav": false
+        }
+      ]
+    },
+    {
+      "tab": "Wings",
+      "note": "Pick any sauce from the heat meter below. Side of ranch or blue cheese +.50.",
+      "items": [
+        {
+          "name": "Bone-in Wings (6 pc)",
+          "price": "$8.50",
+          "desc": "",
+          "fav": true
+        },
+        {
+          "name": "Boneless Wings (10 pc)",
+          "price": "$7.50",
+          "desc": "",
+          "fav": false
+        }
+      ]
+    },
+    {
+      "tab": "Weekly",
+      "note": "",
+      "items": [
+        {
+          "name": "Weinie Wednesday: 2 Chicago dogs",
+          "price": "$8.00",
+          "desc": "All-beef dog on a poppy seed bun with yellow mustard, onion, sweet pickle relish, a dill spear, tomato, sport peppers and celery salt. Comes with home fries. Any other day, $5 a dog.",
+          "fav": true
+        },
+        {
+          "name": "Italian Thursday: Spaghetti, Lasagna or Alfredo",
+          "price": "$11.00",
+          "desc": "All Thursday dinners come with garlic bread (extra garlic bread $1).",
+          "fav": false
+        },
+        {
+          "name": "Chicken Alfredo",
+          "price": "$12.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Shrimp Alfredo",
+          "price": "$13.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Shrimp & Chicken Alfredo",
+          "price": "$14.00",
+          "desc": "",
+          "fav": false
+        },
+        {
+          "name": "Taste of Italy",
+          "price": "$13.00",
+          "desc": "Spaghetti, lasagna and alfredo on one plate.",
+          "fav": false
+        },
+        {
+          "name": "Friday Fish Fry",
+          "price": "",
+          "desc": "The classic Wisconsin Friday. Ask what's frying this week.",
+          "fav": true
+        },
+        {
+          "name": "Fish Tacos (2)",
+          "price": "$11.00",
+          "desc": "Deep-fried haddock, sweet and tangy slaw, cheddar and crispy jalapeños.",
+          "fav": false
+        },
+        {
+          "name": "Shrimp Tacos (2)",
+          "price": "$12.00",
+          "desc": "",
+          "fav": false
+        }
+      ]
+    }
+  ],
+  "sauces": [
+    {
+      "name": "Honey Mustard"
+    },
+    {
+      "name": "Garlic Parmesan"
+    },
+    {
+      "name": "BBQ"
+    },
+    {
+      "name": "Sweet Chili"
+    },
+    {
+      "name": "Firecracker"
+    },
+    {
+      "name": "Chipotle Ranch"
+    },
+    {
+      "name": "Stingin' Honey Teriyaki"
+    },
+    {
+      "name": "Honey Sriracha"
+    },
+    {
+      "name": "Korean Pepper"
+    },
+    {
+      "name": "Buffalo"
+    },
+    {
+      "name": "Mango Habanero"
+    }
+  ],
+  "reviews": [
+    {
+      "text": "great food, service and atmosphere! I give this place a 10!!!",
+      "from": "Restaurantji review"
+    },
+    {
+      "text": "Awesome chicken bacon wrap with ranch and avocado!!!! Friend staff great atmosphere!!! crab rangoon made there fresh.",
+      "from": "Restaurantji review"
+    },
+    {
+      "text": "awesome place. food was excellent. service was excellent. Will definitely go back.",
+      "from": "Restaurantji review"
+    },
+    {
+      "text": "Stop on out to enjoy whatever game is on. Enjoy food with your beverages while rooting your team on.",
+      "from": "The Dugout's Travel Wisconsin listing"
+    },
+    {
+      "text": "will most definitely be back!",
+      "from": "Restaurantji review"
+    }
+  ],
+  "events": [
+    {
+      "when": "Every Sunday",
+      "title": "Packers game day",
+      "text": "Every game on the TVs, pitchers on the bar, wings coming out hot.",
+      "sample": true
+    },
+    {
+      "when": "Watch Facebook for dates",
+      "title": "Live classic country",
+      "text": "A great night of friends, fun and classic country music, 8 to 11 PM.",
+      "sample": true
+    },
+    {
+      "when": "Every Thursday",
+      "title": "Italian Thursday",
+      "text": "Pasta night at a ball-field bar. Garlic bread with every dinner.",
+      "sample": false
+    }
+  ]
+}
