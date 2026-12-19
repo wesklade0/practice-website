@@ -57,7 +57,16 @@ The kit handles the plumbing; the look must still be made for each business, or 
   (any Google Font name).
 - **Then one signature piece.** Pick one thing only this business has and make it the memorable part: a
   scoreboard for a sports bar, a river section for a riverside bar, a snow-plow planner for an excavator.
-  Write it as an extra section in the built page or add it to `build.js`.
+  Write it as plain HTML in its own file and list it under `"extras"` in the content file:
+  ```
+  "extras": {
+    "css": "clients/dugout/extra.css",
+    "sections": [ { "after": "intro", "file": "clients/dugout/scoreboard.html", "nav": "Scores" } ]
+  }
+  ```
+  `after` is the section it follows (hero, intro, menu, services, work, process, events, photos,
+  reviews, quote, faq, visit). `nav` adds it to the top menu. The bar demo's "On tap" list is an example
+  (`content/examples/extras/`).
 - **Keep the rest calm.** One bold thing beats ten small effects.
 
 ## Hand the site over to a paying client

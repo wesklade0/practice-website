@@ -313,6 +313,14 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 .action-bar a{display:flex;align-items:center;justify-content:center;min-height:56px;color:#fff;text-decoration:none;font-weight:700;border-right:1px solid rgba(255,255,255,.12)}
 .action-bar a.hot{background:var(--accent);color:var(--accent-ink)}
 @media (min-width:900px){.action-bar{display:none}}
+.taplist{background:var(--brand);color:#fff}
+.taplist h2{color:var(--accent)}
+.taplist .section-note{color:rgba(255,255,255,.75)}
+.taps{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+@media (min-width:800px){.taps{grid-template-columns:1fr 1fr}}
+.taps li{display:flex;flex-direction:column;padding:1rem 1.2rem;border:2px solid rgba(255,255,255,.18);border-radius:var(--radius);background:rgba(0,0,0,.18)}
+.taps b{font:var(--display-weight) 1.5rem/1.1 var(--display);letter-spacing:.01em}
+.taps span{opacity:.8;font-size:.95rem}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Copper Pine Tap","description":"A Northwoods corner bar with a real kitchen. Friday fish fry, Packers on every screen, and the walleye our regulars drive in for.","telephone":"(715) 555-0142","email":"hello@example.com","priceRange":"$$","servesCuisine":"American, Wisconsin bar food","foundingDate":"1987","address":{"@type":"PostalAddress","streetAddress":"123 Main Street","addressLocality":"Merrill","addressRegion":"WI","postalCode":"54452","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"15:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"15:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"11:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"02:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"11:00","closes":"02:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"22:00"}],"hasMenu":"#menu","sameAs":[]}</script>
 </head>
@@ -321,7 +329,7 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 <div class="demo-ribbon">Sample website made for Copper Pine Tap. Not their official site yet.</div>
 <div class="topbar"><div class="wrap topbar-inner">
   <a class="brand" href="#top">Copper Pine Tap</a>
-  <nav class="nav" aria-label="Sections"><a href="#menu">Menu</a><a href="#events">Events</a><a href="#photos">Photos</a><a href="#reviews">Reviews</a><a href="#visit">Hours &amp; directions</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#on-tap">On tap</a><a href="#menu">Menu</a><a href="#events">Events</a><a href="#photos">Photos</a><a href="#reviews">Reviews</a><a href="#visit">Hours &amp; directions</a></nav>
   <a class="top-call" href="tel:+17155550142">(715) 555-0142</a>
 </div></div>
 <div id="main-content"></div>
@@ -337,7 +345,20 @@ section{padding-block:clamp(3rem,8vw,6rem)}
   </div>
 </header>
 <main>
-<section class="intro wrap"><p class="lead">A Northwoods corner bar with a real kitchen. Friday fish fry, Packers on every screen, and the walleye our regulars drive in for.</p><ul class="facts"><li><b>1987</b><span>serving Merrill since</span></li></ul></section>
+<section class="intro wrap"><p class="lead">A Northwoods corner bar with a real kitchen. Friday fish fry, Packers on every screen, and the walleye our regulars drive in for.</p><ul class="facts"><li><b>Since 1987</b><span>a Merrill regular</span></li></ul></section>
+<!-- Example signature section: hand-written HTML added through "extras" in the content file. -->
+<section class="taplist" id="on-tap">
+  <div class="wrap">
+    <h2>On tap right now</h2>
+    <p class="section-note">Four rotating taps. Ask the bartender what just went on.</p>
+    <ol class="taps">
+      <li><b>Spotted Cow</b><span>New Glarus, farmhouse ale, 4.8%</span></li>
+      <li><b>Moon Man</b><span>New Glarus, pale ale, 5%</span></li>
+      <li><b>Leinie's Snowdrift Vanilla Porter</b><span>Chippewa Falls, 6%</span></li>
+      <li><b>Hop Whompus</b><span>Minocqua Brewing, IPA, 6.8%</span></li>
+    </ol>
+  </div>
+</section>
 <section class="menu" id="menu"><div class="wrap">
     <h2>Menu</h2>
     <p class="section-note">Ask about today&#39;s soup. Gluten-free buns available.</p>

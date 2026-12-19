@@ -205,7 +205,7 @@ function notice() {
 function intro() {
   if (!b.intro) return "";
   const facts = [
-    b.founded ? `<li><b>${esc(b.founded)}</b><span>${isTrades ? "in business since" : "serving " + esc(b.town) + " since"}</span></li>` : "",
+    b.founded ? `<li><b>Since ${esc(b.founded)}</b><span>${isTrades ? "family-owned, local crew" : "a " + esc(b.town) + " regular"}</span></li>` : "",
     isTrades && b.licensed ? `<li><b>Licensed</b><span>and fully insured</span></li>` : "",
     isTrades && b.warranty ? `<li><b>${esc(b.warranty)}</b><span>workmanship warranty</span></li>` : "",
   ].join("");
@@ -355,23 +355,34 @@ async function main() {
   fs.mkdirSync(out, { recursive: true });
   await scanImages();
 
-  const body = [
-    notice(),
-    hero(),
-    `<main>`,
-    intro(),
-    section("menu", "Menu", menu()),
-    section("services", "Services", services()),
-    section("work", "Our work", projects()),
-    section("process", "", processSteps()),
-    section("events", "Events", events()),
-    section("photos", "Photos", gallery()),
-    section("reviews", "Reviews", reviews()),
-    section("quote", "", quote()),
-    section("faq", "", faq()),
-    section("visit", isTrades ? "Contact" : "Hours & directions", visit()),
-    `</main>`,
-  ].join("\n");
+  // Signature sections: hand-made HTML for the one thing only this business has
+  // (a scoreboard, a river map, a plow planner). "extras" in the content file lists them:
+  //   "extras": { "css": "clients/dugout/extra.css", "sections": [ { "after": "intro", "file": "clients/dugout/scoreboard.html", "nav": "Scores" } ] }
+  // Paths are relative to the content file. "after" is a section id: intro, menu, services, work, process,
+  // events, photos, reviews, quote, faq, visit (or "hero" for right under the hero).
+  const ex = site.extras || {};
+  const base = path.dirname(path.resolve(contentFile));
+  const extrasAfter = (id) => (ex.sections || []).filter((x) => x.after === id).map((x) => {
+    const html = fs.readFileSync(path.resolve(base, x.file), "utf8");
+    const m = html.match(/id="([^"]+)"/);
+    if (x.nav && m) sections.push([m[1], x.nav]);
+    return html;
+  }).join("\n");
+  const parts = [
+    ["hero", "", hero], ["intro", "", intro],
+    ["menu", "Menu", menu], ["services", "Services", services], ["work", "Our work", projects],
+    ["process", "", processSteps], ["events", "Events", events], ["photos", "Photos", gallery],
+    ["reviews", "Reviews", reviews], ["quote", "", quote], ["faq", "", faq],
+    ["visit", isTrades ? "Contact" : "Hours & directions", visit],
+  ];
+  const chunks = [notice()];
+  for (const [id, label, fn] of parts) {
+    if (id === "hero") { chunks.push(fn(), "<main>", extrasAfter("hero")); continue; }
+    chunks.push(id === "intro" ? fn() : section(id, label, fn()), extrasAfter(id));
+  }
+  chunks.push("</main>");
+  const body = chunks.filter(Boolean).join("\n");
+  const extraCss = ex.css ? fs.readFileSync(path.resolve(base, ex.css), "utf8") : "";
 
   const nav = sections.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join("");
   const f = await fonts(out);
@@ -399,7 +410,7 @@ ${ogImage ? `<meta property="og:image" content="${SITE_URL ? SITE_URL + "/" : ""
 ${SITE_URL ? `<link rel="canonical" href="${SITE_URL}/">` : ""}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='${t.brand || "#222"}'/><text x='32' y='45' font-family='Arial' font-weight='bold' font-size='38' text-anchor='middle' fill='${t.accent || "#fc0"}'>${esc(String(b.name || "?").trim()[0])}</text></svg>`)}">
 ${f.head}
-<style>${f.css}\n${vars}\n${css}</style>
+<style>${f.css}\n${vars}\n${css}\n${extraCss}</style>
 ${schema()}
 </head>
 <body${isTrades ? ' class="trades"' : ""}>
