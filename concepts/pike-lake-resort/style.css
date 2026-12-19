@@ -9,6 +9,7 @@
   --paper: #fbf6ec;
   --sun: #f2b33d;
   --buoy: #e8672c;
+  --buoy-text: #bf4a15; /* darker copy of --buoy for text on light backgrounds (contrast 4.5+) */
   --ink: #1b2a2f;
   --muted: #4f5d61;
   --line: #e3d6bb;
@@ -26,7 +27,7 @@ a { color: inherit; }
 h1, h2, h3 { line-height: 1.12; margin: 0 0 .6rem; }
 h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4.2vw, 3.1rem); color: var(--lake-deep); letter-spacing: .3px; }
 h3 { font-size: 1.2rem; }
-.kicker { font-family: var(--script); font-size: 1.7rem; color: var(--buoy); margin: 0 0 .1rem; line-height: 1.1; }
+.kicker { font-family: var(--script); font-size: 1.7rem; color: var(--buoy-text); margin: 0 0 .1rem; line-height: 1.1; }
 .kicker.light { color: var(--sun); }
 .ph { background: #fff3c4; color: #7a5300; padding: 0 .3em; border-radius: 4px; font-size: .92em; font-style: italic; }
 .ph-inline { opacity: .7; font-size: .85em; }
@@ -126,7 +127,7 @@ section { padding: 5rem 0; }
 .cabins-photos img { border: 10px solid #fff; border-bottom-width: 34px; box-shadow: 0 14px 34px rgba(0,0,0,.2); }
 .cab-a { transform: rotate(-3deg); width: 88%; }
 .cab-b { position: absolute; right: 0; bottom: 0; width: 58%; transform: rotate(4deg); }
-.tag-note { position: absolute; left: 6%; bottom: 1.5rem; font-family: var(--script); font-size: 2rem; color: var(--buoy); transform: rotate(-6deg); }
+.tag-note { position: absolute; left: 6%; bottom: 1.5rem; font-family: var(--script); font-size: 2rem; color: var(--buoy-text); transform: rotate(-6deg); }
 .ticks { list-style: none; padding: 0; margin: 1.2rem 0 1.8rem; }
 .ticks li { padding-left: 1.9rem; position: relative; margin: .5rem 0; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: .35em; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--pine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat; }
@@ -147,7 +148,7 @@ section { padding: 5rem 0; }
 .chip input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
 .summary { background: var(--paper); border: 1.5px dashed var(--line); border-radius: 12px; padding: .9rem 1rem; margin-bottom: 1rem; font-size: .97rem; }
 .summary strong { color: var(--lake-deep); }
-.summary .script { font-family: var(--script); color: var(--buoy); font-size: 1.3rem; display: block; line-height: 1.1; margin-bottom: .25rem; }
+.summary .script { font-family: var(--script); color: var(--buoy-text); font-size: 1.3rem; display: block; line-height: 1.1; margin-bottom: .25rem; }
 .fine { font-size: .82rem; color: var(--muted); margin: .7rem 0 0; text-align: center; }
 
 /* BOATS */
@@ -184,7 +185,7 @@ section { padding: 5rem 0; }
 .season-copy h3 { font-family: var(--display); font-weight: 400; font-size: 1.8rem; color: var(--lake-deep); }
 .season-copy ul { padding-left: 1.1rem; margin: .4rem 0 0; }
 .season-copy li { margin: .45rem 0; }
-.season-copy li::marker { color: var(--buoy); }
+.season-copy li::marker { color: var(--buoy-text); }
 .fade-in { animation: rise .45s ease-out both; }
 
 /* REVIEWS */
@@ -204,7 +205,7 @@ section { padding: 5rem 0; }
 /* VISIT */
 .visit-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: stretch; }
 .visit address { font-style: normal; font-size: 1.2rem; margin: .4rem 0 .8rem; }
-.phone-big { font-family: var(--display); font-size: 1.9rem; color: var(--buoy); text-decoration: none; }
+.phone-big { font-family: var(--display); font-size: 1.9rem; color: var(--buoy-text); text-decoration: none; }
 .dist { list-style: none; padding: 0; margin: 1rem 0; }
 .dist li { padding: .45rem 0; border-bottom: 1px solid var(--line); }
 .dist strong { display: inline-block; min-width: 4.2rem; color: var(--pine); }

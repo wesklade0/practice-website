@@ -75,7 +75,7 @@ a { color: var(--teal); }
   transition: transform .15s, box-shadow .2s, background .2s;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-pink { background: var(--pink); color: #fff; box-shadow: 0 6px 24px rgba(255, 46, 147, .45); }
+.btn-pink { background: var(--pink); color: #0b0a10; box-shadow: 0 6px 24px rgba(255, 46, 147, .45); }
 .btn-pink:hover { box-shadow: 0 10px 34px rgba(255, 46, 147, .7); }
 .btn-ghost { background: transparent; color: var(--teal); border-color: var(--teal); }
 .btn-ghost:hover { background: rgba(25, 240, 216, .12); }
@@ -145,7 +145,7 @@ h1 { margin: 0 0 22px; line-height: .95; }
   position: absolute; right: 5vw; bottom: 9vh;
   display: grid; justify-items: center;
   width: 150px; height: 150px; border-radius: 50%; place-content: center;
-  background: var(--pink); color: #fff; text-align: center;
+  background: var(--pink); color: #0b0a10; text-align: center;
   transform: rotate(-10deg);
   box-shadow: 0 0 0 6px var(--ink), 0 0 0 8px var(--pink), 0 14px 40px rgba(255,46,147,.5);
   animation: wobble 5s ease-in-out infinite;

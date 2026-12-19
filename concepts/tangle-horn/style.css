@@ -5,6 +5,7 @@
   --bark: #3a2817;
   --blaze: #ff5a0a;
   --blaze-deep: #d94400;
+  --blaze-deep-text: #ba3a00; /* darker copy of --blaze-deep for text on light backgrounds (contrast 4.5+) */
   --bone: #f2e8d5;
   --bone-dim: #cbbda4;
   --moss: #5c6b3c;
@@ -169,11 +170,11 @@ h3 { font-family: var(--head); font-weight: 800; text-transform: uppercase; lett
 .day-tabs button:hover { transform: translateY(-2px); }
 .day-tabs button[aria-selected="true"] { background: var(--timber); color: var(--blaze); }
 .day-tabs button.is-today { position: relative; }
-.day-tabs button.is-today::after { content: "today"; position: absolute; left: 50%; bottom: -1.25rem; transform: translateX(-50%); font-family: var(--type); text-transform: none; letter-spacing: 0; font-size: .7rem; font-weight: 400; color: var(--blaze-deep); }
+.day-tabs button.is-today::after { content: "today"; position: absolute; left: 50%; bottom: -1.25rem; transform: translateX(-50%); font-family: var(--type); text-transform: none; letter-spacing: 0; font-size: .7rem; font-weight: 400; color: var(--blaze-deep-text); }
 .day-panel { padding: 2.2rem .6rem .6rem; min-height: 190px; }
 .day-panel.swap { animation: swapin .35s ease; }
 @keyframes swapin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.day-today { font-family: var(--type); color: var(--blaze-deep); margin: 0 0 .2rem; font-size: .9rem; }
+.day-today { font-family: var(--type); color: var(--blaze-deep-text); margin: 0 0 .2rem; font-size: .9rem; }
 .day-panel h3 { font-family: var(--stencil); font-weight: 900; font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .3rem; }
 .day-panel p { margin: 0 0 .8rem; font-size: 1.06rem; }
 .board .ph-tag { color: #7a6a52; }

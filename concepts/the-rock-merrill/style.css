@@ -6,7 +6,7 @@
   --stone: #6f7a80;      /* weathered granite */
   --stone-lt: #c9ced0;
   --chalk: #eef0ec;      /* chalkboard chalk */
-  --river: #4c94c2;      /* Wisconsin River blue */
+  --river: #387ba5;      /* Wisconsin River blue */
   --river-deep: #2d6a93;
   --river-ice: #a9d3ec;
   --rust: #c9774a;       /* a single warm note: rusted road sign */
@@ -263,3 +263,7 @@ address { font-style: normal; font-size: 1.2rem; line-height: 1.5; }
 .owner-btn { background: transparent; color: var(--chalk); cursor: pointer; }
 .owner-actions .btn { cursor: pointer; }
 .owner-actions .btn-ghost { background: transparent; }
+
+/* Readability fixes (text contrast 4.5:1, WCAG AA) */
+.tag { background: #ae5f34; }
+.ph { color: #ce835a !important; }

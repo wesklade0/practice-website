@@ -7,6 +7,7 @@
   --chalk-dim: #c9d3c8;
   --gold: #f2c230;
   --clay: #c2693a;
+  --clay-text: #a15730; /* darker copy of --clay for text on light backgrounds (contrast 4.5+) */
   --ink: #101511;
   --paper: #f3efe4;
   --script: "Yellowtail", cursive;
@@ -69,7 +70,7 @@ a { color: inherit; }
 
 /* Section heads */
 .sec-head { max-width: 640px; margin-bottom: 2rem; }
-.eyebrow { font-family: var(--cond); text-transform: uppercase; letter-spacing: .2em; font-size: .85rem; color: var(--clay); font-weight: 700; margin: 0 0 .4rem; }
+.eyebrow { font-family: var(--cond); text-transform: uppercase; letter-spacing: .2em; font-size: .85rem; color: var(--clay-text); font-weight: 700; margin: 0 0 .4rem; }
 .sec-head h2, .visit h2 { font-family: var(--varsity); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.05; margin: 0 0 .6rem; }
 .sec-head p { margin: 0; color: #46524a; }
 .sec-head.light p:not(.eyebrow) { color: var(--chalk-dim); }
@@ -137,7 +138,7 @@ a { color: inherit; }
 .visit { background: var(--clay); padding: 4.5rem 0; background-image: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1.5px); background-size: 7px 7px; }
 .visit-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.6rem; align-items: stretch; }
 .visit-card { background: var(--paper); border-radius: 10px; padding: 2rem; box-shadow: 0 24px 40px -28px rgba(0,0,0,.6); }
-.visit-card .eyebrow { color: var(--clay); }
+.visit-card .eyebrow { color: var(--clay-text); }
 address { font-style: normal; font-size: 1.2rem; line-height: 1.5; margin: .6rem 0; }
 .phone { font-family: var(--digits); font-size: 1.8rem; margin: 0 0 1.2rem; }
 .phone a { text-decoration: none; }

@@ -309,7 +309,7 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
 .hours td { text-align: right; padding: .3rem 0; }
 .hours tr.today { background: #ffe9a3; outline: 6px solid #ffe9a3; }
 .hours tr.today th::after { content: " \2190 today"; color: var(--red); font-size: .85rem; }
-.hours-note { font-size: .85rem; opacity: .8; margin: .8rem 0 1rem; }
+.hours-note { font-size: .85rem; opacity: .9; margin: .8rem 0 1rem; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0; }
 .facts dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; color: var(--red); }
 .facts dd { margin: .2rem 0 0; font-weight: 600; }

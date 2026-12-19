@@ -1,6 +1,7 @@
 /* Harmony Hills Pet Resort concept: calm countryside, sage + cream + warm sun. */
 :root {
   --sage: #7d9471;
+  --sage-text: #627558; /* darker copy of --sage for text on light backgrounds (contrast 4.5+) */
   --sage-deep: #43553b;
   --forest: #2b3a27;
   --cream: #fbf6ea;
@@ -24,8 +25,8 @@ h1, h2, h3 { font-family: var(--display); font-variation-settings: "SOFT" 100; l
 h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 600; }
 h3 { font-size: 1.3rem; font-weight: 600; }
 .eyebrow { font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; color: var(--oat); margin: 0 0 1rem; }
-.eyebrow.dark { color: var(--sage); }
-.ph, .ph-val { color: #a0703a; font-style: italic; font-weight: 500; font-size: .92em; }
+.eyebrow.dark { color: var(--sage-text); }
+.ph, .ph-val { color: #885f31; font-style: italic; font-weight: 500; font-size: .92em; }
 .note { font-size: .85rem; color: var(--muted); margin-top: 1rem; }
 .note.light { color: #c9d4bd; text-align: center; margin-top: 2rem; }
 
@@ -41,7 +42,7 @@ h3 { font-size: 1.3rem; font-weight: 600; }
 .m-back { fill: var(--sage); }
 .m-front { fill: var(--sage-deep); }
 .mark span { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1; color: var(--forest); }
-.mark small { display: block; font-family: var(--body); font-weight: 600; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--sage); margin-top: .25rem; }
+.mark small { display: block; font-family: var(--body); font-weight: 600; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--sage-text); margin-top: .25rem; }
 nav { display: flex; align-items: center; gap: 1.6rem; font-weight: 600; font-size: .95rem; }
 nav a { text-decoration: none; color: var(--sage-deep); }
 nav a:hover { color: var(--sun-deep); }
@@ -137,7 +138,7 @@ nav a:hover { color: var(--sun-deep); }
 .big-stars { color: var(--sun); font-size: 2rem; letter-spacing: .2em; margin: 0 0 .5rem; }
 .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2.5rem; text-align: left; }
 .quotes blockquote { margin: 0; background: var(--cream); border-radius: var(--radius); padding: 2rem; font-family: var(--display); font-size: 1.25rem; line-height: 1.45; }
-.quotes footer { font-family: var(--body); font-size: .85rem; color: #a0703a; font-style: italic; margin-top: 1rem; }
+.quotes footer { font-family: var(--body); font-size: .85rem; color: #885f31; font-style: italic; margin-top: 1rem; }
 
 /* Visit */
 .visit { padding: 6rem 0; }
