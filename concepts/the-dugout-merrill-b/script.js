@@ -10,6 +10,19 @@
     return n;
   }
 
+  /* ---------- Phone menu ---------- */
+  var navBtn = $("navToggle"), nav = $("mainNav");
+  function setNav(open) { navBtn.setAttribute("aria-expanded", open ? "true" : "false"); nav.classList.toggle("is-open", open); navBtn.querySelector(".sr-only").textContent = open ? "Close site menu" : "Open site menu"; }
+  navBtn.addEventListener("click", function () { setNav(navBtn.getAttribute("aria-expanded") !== "true"); });
+  // Close first, then jump, so the shrinking menu doesn't throw off where the page lands.
+  nav.addEventListener("click", function (e) {
+    var a = e.target.closest("a"); if (!a || !nav.classList.contains("is-open")) return;
+    var t = document.querySelector(a.getAttribute("href"));
+    setNav(false);
+    if (t) { e.preventDefault(); requestAnimationFrame(function () { t.scrollIntoView({ behavior: "smooth" }); history.pushState(null, "", a.getAttribute("href")); }); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { setNav(false); navBtn.focus(); } });
+
   /* ---------- Hours: "26:30" means 2:30 AM the next morning ---------- */
   function mins(t) { var p = t.split(":"); return (+p[0]) * 60 + (+p[1]); }
   function fmt(t) {
