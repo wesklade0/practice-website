@@ -53,6 +53,22 @@
     requestAnimationFrame(tick);
   }
 
+  /* Phone menu */
+  var hdr = document.getElementById('top'), menuBtn = document.getElementById('menu-btn');
+  function setMenu(open) {
+    if (!hdr || !menuBtn) return;
+    hdr.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () { setMenu(!hdr.classList.contains('menu-open')); });
+    hdr.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', function (e) { if (!hdr.contains(e.target)) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 980) setMenu(false); });
+  }
+
   /* Reveal sections as they scroll in */
   var els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
