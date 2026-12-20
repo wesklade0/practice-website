@@ -1,4 +1,4 @@
-// Wildlife Bar & Campground concept: embers, scroll reveals, stay planner, season tabs
+// Wildlife Bar & Campground concept: embers, scroll reveals, stay planner, season tabs, Jackpine Jamboree
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -64,6 +64,50 @@
     els.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* Jackpine Jamboree: the Thursday-to-Sunday before Labor Day (first Monday of September). */
+  function laborDay(y) {
+    var d = new Date(y, 8, 1, 12);
+    d.setDate(1 + ((8 - d.getDay()) % 7));
+    return d;
+  }
+  function jamWindow(y) {
+    var ld = laborDay(y), mk = function (off) { var x = new Date(ld); x.setDate(ld.getDate() + off); return x; };
+    return { wed: mk(-5), thu: mk(-4), sun: mk(-1) };
+  }
+  var JAM = window.JAMBOREE || {};
+  var jamSec = document.getElementById('jamboree');
+  if (jamSec) {
+    if (JAM.show === false) {
+      jamSec.hidden = true;
+      document.querySelectorAll('[data-jam-link]').forEach(function (a) { a.hidden = true; });
+    } else {
+      var now = JAM.today ? new Date(JAM.today + 'T12:00:00') : new Date();
+      var fest = jamWindow(now.getFullYear());
+      if (now > fest.sun) fest = jamWindow(now.getFullYear() + 1);
+      var mo = function (dt) { return dt.toLocaleDateString('en-US', { month: 'short' }); };
+      var datesEl = document.getElementById('jam-dates');
+      var sameMonth = fest.thu.getMonth() === fest.sun.getMonth();
+      datesEl.textContent = JAM.dates || (mo(fest.thu) + ' ' + fest.thu.getDate() + '\u2013' + (sameMonth ? '' : mo(fest.sun) + ' ') + fest.sun.getDate() + ', ' + fest.sun.getFullYear());
+      if (JAM.showCountdown !== false) {
+        var box = document.getElementById('jam-count');
+        var days = Math.ceil((fest.thu - now) / 86400000);
+        var num = document.getElementById('jam-days'), lbl = document.getElementById('jam-days-label');
+        if (days > 0) { num.textContent = days; lbl.textContent = days === 1 ? 'day to go' : 'days to go'; }
+        else { num.textContent = '\u266B'; lbl.textContent = 'it\'s Jamboree weekend'; }
+        box.hidden = false;
+      }
+      if (JAM.infoUrl) document.getElementById('jam-info').href = JAM.infoUrl;
+      if (JAM.facebookUrl) document.getElementById('jam-fb').href = JAM.facebookUrl;
+      var ul = document.getElementById('jam-lineup');
+      (JAM.lineup || []).forEach(function (name, i) {
+        var li = document.createElement('li');
+        li.textContent = name;
+        if (i === 0) li.className = 'headliner';
+        ul.appendChild(li);
+      });
+    }
+  }
+
   /* Stay planner */
   var arrive = document.getElementById('arrive');
   var nightsOut = document.getElementById('nights');
@@ -100,7 +144,10 @@
       fmt(a) + ' to ' + fmt(b) + ' (' + nights + (nights === 1 ? ' night' : ' nights') + ')';
     if (extras.length) line += ', plus ' + extras.join(', ').replace(/, ([^,]*)$/, ' and $1');
     summary.textContent = line + '.';
-    seasonNote.textContent = seasonFor(a.getMonth());
+    var jw = jamWindow(a.getFullYear());
+    seasonNote.textContent = (a >= jw.wed && a <= jw.sun)
+      ? 'That\'s Jackpine Jamboree weekend. You need a festival ticket for the days you camp, and water/electric sites go fast, so call early.'
+      : seasonFor(a.getMonth());
     noteText = 'Hi! I\'d like to reserve: ' + line + '.';
   }
   document.querySelectorAll('[data-step]').forEach(function (btn) {

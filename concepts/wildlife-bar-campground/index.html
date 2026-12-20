@@ -32,6 +32,7 @@
       <a href="#bar">The Bar</a>
       <a href="#sites">Campsites</a>
       <a href="#seasons">Seasons</a>
+      <a href="#jamboree" data-jam-link>Jamboree</a>
       <a href="#visit">Find us</a>
       <a class="btn btn-ember" href="tel:+17154493617">Call to reserve</a>
     </nav>
@@ -214,6 +215,45 @@
       </div>
     </section>
 
+
+    <!-- JACKPINE JAMBOREE -->
+    <section class="jam" id="jamboree" aria-labelledby="jam-h">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="jam-inner">
+        <div class="poster reveal">
+          <span class="stamp" aria-label="30 years">30<small>years</small></span>
+          <p class="script">every Labor Day weekend</p>
+          <h2 id="jam-h">Jackpine<br>Jamboree</h2>
+          <p class="poster-sub">Four days of live music and camping, right here in the pines.</p>
+          <p class="poster-dates" id="jam-dates"></p>
+          <div class="countdown" id="jam-count" hidden>
+            <b id="jam-days">--</b><span id="jam-days-label">days to go</span>
+          </div>
+          <div class="poster-actions">
+            <a class="btn btn-ember" id="jam-info" href="https://www.jackpinejamboree.com" target="_blank" rel="noopener">Tickets &amp; festival info</a>
+            <a class="btn btn-ghost" id="jam-fb" href="https://www.facebook.com/jackpinejamboree" target="_blank" rel="noopener">Festival Facebook</a>
+          </div>
+        </div>
+
+        <div class="jam-know reveal">
+          <h3>Camping during the Jamboree</h3>
+          <ul class="know">
+            <li><b>Bring your ticket.</b> You need a festival wristband for the days you camp. Rough camping in the fields is first come, first served.</li>
+            <li><b>Want power and water?</b> A limited number of water/electric sites can be reserved through us for an extra fee. Call <a href="tel:+17154493617">(715) 449-3617</a> early.</li>
+            <li><b>The bar is open all weekend.</b> Beer, mixed drinks, ice and pizza at the Wildlife Refuge Bar. No minors in the bar.</li>
+            <li><b>Good dogs welcome,</b> on a leash and kept out of the beach.</li>
+            <li><b>Heated showers</b> (bring quarters), fire rings, firewood and ice on site.</li>
+            <li><b>Rain or shine, Jackpine.</b></li>
+          </ul>
+          <div class="lineup">
+            <p class="lineup-head">This year's lineup</p>
+            <ul id="jam-lineup"></ul>
+            <p class="fine-note">Dates, tickets and lineup are set by the festival. Names here are placeholders until they're announced.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="quote reveal">
       <img src="img/cheers.webp" alt="Friends raising glasses of beer" loading="lazy">
       <blockquote>
@@ -261,7 +301,7 @@
   <footer class="foot">
     <p class="foot-brand">Wildlife Bar &amp; Campground</p>
     <p>N4597 Willow Ln, Birnamwood, WI 54414 &middot; <a href="tel:+17154493617">(715) 449-3617</a></p>
-    <p class="fine">Concept design, not the official website of Wildlife Bar &amp; Campground. Facts from public listings (Google, Travel Wisconsin). Prices, hours, menu and events are placeholders. Photos: free stock from Pexels (Pexels license), not of the actual property.</p>
+    <p class="fine">Concept design, not the official website of Wildlife Bar &amp; Campground. Facts from public listings (Google, Travel Wisconsin). Prices, hours, menu and the lineup are placeholders. Jackpine Jamboree details come from jackpinejamboree.com. Photos: free stock from Pexels (Pexels license), not of the actual property.</p>
   </footer>
 
   <div class="call-bar">
@@ -269,6 +309,7 @@
     <a href="https://www.google.com/maps/search/?api=1&amp;query=N4597+Willow+Ln+Birnamwood+WI+54414" target="_blank" rel="noopener">Directions</a>
   </div>
 
+  <script src="jamboree.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
