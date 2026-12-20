@@ -295,3 +295,19 @@ function start(D) {
   }
   paintNote();
 }
+
+/* Phone and tablet menu: works even if content.json fails to load */
+(function () {
+  var hdr = document.getElementById("top"), btn = document.getElementById("menuBtn");
+  if (!hdr || !btn) return;
+  function setMenu(open) {
+    hdr.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+  }
+  btn.addEventListener("click", function () { setMenu(!hdr.classList.contains("menu-open")); });
+  hdr.querySelectorAll(".nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && hdr.classList.contains("menu-open")) { setMenu(false); btn.focus(); } });
+  document.addEventListener("click", function (e) { if (!hdr.contains(e.target)) setMenu(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 980) setMenu(false); });
+})();
