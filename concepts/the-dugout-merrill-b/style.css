@@ -71,7 +71,30 @@ h3 { font-family: var(--caps); font-weight: 600; letter-spacing: .03em; }
 .nav a { text-decoration: none; padding: .4rem 0; border-bottom: 2px solid transparent; }
 .nav a:hover { border-color: var(--gold); }
 .top-call { min-height: 42px; padding: .45rem 1rem; font-size: .95rem; }
-@media (max-width: 900px) { .nav { display: none; } .hide-sm { display: none; } }
+.nav-toggle { display: none; }
+@media (max-width: 900px) {
+  .hide-sm { display: none; }
+  .top { flex-wrap: wrap; gap: .7rem; }
+  .nav-toggle { display: grid; place-items: center; order: 3; width: 46px; height: 44px; padding: 0; background: transparent; border: 2px solid rgba(244,234,213,.45); border-radius: 6px; color: var(--cream); cursor: pointer; }
+  .nav-bars, .nav-bars::before, .nav-bars::after { display: block; width: 22px; height: 2.5px; background: currentColor; border-radius: 2px; position: relative; transition: transform .2s, background .2s; }
+  .nav-bars::before, .nav-bars::after { content: ""; position: absolute; left: 0; }
+  .nav-bars::before { top: -7px; } .nav-bars::after { top: 7px; }
+  .nav-toggle[aria-expanded="true"] .nav-bars { background: transparent; }
+  .nav-toggle[aria-expanded="true"] .nav-bars::before { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-bars::after { transform: translateY(-7px) rotate(-45deg); }
+  .nav { display: none; order: 4; flex-basis: 100%; flex-direction: column; gap: 0; font-size: 1.1rem; padding: .3rem 0 .4rem; }
+  .nav.is-open { display: flex; }
+  .nav a { display: flex; align-items: center; min-height: 48px; padding: 0 .2rem; border-bottom: 1px solid rgba(244,234,213,.15); }
+  .nav a:last-child { border-bottom: 0; }
+}
+@media (max-width: 370px) {
+  .top { gap: .5rem; padding-left: 3%; padding-right: 3%; }
+  .brand { gap: .4rem; }
+  .brand-text { font-size: 1.2rem; }
+  .brand-the { font-size: .7rem; letter-spacing: .14em; }
+  .top-call { padding: .45rem .8rem; }
+  .nav-toggle { width: 44px; }
+}
 
 /* Hero */
 .hero { background: var(--navy); color: var(--cream); padding: 3.5rem 0 0; position: relative; overflow: hidden;
