@@ -97,4 +97,20 @@
     }, { threshold: 0.15 });
     targets.forEach(function (t) { t.classList.add("reveal"); io.observe(t); });
   }
+
+  // ----- Phone menu -----
+  var header = document.querySelector(".top");
+  var menuBtn = document.getElementById("menu-btn");
+  function setMenu(open) {
+    header.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener("click", function () { setMenu(!header.classList.contains("menu-open")); });
+    header.querySelectorAll(".links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+    document.addEventListener("click", function (e) { if (!header.contains(e.target)) setMenu(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 960) setMenu(false); });
+  }
 })();
