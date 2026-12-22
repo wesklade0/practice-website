@@ -1,0 +1,22 @@
+.display{font-size:clamp(3rem,14vw,7.4rem);line-height:1;letter-spacing:-.02em;text-transform:none;max-width:8ch}
+h2{letter-spacing:-.01em;line-height:1.12}
+.bloom-sec{background:#4c5be0;background:linear-gradient(160deg,#2532b8,#3a49d6);color:#fff;overflow:hidden}
+.bloom-sec h2,.bloom-sec h3{color:#fff}
+.bloom-sec .section-note{color:#e6eaff}
+.bloom-grid{display:grid;gap:1.5rem}
+.bl-months{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;margin:1.25rem 0}
+.bl-months button{min-height:48px;padding:0;border:2px solid transparent;border-radius:14px;background:#1a2590;color:#fff;font:700 1rem var(--body);cursor:pointer;min-width:0}
+.bl-months .now{border-color:#ffe14d}
+.bl-months [aria-pressed=true]{background:#ffe14d;color:#1d1a00}
+.bl-months button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bl-say{min-height:9rem}
+.bl-say h3{font:400 clamp(1.7rem,7vw,2.7rem)/1.15 var(--display);color:#ffe14d;margin:0 0 .5rem}
+.bl-say p{margin:0;font-size:1.15rem}
+.vine{display:block;width:100%;max-width:560px;margin:auto;height:auto}
+.vine .open,.vine .bud{transition:transform .8s cubic-bezier(.2,.9,.3,1.1),opacity .3s}
+@media (min-width:900px){.bloom-grid{grid-template-columns:1fr 1fr;gap:4rem;align-items:center}}
+@media (prefers-reduced-motion:reduce){.vine .open,.vine .bud{transition:none}}
+/* photo sits beside the name on wide screens and above it on phones */
+.hero{background:#141c7a}
+@media (max-width:899px){.hero-media{bottom:auto;height:60%}.hero-img{object-position:52% 50%}.hero-copy{padding-top:15.5rem}.hero::before{background:linear-gradient(to top,#141c7a 36%,transparent 72%)}}
+@media (min-width:900px){.hero-media{left:44%}.hero::before{background:linear-gradient(90deg,#141c7a 44%,transparent 62%)}}

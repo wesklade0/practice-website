@@ -1,0 +1,27 @@
+.display{font-size:clamp(3.3rem,min(15.5vw,8vw + 1.8rem),5.9rem);line-height:.98;letter-spacing:-.01em;text-transform:none;max-width:7ch}
+h2{line-height:1.12}
+.check-sec{background:#6bd67a;color:#06210c}
+.check-sec h2{color:#06210c}
+.check-sec .section-note{color:#06210c}
+.check-grid{display:grid;gap:2rem}
+.gc-food{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.25rem}
+.gc-food button{min-height:48px;padding:.5rem .95rem;border:2px solid #06210c;border-radius:4px;background:transparent;color:#06210c;font:600 1.05rem var(--body);cursor:pointer}
+.gc-food [aria-pressed=true]{background:#101a13;color:#fff}
+.gc-food button:focus-visible,.gc-bell:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.gcheck{background:#eefbea;padding:1.4rem 1.25rem 1.5rem;max-width:460px;width:100%;margin-inline:auto;transform:rotate(-1.2deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97% 100%,94% calc(100% - 10px),91% 100%,88% calc(100% - 10px),85% 100%,82% calc(100% - 10px),79% 100%,76% calc(100% - 10px),73% 100%,70% calc(100% - 10px),67% 100%,64% calc(100% - 10px),61% 100%,58% calc(100% - 10px),55% 100%,52% calc(100% - 10px),49% 100%,46% calc(100% - 10px),43% 100%,40% calc(100% - 10px),37% 100%,34% calc(100% - 10px),31% 100%,28% calc(100% - 10px),25% 100%,22% calc(100% - 10px),19% 100%,16% calc(100% - 10px),13% 100%,10% calc(100% - 10px),7% 100%,4% calc(100% - 10px),0 100%)}
+.gc-head{font:400 1.9rem/1 var(--display);color:#1d6b31;margin:0 0 .75rem;padding-bottom:.75rem;border-bottom:4px double #1d6b31}
+.gcheck ol{list-style:none;margin:0;padding:0}
+.gcheck li{min-height:3.7rem;border-bottom:1px solid #7fc48b;display:grid;align-content:center;line-height:1.25}
+.gcheck li b{font-size:1.15rem}
+.gcheck li span{font-size:1rem;color:#2c5237}
+.gc-foot{min-height:3.2rem;margin:.9rem 0 .4rem;font-weight:600}
+.gc-bell{display:inline-flex;align-items:center;gap:.7rem;background:#101a13;color:#fff;border:0;border-radius:4px;font:700 1.1rem var(--body);padding:.6rem 1.1rem;min-height:52px;cursor:pointer;margin-bottom:.5rem}
+.gc-bell svg{width:40px;fill:#6bd67a;transform-origin:50% 100%}
+.ding svg{animation:ding .12s 6 alternate}
+@keyframes ding{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media (min-width:900px){.check-grid{grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}}
+@media (prefers-reduced-motion:reduce){.ding svg{animation:none}}
+/* photo sits beside the name on wide screens and above it on phones */
+.hero{background:#0b120d}
+@media (max-width:899px){.hero-media{bottom:auto;height:56%}.hero-img{object-position:45% 50%}.hero-copy{padding-top:18rem}.hero::before{background:linear-gradient(to top,#0b120d 34%,transparent 66%)}}
+@media (min-width:900px){.hero-media{left:38%}.hero::before{background:linear-gradient(90deg,#0b120d 38%,transparent 62%)}}

@@ -1,0 +1,234 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "These are the hours listed online today. Kitchen hours can go right here too.",
+  "closures": [],
+  "menu_note": "A sample from what guests mention most. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Homemade pizza",
+      "items": [
+        {
+          "name": "Pepperoni",
+          "price": "",
+          "description": "",
+          "tag": "Guest favorite",
+          "photo": "/images/clients/kluck-pizza.jpg"
+        },
+        {
+          "name": "Build your own",
+          "price": "",
+          "description": "Tell us what goes on it.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Burgers and sandwiches",
+      "items": [
+        {
+          "name": "Cheeseburger",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/kluck-burger.jpg"
+        },
+        {
+          "name": "Steak sandwich",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Baskets",
+      "items": [
+        {
+          "name": "Cheese curds",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/kluck-curds.jpg"
+        }
+      ]
+    },
+    {
+      "category": "On tap",
+      "items": [
+        {
+          "name": "New Glarus",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Leinenkugel's",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [
+    {
+      "title": "Rural Riders Christmas party",
+      "date": "2027-02-06",
+      "time": "7 PM",
+      "text": "The club is buying pizzas and one round of drinks."
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/images/clients/kluck-bar.jpg",
+      "caption": "Old wood and a full back bar"
+    },
+    {
+      "image": "/images/clients/kluck-deer.jpg",
+      "caption": "The neighbors"
+    }
+  ],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Great food, good prices and service is always excellent.",
+      "name": "A guest",
+      "source": "Google"
+    },
+    {
+      "quote": "First time here. It has a great vibe!",
+      "name": "A guest",
+      "source": "Menu Pick"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I ride here on the trail?",
+      "a": "Yes. We are right on the Mountain-Bay State Trail."
+    },
+    {
+      "q": "Do you take reservations?",
+      "a": "No, just come on in."
+    },
+    {
+      "q": "Can I get a pizza to go?",
+      "a": "Yes. Call ahead and it will be ready."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "BarOrPub",
+    "name": "Kluck's Callon Saloon",
+    "kind": "Historic saloon",
+    "town": "Ringle",
+    "state": "WI",
+    "tagline": "Homemade pizza and cold taps in an old northwoods saloon.",
+    "intro": "A live-edge bar, a wall full of critters and regulars the bartenders know by name. The Mountain-Bay Trail runs right by, so come as you are.",
+    "founded": "",
+    "price_range": "$$",
+    "cuisine": "Pizza, burgers, steak sandwiches",
+    "hero_image": "/images/clients/kluck-hero.jpg",
+    "hero_alt": "A whole pepperoni pizza on a dark table",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 359-4829",
+    "text_ok": false,
+    "email": "",
+    "street": "6404 County Rd J",
+    "city_state_zip": "Ringle, WI 54471",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/p/Klucks-Callon-Saloon-100063829741804/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#231412",
+    "paper": "#f4f6f2",
+    "brand": "#6b1616",
+    "accent": "#f2bd45",
+    "accent_ink": "#2a1900",
+    "second": "#1f4a35",
+    "display_font": "Ultra",
+    "display_weight": "400",
+    "body_font": "Archivo",
+    "radius": "3px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "3 PM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": ""
+    }
+  ],
+  "gallery_title": "Out this way",
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "klucks-callon-saloon/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "klucks-callon-saloon/section.html",
+        "nav": "Meet the wall"
+      }
+    ]
+  }
+}

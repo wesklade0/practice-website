@@ -1,0 +1,231 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Google and Facebook disagree about Wednesday, Thursday and Sunday, so this is our best guess. Please confirm.",
+  "closures": [],
+  "menu_note": "A sample of what you serve. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Pizza",
+      "items": [
+        {
+          "name": "Build your own",
+          "price": "",
+          "description": "Thin or thick crust, all night long.",
+          "tag": "All night",
+          "photo": "/images/clients/marathon-pizza.jpg"
+        },
+        {
+          "name": "Hawaiian",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Friday fish fry",
+      "items": [
+        {
+          "name": "Fish and chips",
+          "price": "",
+          "description": "Fridays, 11 AM to 9 PM.",
+          "tag": "Friday",
+          "photo": "/images/clients/marathon-fish.jpg"
+        }
+      ]
+    },
+    {
+      "category": "From the grill",
+      "items": [
+        {
+          "name": "Bacon cheeseburger",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/marathon-burger.jpg"
+        },
+        {
+          "name": "Pizza burger",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Crispy chicken bacon wrap",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Appetizers",
+      "items": [
+        {
+          "name": "Cheese curds",
+          "price": "",
+          "description": "",
+          "tag": "All night",
+          "photo": "/images/clients/marathon-curds.jpg"
+        },
+        {
+          "name": "Brewpub fries",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Tater tots",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "The patrons were friendly, the bartender was great and the food was amazing!",
+      "name": "A guest",
+      "source": "Google"
+    },
+    {
+      "quote": "Best bar in town, very fun place, workers are fun, and great bar food!",
+      "name": "A guest",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How late can I get food?",
+      "a": "The grill runs 11 AM to 9 PM, Tuesday through Sunday. Pizza and appetizers go all night."
+    },
+    {
+      "q": "Can we have a party here?",
+      "a": "Yes. There is a private dining room, and we cater. Call and tell us the date."
+    },
+    {
+      "q": "Can I bring my dog?",
+      "a": "Dogs are welcome in the outdoor seating."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "BarOrPub",
+    "name": "Home Bar & Grill",
+    "kind": "Bar and grill",
+    "town": "Marathon City",
+    "state": "WI",
+    "tagline": "Pizza all night, fish on Friday, and a spot saved for you on Main Street.",
+    "intro": "Good food and drinks for friends and family in the community. Come for a pizza, stay for darts, and bring a dish to pass when the Packers play.",
+    "founded": "",
+    "price_range": "$$",
+    "cuisine": "Pizza, burgers, fish fry",
+    "hero_image": "/images/clients/marathon-hero.jpg",
+    "hero_alt": "A pepperoni pizza fresh from the oven in a dark bar",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 443-0221",
+    "text_ok": false,
+    "email": "homebargrill@yahoo.com",
+    "street": "311 Main St",
+    "city_state_zip": "Marathon City, WI 54448",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/HomeBarGrill21",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#161c2c",
+    "paper": "#f6f8fc",
+    "brand": "#16213f",
+    "accent": "#ffcf5c",
+    "accent_ink": "#261a00",
+    "second": "#a3301c",
+    "display_font": "Zilla Slab",
+    "display_weight": "700",
+    "body_font": "Figtree",
+    "radius": "5px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "3:30 PM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "3:30 PM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": "Fish fry, 11 to 9"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "9 PM",
+      "note": "Open an hour before Packers kickoff"
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "home-bar-grill/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "home-bar-grill/section.html",
+        "nav": "Look around"
+      }
+    ]
+  }
+}

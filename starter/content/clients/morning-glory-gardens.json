@@ -1,0 +1,269 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Hours while we are open for the season.",
+  "closures": [
+    {
+      "from": "2026-12-01",
+      "to": "2027-04-19",
+      "note": "Closed for the winter (sample dates)"
+    }
+  ],
+  "menu_note": "From your Facebook page. Prices, varieties and what is on sale can all go here.",
+  "menu": [
+    {
+      "category": "For the porch",
+      "items": [
+        {
+          "name": "Hanging baskets",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/glory-purple.jpg"
+        },
+        {
+          "name": "Planters",
+          "price": "",
+          "description": "Ready to set by the door.",
+          "tag": "",
+          "photo": "/images/clients/glory-yellow.jpg"
+        }
+      ]
+    },
+    {
+      "category": "For the garden",
+      "items": [
+        {
+          "name": "Annuals",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/glory-red.jpg"
+        },
+        {
+          "name": "Perennials",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Vegetable plants",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Seed potatoes",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "For the yard",
+      "items": [
+        {
+          "name": "Shade trees",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Fruit trees",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Shrubs",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "And the rest",
+      "items": [
+        {
+          "name": "Fall mums",
+          "price": "",
+          "description": "",
+          "tag": "Fall",
+          "photo": ""
+        },
+        {
+          "name": "Soil",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Metal garden art",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [
+    {
+      "image": "/images/clients/glory-baskets.jpg",
+      "caption": "Baskets overhead"
+    },
+    {
+      "image": "/images/clients/glory-house.jpg",
+      "caption": "Come see what is growing"
+    }
+  ],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Love shopping here, large variety, cute planters and friendly service.",
+      "name": "A shopper",
+      "source": "Google"
+    },
+    {
+      "quote": "Great selection, healthy plants, good prices.",
+      "name": "A shopper",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "When do you open in spring?",
+      "a": "It depends on the weather. The date goes on this page as soon as it is set."
+    },
+    {
+      "q": "Do you have fall mums?",
+      "a": "Yes, we open back up in fall when the mums are ready."
+    },
+    {
+      "q": "Do you run end-of-season sales?",
+      "a": "Yes. They go fast, so check here or our Facebook page in July."
+    }
+  ],
+  "menu_title": "Our plants",
+  "business": {
+    "type": "restaurant",
+    "schema_type": "GardenStore",
+    "name": "Morning Glory Gardens",
+    "kind": "Garden center",
+    "town": "Athens",
+    "state": "WI",
+    "tagline": "Flowers, vegetables, trees and shrubs, grown by our family on Highway 97.",
+    "intro": "We grow a lot of what we sell, so it is already used to Wisconsin. Walk the rows, fill a wagon, and ask us anything.",
+    "founded": "",
+    "price_range": "$$",
+    "cuisine": "",
+    "hero_image": "/images/clients/glory-hero.jpg",
+    "hero_alt": "A deep blue morning glory in full bloom",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 257-9306",
+    "text_ok": false,
+    "email": "Mggardensinc@yahoo.com",
+    "street": "244615 State Highway 97",
+    "city_state_zip": "Athens, WI 54411",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/mggathenswi/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#11164a",
+    "paper": "#f5f8ff",
+    "brand": "#2532b8",
+    "accent": "#ffe14d",
+    "accent_ink": "#1d1a00",
+    "second": "#1c6338",
+    "display_font": "Chonburi",
+    "display_weight": "400",
+    "body_font": "Mulish",
+    "radius": "22px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    }
+  ],
+  "gallery_title": "In the greenhouse",
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "morning-glory-gardens/extra.css",
+    "sections": [
+      {
+        "after": "hero",
+        "file": "morning-glory-gardens/section.html",
+        "nav": "When we bloom"
+      }
+    ]
+  }
+}

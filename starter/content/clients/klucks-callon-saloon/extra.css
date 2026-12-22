@@ -1,0 +1,23 @@
+.display{font-size:clamp(2.7rem,12.2vw,6.6rem);line-height:1;letter-spacing:-.02em;text-transform:none;max-width:8ch}
+h2{line-height:1.12}
+.brand{font-size:1.05rem}
+.wall-sec{padding-bottom:0;background:#f4f6f2}
+.logs{margin-top:1.5rem;padding:2rem 0 1.5rem;background:repeating-linear-gradient(#7c1d1b 0,#8f2622 10px,#6b1616 62px,#450c0c 70px,#450c0c 74px)}
+.wl-say{position:relative;background:#fff;color:#231412;font:700 clamp(1.2rem,4.8vw,1.7rem)/1.35 var(--body);padding:1.1rem 1.25rem;border-radius:14px;min-height:8.3rem;margin:0 0 2.2rem;max-width:none;display:grid;align-items:center}
+.wl-say::after{content:"";position:absolute;bottom:-20px;left:calc((var(--at,0) - 2*round(down,var(--at,0)/2,1))*50% + 25% - 14px);border:14px solid transparent;border-top:20px solid #fff;border-bottom:0}
+.mounts{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 1rem}
+.mounts button{background:none;border:0;padding:0;cursor:pointer;display:grid;align-content:end;justify-items:center;gap:.4rem;min-width:0}
+.mounts svg{width:100%;max-height:230px;overflow:visible}
+.mounts span{background:#f2bd45;color:#2a1900;font:700 1rem var(--body);padding:.3rem .9rem;border-radius:3px}
+.mounts .on span{background:#fff}
+.mounts button:focus-visible{outline:4px solid #f2bd45;outline-offset:6px}
+.plq{fill:#3a1c10;stroke:#26110a;stroke-width:4}
+.jaw{transform-box:fill-box;transform-origin:50% 0}
+.talk .jaw{animation:yap .22s 7 alternate}
+@keyframes yap{to{transform:translateY(6px) scaleY(1.35)}}
+@media (min-width:900px){.mounts{grid-template-columns:1fr 1fr 1.35fr 1fr;gap:2.5rem;align-items:end}.wl-say{min-height:6rem}.wl-say::after{left:calc(var(--at,0)*25% + 12.5% - 14px)}.logs{padding:2.5rem 0}}
+@media (prefers-reduced-motion:reduce){.talk .jaw{animation:none}}
+/* photo sits beside the name on wide screens and above it on phones */
+.hero{background:#0c0a09}
+@media (max-width:899px){.hero-media{bottom:auto;height:56%}.hero-img{object-position:42% 50%}.hero-copy{padding-top:19rem}.hero::before{background:linear-gradient(to top,#0c0a09 34%,transparent 60%)}}
+@media (min-width:900px){.hero-media{left:38%}.hero-img{object-position:40% 50%}.hero::before{background:linear-gradient(90deg,#0c0a09 38%,transparent 60%)}}

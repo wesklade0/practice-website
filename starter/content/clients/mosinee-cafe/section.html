@@ -1,0 +1,29 @@
+<section class="check-sec" id="lingo">
+  <div class="wrap check-grid">
+    <div>
+      <h2>Order it like they did in 1945</h2>
+      <p class="section-note">Tap what sounds good. The ticket shows how an old-time diner would have hollered it to the cook.</p>
+      <div class="gc-food" id="gc-food" role="group" aria-label="Pick your order"></div>
+    </div>
+    <div class="gcheck" aria-live="polite">
+      <p class="gc-head">Guest check</p>
+      <ol id="gc-lines"></ol>
+      <p class="gc-foot" id="gc-foot"></p>
+      <button class="gc-bell" type="button" id="gc-bell"><svg viewBox="0 0 80 50" aria-hidden="true"><circle cx="40" cy="7" r="5"/><path d="M12 38Q14 12 40 12T68 38Z"/><path d="M6 41H74V48H6Z"/></svg><span>Order up</span></button>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var F=[['Poached eggs on toast','Adam and Eve on a raft'],['Scrambled eggs','Wreck two'],['Pancakes','A stack'],['Toast and butter','Dough well done with cow to cover'],['Burger with everything','Drag one through the garden'],['Grilled ham and cheese','Jack Benny'],['Chili','Bowl of red'],['Fries','Frog sticks'],['Apple pie','Eve with a lid on'],['Root beer float','Black cow'],['Black coffee','Cup of mud'],['A glass of water','Dog soup']];
+    var $=function(i){return document.getElementById(i);},picked=[0,10];
+    var b=F.map(function(f,i){var e=document.createElement('button');e.type='button';e.textContent=f[0];e.addEventListener('click',function(){var k=picked.indexOf(i);if(k>-1)picked.splice(k,1);else{if(picked.length>5)picked.shift();picked.push(i);}draw();});$('gc-food').appendChild(e);return e;});
+    function draw(){
+      b.forEach(function(e,i){e.setAttribute('aria-pressed',picked.indexOf(i)>-1);});
+      $('gc-lines').innerHTML='';for(var n=0;n<6;n++){var li=document.createElement('li');if(picked[n]!==undefined){li.innerHTML='<b></b><span></span>';li.firstChild.textContent=F[picked[n]][1];li.lastChild.textContent=F[picked[n]][0];}else li.setAttribute('aria-hidden','true');$('gc-lines').appendChild(li);}
+      $('gc-foot').textContent=picked.length?'You can also just say it the normal way.':'Nothing yet. Coffee, at least?';
+    }
+    $('gc-bell').addEventListener('click',function(){var g=this;g.classList.remove('ding');void g.offsetWidth;g.classList.add('ding');$('gc-foot').textContent=picked.length?'Ding! Order up. See you at 313 Main Street.':'The cook is waiting on you.';});
+    draw();
+  })();
+  </script>
+</section>

@@ -39,7 +39,8 @@ const digits = (s) => String(s || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/
 const telHref = c.phone ? `tel:+1${digits(c.phone)}` : "";
 const smsHref = c.phone ? `sms:+1${digits(c.phone)}` : "";
 const address = [c.street, c.city_state_zip].filter(Boolean).join(", ");
-const mapHref = c.map_link || (address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name + " " + address)}` : "");
+// "no_map": home businesses that send the pickup spot by message
+const mapHref = c.no_map ? "" : c.map_link || (address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name + " " + address)}` : "");
 const where = [b.town, b.state].filter(Boolean).join(", ");
 const today = new Date().toISOString().slice(0, 10);
 const notExpired = (until) => !until || String(until) >= today;
@@ -183,7 +184,7 @@ function hero() {
   const primary = primaryAction();
   const second = isTrades
     ? (telHref ? `<a class="btn ghost" href="${telHref}">Call ${esc(c.phone)}</a>` : "")
-    : (has(site.menu) ? `<a class="btn ghost" href="#menu">See the menu</a>` : "");
+    : (has(site.menu) ? `<a class="btn ghost" href="#menu">${site.menu_title ? esc(site.menu_title) : "See the menu"}</a>` : "");
   return `<header class="hero" id="top">
   <div class="hero-media">${img(b.hero_image, b.hero_alt, { eager: true, cls: "hero-img" })}</div>
   <div class="hero-copy wrap">
@@ -220,6 +221,8 @@ function intro() {
   return `<section class="intro wrap"><p class="lead">${esc(b.intro)}</p>${facts ? `<ul class="facts">${facts}</ul>` : ""}</section>`;
 }
 
+// "menu_title" lets a shop that sells plants or parts rename the menu ("What we grow").
+const menuTitle = site.menu_title || "Menu";
 function menu() {
   if (!has(site.menu)) return "";
   const chips = site.menu.map((g, i) => `<a href="#m${i}">${esc(g.category)}</a>`).join("");
@@ -232,7 +235,7 @@ function menu() {
       </div>`).join("")}
     </div>`).join("");
   return `<section class="menu" id="menu"><div class="wrap">
-    <h2>Menu</h2>
+    <h2>${esc(menuTitle)}</h2>
     ${site.menu_note ? `<p class="section-note">${esc(site.menu_note)}</p>` : ""}
     <nav class="chips" aria-label="Menu sections">${chips}</nav>
     <div class="menu-cols">${groups}</div>
@@ -335,7 +338,7 @@ function actionBar() {
   const items = [
     telHref && `<a href="${telHref}">Call</a>`,
     mapHref && `<a href="${esc(mapHref)}">Directions</a>`,
-    isTrades ? `<a href="#quote" class="hot">Free quote</a>` : (c.order_link ? `<a href="${esc(c.order_link)}" class="hot">Order</a>` : (has(site.menu) ? `<a href="#menu" class="hot">Menu</a>` : "")),
+    isTrades ? `<a href="#quote" class="hot">Free quote</a>` : (c.order_link ? `<a href="${esc(c.order_link)}" class="hot">Order</a>` : (has(site.menu) ? `<a href="#menu" class="hot">${esc(menuTitle)}</a>` : "")),
   ].filter(Boolean);
   return items.length ? `<nav class="action-bar" aria-label="Quick actions">${items.join("")}</nav>` : "";
 }
@@ -407,7 +410,7 @@ async function main() {
   }).join("\n");
   const parts = [
     ["hero", "", hero], ["intro", "", intro],
-    ["menu", "Menu", menu], ["services", "Services", services], ["work", "Our work", projects],
+    ["menu", menuTitle, menu], ["services", "Services", services], ["work", "Our work", projects],
     ["process", "", processSteps], ["events", "Events", events], ["photos", "Photos", gallery],
     ["reviews", "Reviews", reviews], ["quote", "", quote], ["faq", "", faq],
     ["visit", isTrades ? "Contact" : "Hours & directions", visit],

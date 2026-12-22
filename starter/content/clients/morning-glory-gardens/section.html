@@ -1,0 +1,37 @@
+<section class="bloom-sec" id="bloom">
+  <div class="wrap bloom-grid">
+    <div>
+      <h2>Are we open yet?</h2>
+      <p class="section-note">Morning glories know when to open. Pick a month and see. These are sample dates, and you could change them from your phone.</p>
+      <div class="bl-months" id="bl-months" role="group" aria-label="Month"></div>
+      <div class="bl-say" aria-live="polite"><h3 id="bl-state"></h3><p id="bl-text"></p></div>
+    </div>
+    <svg class="vine" id="bl-vine" viewBox="0 0 520 520" role="img" aria-label="A morning glory vine whose flowers open and close with the season">
+      <g stroke="#fff" stroke-width="12" stroke-linecap="round"><path d="M70 510V30M200 510V30M330 510V30M460 510V30M30 110H490M30 270H490M30 430H490"/></g>
+      <path d="M130 520C60 430 240 400 180 320S330 250 300 170S420 110 390 30M250 520C330 450 430 440 400 340S470 230 440 180M160 350C90 320 60 240 120 180S130 80 100 40" fill="none" stroke="#2f7d46" stroke-width="8" stroke-linecap="round"/>
+      <g id="bl-leaves"></g><g id="bl-flowers"></g>
+    </svg>
+  </div>
+  <script>
+  (function(){
+    var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var F=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var D={0:[0,'Closed for the winter','The greenhouses are quiet. A good month to draw up the garden.'],1:[.08,'Closed, but growing','Seeds are started. Spring is closer than it looks.'],2:[.2,'Closed, but growing','The benches are filling up. Watch here for the opening day.'],3:[.55,'Opening soon','Trees, shrubs and seed potatoes first, then everything else.'],4:[1,'Open Monday to Saturday','Hanging baskets, annuals and vegetable plants. Come early for Mother\'s Day.'],5:[1,'Open Monday to Saturday','Perennials, planters and plenty of color. Still time to plant.'],6:[.8,'Open for the big clearance','The end-of-season sale. When it is gone, we close for the summer.'],7:[.25,'Closed for the summer','The mums are out back, getting ready for fall.'],8:[1,'Open for fall','Mums are blooming. Bring the truck.'],9:[.6,'Open while the mums last','Last call for fall color.'],10:[.1,'Closed for the season','Thank you for a good year. See you in spring.'],11:[0,'Closed for the winter','Every flower is asleep. So are we, a little.']};
+    var P=[[118,176,62],[296,176,72],[404,96,56],[186,318,76],[398,338,70],[232,452,58],[438,212,46]],NS='http://www.w3.org/2000/svg';
+    var $=function(i){return document.getElementById(i);};
+    $('bl-leaves').innerHTML=[[86,92,-30],[210,392,20],[330,238,40],[352,452,-10],[140,262,-60],[448,398,30],[352,60,15],[90,400,0]].map(function(l){return '<path transform="translate('+l[0]+' '+l[1]+') rotate('+l[2]+')" d="M0 34C-46 14-40-28-14-26Q-4-26 0-14Q4-26 14-26C40-28 46 14 0 34Z" fill="#3c9a58"/>';}).join('');
+    var pts=[],a;for(a=0;a<60;a++){var r=94-7*Math.pow(Math.abs(Math.cos(a*Math.PI/12)),6),t=a*Math.PI/30;pts.push((r*Math.sin(t)).toFixed(1)+' '+(-r*Math.cos(t)).toFixed(1));}
+    var lobe='<path d="M'+pts.join('L')+'Z"/>';
+    var star='';for(a=0;a<5;a++)star+='<path transform="rotate('+(a*72+36)+')" d="M-13 0Q-9-50 0-86Q9-50 13 0Z"/>';
+    $('bl-flowers').innerHTML=P.map(function(p){return '<g transform="translate('+p[0]+' '+p[1]+') scale('+p[2]/100+')"><g class="bud"><path d="M-13 50Q-22-10 0-62Q22-10 13 50Q0 60-13 50Z" fill="#2532b8"/><path d="M-12 34Q8 14 10-14M-14 10Q2-8 4-34" stroke="#aeb8ff" stroke-width="5" fill="none"/><path d="M-16 40Q0 74 16 40L10 60H-10Z" fill="#2f7d46"/></g><g class="open"><g fill="#fff" stroke="#b9c4ff" stroke-width="3">'+lobe+'</g><circle r="44" fill="#e3e8ff"/><g fill="#c3cdff">'+star+'</g><circle r="24" fill="#ffe14d"/><circle r="9" fill="#e0a800"/></g></g>';}).join('');
+    var fl=[].slice.call(document.querySelectorAll('#bl-flowers>g')),box=$('bl-months'),now=new Date().getMonth();
+    var b=M.map(function(m,i){var e=document.createElement('button');e.type='button';e.textContent=m;e.setAttribute('aria-label',F[i]);if(i===now)e.className='now';e.addEventListener('click',function(){set(i);});box.appendChild(e);return e;});
+    function set(i){
+      b.forEach(function(e,j){e.setAttribute('aria-pressed',i===j);});var o=D[i][0];
+      fl.forEach(function(g,k){var v=o>=1?1:Math.max(0,Math.min(1,o*1.6-k*.12));g.lastChild.style.transform='scale('+(v?.25+v*.75:0)+') rotate('+(1-v)*-70+'deg)';g.firstChild.style.opacity=v>.15?0:1;});
+      $('bl-state').textContent=D[i][1];$('bl-text').textContent=D[i][2];
+    }
+    set(now);
+  })();
+  </script>
+</section>

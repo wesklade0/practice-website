@@ -1,0 +1,29 @@
+.display{font-size:clamp(4rem,19vw,8.2rem);line-height:.84;letter-spacing:-.03em;text-transform:none;max-width:7ch}
+h2{letter-spacing:-.02em}
+.house-sec{background:linear-gradient(#0c1329,#25366a 88%,#dfe7f7 88%);color:#fff;overflow:hidden}
+.house-sec h2,.house-sec h3{color:#fff}
+.house-sec .section-note{color:#d5def5}
+.house-grid{display:grid;gap:1.5rem}
+.hs-say{min-height:11.5rem}
+.hs-say h3{font:700 clamp(2.2rem,9vw,3.6rem)/1 var(--display);color:#ffcf5c;margin:.5rem 0 .6rem}
+.hs-say p{margin:0 0 .5rem;font-size:1.15rem;max-width:32ch}
+#hs-when{font-weight:700}
+.house{max-width:620px;width:100%;margin-inline:auto}
+.hs-roof{display:block;width:108%;margin-left:-4%}
+.hs-roof text{font-family:var(--display);font-weight:700;letter-spacing:.1em}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;padding:8px}
+.rooms button{border:0;border-radius:0;padding:0;cursor:pointer;background:#27345c;color:#fff;font:700 1rem var(--body);display:block;min-width:0;transition:background .25s}
+.rooms svg{display:block;width:100%;height:auto}
+.rooms span{display:block;padding:.45rem .25rem;background:#16213f}
+.d1{fill:#141d38}.d2{fill:#1c284b}.d3{fill:#3c4c7d;stroke:none}.ln{fill:none;stroke:#141d38;stroke-width:4;stroke-linecap:round}
+.rooms [aria-pressed=true]{background:#ffd873}
+.rooms [aria-pressed=true] .d1{fill:#8c3a1c}.rooms [aria-pressed=true] .d2{fill:#c96a2e}.rooms [aria-pressed=true] .d3{fill:#fffbe9}.rooms [aria-pressed=true] .ln{stroke:#5b2512}
+.rooms [aria-pressed=true] span{background:#ffcf5c;color:#261a00}
+.rooms button:focus-visible{outline:4px solid #a3301c;outline-offset:2px;z-index:1}
+.hs-step{height:18px;background:#9fb0d6;margin-inline:-3%}
+@media (min-width:900px){.house-grid{grid-template-columns:1fr 1.25fr;gap:4rem;align-items:center}.rooms{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.rooms button{transition:none}}
+/* photo sits beside the name on wide screens and above it on phones */
+.hero{background:#0a0b10}
+@media (max-width:899px){.hero-media{bottom:auto;height:62%}.hero-img{object-position:50% 60%}.hero-copy{padding-top:16rem}.hero::before{background:linear-gradient(to top,#0a0b10 40%,transparent 88%)}}
+@media (min-width:900px){.hero-media{left:42%}.hero-img{object-position:50% 70%}.hero::before{background:linear-gradient(90deg,#0a0b10 42%,transparent 76%)}}

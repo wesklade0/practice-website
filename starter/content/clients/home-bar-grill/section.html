@@ -1,0 +1,29 @@
+<section class="house-sec" id="house">
+  <div class="wrap house-grid">
+    <div class="hs-text">
+      <h2>Come on in and look around</h2>
+      <p class="section-note">Tap a room to turn the light on.</p>
+      <div class="hs-say" aria-live="polite"><h3 id="hs-name"></h3><p id="hs-line"></p><p id="hs-when"></p></div>
+    </div>
+    <div class="house">
+      <svg class="hs-roof" viewBox="0 0 600 150" aria-hidden="true"><path d="M440 30h44v80h-44Z" fill="#7d2616"/><path d="M432 22h60v14h-60Z" fill="#fff"/><path d="M300 8L596 132V150H4V132Z" fill="#a3301c"/><path d="M300 34L520 126H80Z" fill="#f6f8fc"/><text x="300" y="112" text-anchor="middle" font-size="46" fill="#16213f">HOME</text></svg>
+      <div class="rooms" id="hs-rooms">
+        <button type="button"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 60h70v60H20ZM110 78h70v42h-70Z" class="d1"/><circle cx="38" cy="72" r="5" class="d3"/><circle cx="55" cy="72" r="5" class="d3"/><circle cx="72" cy="72" r="5" class="d3"/><path d="M30 86h50v24H30Z" class="d2"/><path d="M32 56h34v-10H32ZM66 48h22" class="d3" stroke-width="5"/><ellipse cx="145" cy="74" rx="28" ry="6" class="d2"/><circle cx="136" cy="72" r="3" class="d3"/><circle cx="150" cy="75" r="3" class="d3"/><path d="M110 24h70M122 24v18M145 24v22M168 24v16" class="ln"/></svg><span>Kitchen</span></button>
+        <button type="button"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M60 14h80v48H60Z" class="d2"/><path d="M66 20h68v36H66Z" class="d3"/><path d="M84 38q16-14 32 0q-16 14-32 0ZM94 38h12" class="ln"/><path d="M24 84q0-10 12-10h128q12 0 12 10v30H24Z" class="d1"/><path d="M40 82h56v18H40ZM104 82h56v18h-56Z" class="d2"/></svg><span>Game day</span></button>
+        <button type="button"><svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="48" cy="40" r="26" class="d1"/><circle cx="48" cy="40" r="17" class="d3"/><circle cx="48" cy="40" r="7" class="d2"/><path d="M50 38l24-16" class="ln"/><path d="M84 66h100v16H84ZM94 82h10v34H94ZM164 82h10v34h-10Z" class="d1"/><path d="M90 62h88v6H90Z" class="d3"/><circle cx="118" cy="57" r="5" class="d2"/><circle cx="130" cy="57" r="5" class="d2"/><path d="M142 57l44-18" class="ln"/></svg><span>Rec room</span></button>
+        <button type="button"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M100 0v22" class="ln"/><path d="M74 40q4-20 26-20t26 20Z" class="d3"/><path d="M36 76h128v9H36ZM56 85h9v32h-9ZM136 85h9v32h-9Z" class="d1"/><path d="M12 60h9v57h-9ZM21 86h20v7H21ZM179 60h9v57h-9ZM159 86h20v7h-20Z" class="d2"/><ellipse cx="72" cy="74" rx="13" ry="3" class="d3"/><ellipse cx="128" cy="74" rx="13" ry="3" class="d3"/></svg><span>Dining room</span></button>
+        <button type="button"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M14 72h172v10H14ZM22 82h156v38H22Z" class="d1"/><path d="M30 30h140v5H30Z" class="d2"/><path d="M42 12h9v18h-9ZM62 8h8v22h-8ZM82 14h12v16H82ZM108 8h8v22h-8ZM128 12h10v18h-10ZM150 10h8v20h-8Z" class="d3"/><path d="M88 50h20v22H88ZM108 55h8v11h-8" class="d3"/><path d="M50 96h100" class="ln"/></svg><span>The bar</span></button>
+        <button type="button"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M14 16h172v6H14Z" class="d2"/><path d="M30 22v96M170 22v96M14 88h16M170 88h16" class="ln"/><path d="M70 104q-6-26 16-30q6-20 20-22l10-10 4 12 16 4q0 10-14 12q0 18 8 34Z" class="d1"/><path d="M72 100q-16-4-12-18" class="ln"/><circle cx="118" cy="58" r="2.5" class="d3"/><path d="M104 70l18 2" class="ln"/><path d="M134 106h28l-4 10h-20Z" class="d3"/></svg><span>Out back</span></button>
+      </div>
+      <div class="hs-step" aria-hidden="true"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var R=[['Kitchen','Burgers and baskets off the grill, then pizza on thin or thick crust.','Grill 11 AM to 9 PM, Tuesday through Sunday. Pizza and appetizers all night.'],['Game day','We open an hour before the Packers kick off. Bring a dish to pass.','Sundays in season'],['Rec room','Darts, pool and bags leagues, arcade games and pull tabs.','Ask at the bar about joining a team'],['Dining room','A private room for birthdays, showers and long dinners. We cater too.','Call to pick a date'],['The bar','Pull up a stool. Happy hour, good drinks and a crowd that says hello.','Open late, Tuesday through Saturday'],['Out back','Outdoor seating, and the dog can come along.','When the weather says so']];
+    var $=function(i){return document.getElementById(i);},b=[].slice.call($('hs-rooms').children);
+    function on(i){b.forEach(function(e,j){e.setAttribute('aria-pressed',i===j);});$('hs-name').textContent=R[i][0];$('hs-line').textContent=R[i][1];$('hs-when').textContent=R[i][2];}
+    b.forEach(function(e,i){e.addEventListener('click',function(){on(i);});});on(0);
+  })();
+  </script>
+</section>
