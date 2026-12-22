@@ -16,17 +16,24 @@
 <body>
   <div class="demo-ribbon"><strong>Concept design.</strong> A sample made to show Jen's Knaughty Pine what a website could look like. Not their official site. Details come from public listings; photos are stock from Unsplash.</div>
 
-  <header class="top">
+  <header class="top" id="top-bar">
     <div class="wrap top-inner">
       <a class="brand" href="#top" aria-label="Jen's Knaughty Pine, home">
         <svg class="brand-tree" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2 7 20h7L5 32h9L3 44h34L26 32h9l-9-12h7z"/><rect x="17" y="43" width="6" height="5"/></svg>
         <span><span class="brand-jens">Jen's</span> <span class="brand-name">Knaughty Pine</span></span>
       </a>
       <nav aria-label="Main">
-        <a href="#fishfry">Fish fry</a>
-        <a href="#menu">Menu</a>
-        <a href="#basket">Build a basket</a>
-        <a href="#visit">Find us</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-controls="main-links" aria-expanded="false">
+          <span class="bars" aria-hidden="true"><span></span></span>
+          <span class="menu-label">Menu</span>
+        </button>
+        <div class="links" id="main-links">
+          <a href="#fishfry">Fish fry</a>
+          <a href="#menu">Food menu</a>
+          <a href="#basket">Build a basket</a>
+          <a href="#hang">Events</a>
+          <a href="#visit">Hours &amp; find us</a>
+        </div>
         <a class="btn btn-green" href="tel:+19208223555">(920) 822-3555</a>
       </nav>
     </div>
@@ -223,7 +230,7 @@
     </section>
 
     <!-- HANG OUT / EVENTS -->
-    <section class="hang">
+    <section class="hang" id="hang">
       <div class="wrap hang-inner">
         <div class="section-head reveal">
           <p class="kicker">Stay a while</p>
@@ -243,7 +250,7 @@
           <div class="hang-card hang-ph reveal">
             <span class="ico" aria-hidden="true">📅</span>
             <h3>Events &amp; specials</h3>
-            <p><span class="ph">Placeholder:</span> meat raffles, Packers game days, live music or weekly specials from Jen's Facebook would go here, and Jen could update them from her phone.</p>
+            <p>Meat raffles and wild game feeds that raise money for good causes. <span class="ph">Sample spot:</span> the next date would go here, and Jen could update it from her phone.</p>
           </div>
         </div>
         <blockquote class="quote reveal">
@@ -272,11 +279,12 @@
           <p class="phone"><a href="tel:+19208223555">(920) 822-3555</a></p>
           <div class="hours">
             <h3>Hours</h3>
-            <p class="ph">Placeholder: hours to be confirmed with Jen.</p>
+            <p class="ph">From public listings, to be confirmed with Jen.</p>
             <table>
-              <tr><td>Mon to Thu</td><td>—</td></tr>
-              <tr><td>Fri &amp; Sat</td><td>—</td></tr>
-              <tr><td>Sunday</td><td>—</td></tr>
+              <tr><td>Monday</td><td>10 AM to 10 PM</td></tr>
+              <tr><td>Tue to Thu</td><td>10 AM to 2 AM</td></tr>
+              <tr><td>Fri &amp; Sat</td><td>10 AM to 2:30 AM</td></tr>
+              <tr><td>Sunday</td><td>10 AM to 9 PM</td></tr>
             </table>
           </div>
           <div class="visit-actions">
@@ -285,7 +293,7 @@
           </div>
         </div>
         <div class="visit-side reveal">
-          <p>Out County Road S, where the pavement gets quiet and the pine trees take over. Look for the lights on.</p>
+          <p>About twenty years ago Jen took a chance on an abandoned building just off the highway. Look for the lights on.</p>
         </div>
       </div>
     </section>
