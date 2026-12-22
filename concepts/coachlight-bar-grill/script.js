@@ -1,19 +1,18 @@
 // Coachlight concept: day-by-day specials picker, open/closed badge, scroll reveals.
 
-// What's on each night. Thursday and Friday come from public listings; the rest are placeholders
-// for the owner to fill in.
+// What's on each night, from the bar's own Google description and public reviews.
 const SPECIALS = {
-  0: { name: "Sunday Broasted Chicken", desc: "12-piece chicken to share, plus the game on every TV. (Sunday special is a placeholder for the owner to confirm.)", img: "img/chicken.webp", alt: "Trays of crispy fried chicken" },
-  1: { name: "Call for Monday Hours", desc: "Monday hours aren't in the public listings yet. Give the bar a call before you head over.", img: "img/table-lamp.webp", alt: "A small lamp glowing on a dark bar table" },
-  2: { name: "Burger Night", desc: "Mushroom & Swiss or the Western, with a cold one. (Tuesday special is a placeholder.)", img: "img/bulbs.webp", alt: "A long bar lit by hanging filament bulbs" },
-  3: { name: "Midweek at the Bar", desc: "Pool table, bar games and Wisconsin sports. (Wednesday special is a placeholder.)", img: "img/lamps.webp", alt: "A row of brass lamps glowing along a bar" },
+  0: { name: "Sunday Chicken Dinners", desc: "Chicken dinners and Sunday Funday drink specials all day, plus music bingo on select Sundays.", img: "img/chicken.webp", alt: "Trays of crispy fried chicken" },
+  1: { name: "Closed Mondays", desc: "The lamps are off. See you Wednesday at 1 pm.", img: "img/table-lamp.webp", alt: "A small lamp glowing on a dark bar table" },
+  2: { name: "Closed Tuesdays", desc: "The lamps are off. See you Wednesday at 1 pm.", img: "img/bulbs.webp", alt: "A long bar lit by hanging filament bulbs" },
+  3: { name: "Wednesday Chicken Dinners", desc: "Midweek chicken dinners, then darts, pool and a cold one at the bar.", img: "img/chicken.webp", alt: "Trays of crispy fried chicken" },
   4: { name: "All-You-Can-Eat Wings", desc: "Thursday is wing night. Regulars say the Jamaican Jerk wings are the ones to get.", img: "img/wings.webp", alt: "A plate of saucy chicken wings" },
-  5: { name: "Friday Fish Fry", desc: "Cod, haddock or lake perch, fried golden. The Wisconsin Friday tradition.", img: "img/fish.webp", alt: "Golden fried fish with fries and a lemon wedge" },
-  6: { name: "Saturday Night", desc: "Doors open at 11 am. Lunch, the game, and a brandy old fashioned when the lamps come on. (Saturday special is a placeholder.)", img: "img/old-fashioned.webp", alt: "A brandy old fashioned with an orange slice" },
+  5: { name: "Friday Fish Fry", desc: "Cod, haddock or lake perch, fried golden. Stick around for karaoke night.", img: "img/fish.webp", alt: "Golden fried fish with fries and a lemon wedge" },
+  6: { name: "Saturday Burgers", desc: "Doors open at 11 am. Burger specials, the game, and a brandy old fashioned when the lamps come on.", img: "img/old-fashioned.webp", alt: "A brandy old fashioned with an orange slice" },
 };
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 // Open hours from public listings, in minutes after midnight (closing past midnight runs into the next day).
-const HOURS = { 0: [660, 1560], 1: null, 2: [780, 1560], 3: [780, 1560], 4: [780, 1560], 5: [780, 1590], 6: [660, 1590] };
+const HOURS = { 0: [660, 1560], 1: null, 2: null, 3: [780, 1560], 4: [780, 1560], 5: [780, 1590], 6: [660, 1590] };
 const fmt = (m) => { m %= 1440; const h = Math.floor(m / 60), mm = m % 60; return `${h % 12 || 12}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`; };
 
 // Time in Shawano (Central time), whatever the visitor's time zone.
@@ -31,13 +30,13 @@ function show(day, animate = true) {
   const s = SPECIALS[day];
   buttons.forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.day === day)));
   const apply = () => {
-    document.getElementById("special-tag").textContent = DAY_NAMES[day] + (day === now.day ? " · tonight" : "");
+    document.getElementById("special-tag").textContent = DAY_NAMES[day] + (day === now.day ? " · today" : "");
     document.getElementById("special-name").textContent = s.name;
     document.getElementById("special-desc").textContent = s.desc;
     const img = document.getElementById("special-img");
     img.src = s.img; img.alt = s.alt;
     const h = HOURS[day];
-    document.getElementById("special-hours").textContent = h ? `Open ${fmt(h[0])} – ${fmt(h[1])}` : "Hours to be confirmed";
+    document.getElementById("special-hours").textContent = h ? `Open ${fmt(h[0])} – ${fmt(h[1])}` : "Closed";
     card.classList.remove("swap");
   };
   if (!animate) return apply();
@@ -63,8 +62,29 @@ document.querySelector(`#hours tr[data-day="${now.day}"]`)?.classList.add("today
   if (today && now.mins >= today[0] && now.mins < today[1]) { open = true; closes = today[1]; }
   else if (y && now.mins + 1440 < y[1]) { open = true; closes = y[1]; }
   if (open) el.textContent = `Open now · until ${fmt(closes)}`;
-  else { el.textContent = today && now.mins < today[0] ? `Opens today at ${fmt(today[0])}` : "On Lake Drive, by Shawano Lake"; dot.classList.add("closed"); }
+  else {
+    // Next opening: later today, or the next day with hours.
+    let d = 0;
+    while (!HOURS[(now.day + d) % 7] || (d === 0 && now.mins >= today[0])) d++;
+    const next = (now.day + d) % 7;
+    el.textContent = `Opens ${d === 0 ? "today" : d === 1 ? "tomorrow" : DAY_NAMES[next]} at ${fmt(HOURS[next][0])}`;
+    dot.classList.add("closed");
+  }
 })();
+
+// Phone menu
+const hdr = document.querySelector(".top");
+const menuBtn = document.getElementById("menu-btn");
+function setMenu(open) {
+  hdr.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+}
+menuBtn.addEventListener("click", () => setMenu(!hdr.classList.contains("menu-open")));
+hdr.querySelectorAll(".links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+document.addEventListener("click", (e) => { if (!hdr.contains(e.target)) setMenu(false); });
+window.addEventListener("resize", () => { if (window.innerWidth > 900) setMenu(false); });
 
 // Fade sections in, and light each section's little lamp, as they scroll into view.
 const io = "IntersectionObserver" in window && new IntersectionObserver((entries) => {
