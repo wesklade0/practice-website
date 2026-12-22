@@ -1,0 +1,158 @@
+@font-face{font-family:"EB Garamond";font-weight:700;font-display:swap;src:url(fonts/eb-garamond-700.woff2) format("woff2")}
+@font-face{font-family:Licorice;font-display:swap;src:url(fonts/licorice.woff2) format("woff2")}
+@font-face{font-family:Mansalva;font-display:swap;src:url(fonts/mansalva.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-700.woff2) format("woff2")}
+/* Colors come from the restaurant: black and brick red from the logo, gold walls and honey wood from the dining room */
+:root{--black:#0e0c0b;--red:#9b2a2a;--red-lit:#e88c80;--gold:#d3a145;--honey:#b06f30;--white:#fdfdfb;--board:#f2f5f4;--serif:"EB Garamond",Georgia,serif;--hand:Mansalva,"Comic Sans MS",cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.19rem/1.5 "Alegreya Sans",system-ui,sans-serif;color:var(--black);background:var(--black)}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h2{font:700 clamp(2.2rem,5vw,3.9rem)/1.02 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--black)}
+.skip{position:absolute;left:-999px;z-index:50;background:#fff;padding:.6rem 1rem}.skip:focus{left:.5rem;top:.5rem}
+.ribbon{background:#fff;font-size:.95rem;text-align:center;padding:.3rem 1rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.5rem 1.35rem;border:2px solid transparent;border-radius:4px;font:700 1.12rem/1.1 "Alegreya Sans",sans-serif;text-decoration:none;cursor:pointer}
+.red{background:var(--red);color:#fff}.red:hover{background:#7f1f20}
+.black{background:var(--black);color:#fff}.black:hover{background:#322a26}
+.line{background:none;border-color:currentColor;color:inherit}.line:hover{text-decoration:underline}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.45rem clamp(1rem,3vw,2.2rem);background:var(--black);color:#fff}
+.brand{padding:.5rem 0;font:700 1.75rem/1 var(--serif);text-decoration:none;color:#fff}
+.top nav{display:flex;align-items:center;gap:1.4rem}
+.links{display:flex;gap:1.5rem}.links a{text-decoration:none;padding:.4rem 0}.links a:hover{text-decoration:underline;text-underline-offset:.3em}
+.call{min-height:44px;background:#fff;color:var(--black)}
+.menu-btn{display:none;min-height:44px;padding:0 1.1rem;font:700 1.1rem "Alegreya Sans",sans-serif;background:none;color:#fff;border:2px solid #fff;border-radius:4px;cursor:pointer}
+
+/* The dining room */
+.room{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(60% 46% at 24% 16%,#f6cf7c,transparent 72%),radial-gradient(56% 50% at 78% 14%,#f3c86f,transparent 74%),linear-gradient(#c9943a,#c08a34)}
+.antlers{position:absolute;z-index:-1;top:-34px;left:50%;width:max(1500px,104%);max-width:none;transform:translateX(-50%);filter:drop-shadow(0 16px 9px rgba(70,38,4,.42))}
+.room::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:26px;background:linear-gradient(#24150b,#53321a 80%,#2a170b)}
+.wood{position:absolute;z-index:-2;inset:auto 0 0;height:300px;background:url(img/wood.webp) 0 0/780px auto;border-top:16px solid #7a4418;box-shadow:inset 0 5px 0 #d99a55,inset 0 22px 18px -10px rgba(40,18,0,.65),0 -3px 0 #4a2609}
+.carpet{position:absolute;z-index:-1;inset:auto 0 0;height:104px;background:linear-gradient(rgba(10,6,2,.55),rgba(10,6,2,.05) 45%),url(img/carpet.webp) 0 0/620px auto;border-top:14px solid #5a3012}
+.in{width:min(1240px,100% - 3rem);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);padding-top:212px}
+.plaque{background:var(--black);padding:2.2% 4% 1.1rem;color:#fff;text-align:center;border:3px solid #35251a;border-radius:5px;box-shadow:0 1px 0 #6b5140 inset,0 20px 34px -10px rgba(60,30,0,.75),0 3px 8px rgba(40,20,0,.5);transform-origin:50% 0}
+.logo{display:block;width:100%;height:auto;overflow:visible}
+.l1{font:700 196px var(--serif);fill:var(--red);stroke:#fff;stroke-width:7px;paint-order:stroke;stroke-linejoin:round}
+.l2,.l2k{font:196px Licorice,cursive;fill:#fff;stroke:#fff;stroke-width:1.6px}.l2k{stroke:var(--black);stroke-width:25px;fill:var(--black);stroke-linejoin:round}
+.l3{font:700 34px var(--serif);fill:#d0605a;letter-spacing:11px}
+h1{font:700 clamp(1.22rem,2.2vw,1.85rem)/1.1 var(--serif);margin:.9rem 0 .2rem}
+.status{color:#f3cf86;font-weight:700}
+.sign .btns{margin-top:1.3rem}.sign .btn{box-shadow:0 8px 14px -4px rgba(30,12,0,.6)}
+.status.is-open::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.5em;border-radius:50%;background:#5fcf7a}
+
+/* The whiteboard */
+.easel{position:relative;align-self:end;max-width:520px;width:100%;justify-self:center;padding-bottom:78px;margin-top:-34px;scroll-margin-top:90px}
+.white{position:relative;z-index:1;min-height:472px;display:grid;background:radial-gradient(70% 34% at 72% 9%,#fff 0,transparent 100%),linear-gradient(158deg,#fbfcfb,var(--board) 46%,#dfe5e3);border:11px solid;border-color:#d9dcdd #b3b8ba #a3a8aa #c8cccd;border-radius:7px;outline:1px solid #888d8f;box-shadow:inset 0 0 0 1px #9da3a4,inset 0 0 22px rgba(60,70,70,.16),0 26px 34px -8px rgba(30,14,0,.62)}
+.iron{position:absolute;left:50%;bottom:0;width:78%;height:104px;transform:translateX(-50%);filter:drop-shadow(0 6px 4px rgba(0,0,0,.6))}
+.magnets{position:absolute;z-index:2;inset:-20px 14px auto;display:flex;justify-content:center;gap:.4rem}
+.magnets button{flex:1 1 0;max-width:86px;min-height:46px;border:0;border-radius:6px;font:700 1.12rem "Alegreya Sans",sans-serif;color:#fff;background:linear-gradient(#37302c,#171311);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 4px 6px rgba(0,0,0,.45);cursor:pointer}
+.magnets button:hover{background:#4a403a}
+.magnets button[aria-selected=true]{background:linear-gradient(#b43534,#8a2222)}
+.sheet{padding:3rem 1.5rem 1.4rem;font-family:var(--hand);display:flex;flex-direction:column}
+.sheet[hidden]{display:none}
+.sheet h2{font:400 clamp(2rem,4.6vw,2.65rem)/1.1 var(--hand);letter-spacing:0;color:#b3282d;padding-bottom:.25rem;margin-bottom:.7rem;border-bottom:3px solid #1c6a50;border-radius:0 0 60% 40%/0 0 7px 4px}
+.sheet li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .8rem;font-size:clamp(1.28rem,2.2vw,1.5rem);line-height:1.22;padding:.24rem 0}
+.sheet b{font-weight:400;color:#1b1d22;margin-left:auto;text-align:right}
+.sheet li:nth-child(4n+1) span{color:#1c4f94}.sheet li:nth-child(4n+2) span{color:#17614a}.sheet li:nth-child(4n+3) span{color:#b3282d}.sheet li:nth-child(4n) span{color:#6a2c7c}
+.sheet p{margin-top:auto;padding-top:.7rem;font-size:1.22rem;line-height:1.2;color:#6a2c7c;transform:rotate(-1.5deg)}
+@media (prefers-reduced-motion:no-preference){
+  .writing h2,.writing li,.writing p{animation:write .42s linear both;animation-delay:calc(var(--i)*.13s)}
+  @keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+}
+
+/* Five nights */
+.week{background:var(--black);color:#fff;padding-top:clamp(3.5rem,8vw,6.5rem)}
+.nights{display:flex;height:560px;margin-top:2.4rem}
+.nights li{position:relative;flex:1 1 0;min-width:0;overflow:hidden;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1);isolation:isolate}
+.nights li+li{border-left:4px solid var(--black)}
+.nights li.on{flex-grow:2.1}
+.nights:hover li{flex-grow:1}.nights li:hover,.nights li:focus-within{flex-grow:2.1!important}
+.nights img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.nights li::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 34%,rgba(14,12,11,.94) 82%)}
+.nights div{position:absolute;inset:auto 0 0;padding:1.3rem;width:290px}
+.nights h3{font:700 1.15rem/1.2 "Alegreya Sans",sans-serif}
+.what{font:700 1.75rem/1.05 var(--serif);margin:.1rem 0 .2rem;white-space:nowrap}
+.nights a{display:inline-block;padding:.75rem 0 .3rem;font-weight:700;text-underline-offset:.25em}
+
+/* Three slow steps, set on the table */
+.slow{background:linear-gradient(rgba(10,5,2,.5),transparent 22%),url(img/table.webp) 50% 0/1600px auto;color:#fff;padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(4rem,9vw,7rem)}
+.slow ol{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,3.6rem);margin-top:2.6rem}
+.slow li:nth-child(2){margin-top:3.6rem}.slow li:nth-child(3){margin-top:7.2rem}
+.slow img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:50%;border:12px solid #f4f2ee;box-shadow:0 0 0 1px #b9b2a8,inset 0 0 12px #000,0 26px 36px -6px rgba(0,0,0,.75);background:#f4f2ee}
+.slow h3{font:700 1.8rem/1.1 var(--serif);margin:1.4rem 0 .3rem}
+
+.menu{background:var(--gold);padding:clamp(3.5rem,8vw,6rem) 0}
+.note{margin-top:.6rem;max-width:44ch}
+.cols{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:2rem;margin-top:2.4rem}
+.cols h3{font:700 1.6rem/1.1 var(--serif);margin-bottom:.6rem;color:#7a1a1b}
+.cols li{padding:.2rem 0;max-width:22ch}
+
+.story{background:var(--black);color:#fff;overflow:hidden;padding-bottom:clamp(4rem,9vw,7rem)}
+.story>img{width:max(1300px,100%);max-width:none;margin:-10px 0 -20px 50%;transform:translateX(-50%)}
+.story h2{max-width:17ch;font-size:clamp(2.5rem,6.4vw,5.2rem)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 3rem;margin-top:2rem;max-width:900px;font-size:1.28rem}
+.motto{font:clamp(3.2rem,8vw,5.6rem)/1 Licorice,cursive;color:var(--red-lit);margin-top:2.4rem}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,7vw,6rem)}
+.visit{background:#fff;padding:clamp(3.5rem,8vw,6rem) 0}
+table{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:1.25rem}
+th{text-align:left;font-weight:400}td{text-align:right}th,td{padding:.5rem .7rem;border-bottom:1px solid #d6d0c8}
+.today th,.today td{background:var(--black);color:#fff;font-weight:700}
+.addr{font:700 1.7rem/1.25 var(--serif);margin:1.1rem 0 1.3rem}
+.visit h3{font:700 1.6rem/1.1 var(--serif);margin:2.1rem 0 .4rem}.visit h3+p{margin-bottom:1.1rem}
+
+.crew{background:url(img/wood.webp) 0 0/780px auto;padding:clamp(3rem,7vw,5rem) 0}
+.crew .wrap{background:var(--board);padding:clamp(1.4rem,4vw,3rem);border:11px solid;border-color:#d9dcdd #b3b8ba #a3a8aa #c8cccd;border-radius:7px;box-shadow:0 24px 34px -8px rgba(30,14,0,.6);gap:clamp(1.6rem,5vw,4rem)}
+.crew h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:.9rem}
+.small{font-size:1.02rem;margin-top:.8rem}
+label{display:block;font-weight:700;margin:.2rem 0 .25rem}
+select,textarea{width:100%;font:1.2rem "Alegreya Sans",sans-serif;padding:.6rem .8rem;border:2px solid var(--black);border-radius:4px;background:#fff;color:var(--black);margin-bottom:.7rem}
+textarea{font-family:var(--hand);line-height:1.4;resize:vertical}
+#cMsg{min-height:1.5em;margin-top:.6rem;font-weight:700}
+footer{background:var(--black);color:#fff;padding:2.4rem 0}
+.bar{display:none}
+
+@media (max-width:1040px){
+  .menu-btn{display:block}
+  .links{display:none;position:absolute;inset:100% 0 auto;background:var(--black);padding:.3rem 1.25rem 1rem;flex-direction:column;gap:0;border-top:1px solid #4a403a}
+  .links a{padding:.75rem 0;font-size:1.3rem;border-bottom:1px solid #3a322d}
+  .menu-open .links{display:flex}
+}
+@media (max-width:860px){
+  .in{grid-template-columns:1fr;gap:4.2rem;padding-top:138px;width:min(560px,100% - 2rem)}
+  .antlers{width:620px;top:-6px}
+  .wood{height:430px}
+  .easel{margin-top:0;justify-self:stretch;max-width:none}
+  .white{min-height:430px}
+  .nights{display:grid;height:auto;gap:4px}
+  .nights li{height:250px}.nights li+li{border:0}
+  .nights li::after{background:linear-gradient(90deg,rgba(14,12,11,.92) 12%,rgba(14,12,11,.1) 90%)}
+  .slow ol{grid-template-columns:1fr;gap:2rem;max-width:560px}
+  .slow li{display:grid;grid-template-columns:42% 1fr;column-gap:1.2rem;align-content:center}
+  .slow li:nth-child(n){margin-top:0}
+  .slow img{grid-row:1/3;border-width:8px}
+  .slow h3{margin:0 0 .3rem;align-self:end;font-size:1.6rem}
+  .cols{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+  .story>img{width:900px;margin-bottom:0}
+}
+@media (max-width:640px){
+  body{padding-bottom:58px}
+  .call{display:none}
+  .btns .btn{flex:1 1 auto}
+  .two{grid-template-columns:1fr}
+  .cols{gap:1.8rem 1.2rem}
+  .sheet{padding-inline:1.1rem}
+  .bar{position:fixed;z-index:30;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--black);border-top:1px solid #4a403a;padding-bottom:env(safe-area-inset-bottom)}
+  .bar a{display:grid;place-items:center;min-height:56px;color:#fff;font-weight:700;text-decoration:none}
+  .bar .hot{background:var(--red)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+section[id]{scroll-margin-top:62px}
+.visit p a:not(.btn){display:inline-block;padding:.65rem 0}
