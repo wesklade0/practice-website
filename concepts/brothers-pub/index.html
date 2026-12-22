@@ -1,228 +1,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- CONCEPT ONLY: keep search engines from listing this page -->
-  <meta name="robots" content="noindex, nofollow">
-  <title>Concept: Brothers' Pub | Shawano Lake, WI</title>
-  <meta name="description" content="Burgers, homemade pizza, wings and a Friday fish fry by Shawano Lake. 16 taps, 18+ big screens and a big outdoor patio where leashed dogs are welcome.">
-  <meta name="theme-color" content="#0d1d36">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/hero.webp">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CONCEPT ONLY: keep search engines from listing this page -->
+<meta name="robots" content="noindex, nofollow">
+<title>Brothers' Pub, Shawano WI | Burgers, wings and fish fry (concept)</title>
+<meta name="description" content="Bar and grill on the west side of Shawano Lake. Friday fish fry, Sunday fried chicken, 16 taps, big screens and a patio where leashed dogs are welcome.">
+<meta property="og:title" content="Brothers' Pub, Shawano">
+<meta property="og:description" content="Burgers, wings and fish fry on the west side of Shawano Lake.">
+<meta property="og:image" content="https://practice-website-two-kappa.vercel.app/concepts/brothers-pub/img/share.jpg">
+<meta name="theme-color" content="#101113">
+<link rel="preload" as="font" type="font/woff2" href="fonts/oleo-script-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/sofia-sans-condensed.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-  <div class="demo-ribbon"><strong>Concept design.</strong> A sample made to show Brothers' Pub what a website could look like. Not their official site. Details come from public listings; photos are free stock from Unsplash.</div>
+<a class="skip" href="#menu">Skip to the menu</a>
+<p class="ribbon"><b>Concept design.</b> Not the pub's official website.</p>
 
-  <header class="top" id="top">
-    <a class="brand" href="#top" aria-label="Brothers' Pub, home">
-      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="22" r="11" fill="var(--sun)"/>
-        <rect x="0" y="27" width="48" height="21" fill="var(--navy)"/>
-        <path d="M2 32c4-3 8-3 12 0s8 3 12 0 8-3 12 0 6 2 8 1" stroke="var(--sun)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-        <path d="M8 39c4-3 8-3 12 0s8 3 12 0 8-3 10-1" stroke="var(--foam)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
-      </svg>
-      <span class="brand-text"><span class="brand-name">Brothers' Pub</span><span class="brand-sub">by Shawano Lake</span></span>
-    </a>
-    <nav aria-label="Main">
-      <button class="menu-btn" id="menu-btn" type="button" aria-controls="main-links" aria-expanded="false">
-        <span class="bars" aria-hidden="true"><span></span></span>
-        <span class="menu-label">Menu</span>
-      </button>
-      <div class="links" id="main-links">
-        <a href="#menu">Food menu</a>
-        <a href="#friday">Fish fry</a>
-        <a href="#patio">Patio &amp; taps</a>
-        <a href="#visit">Hours &amp; map</a>
-      </div>
-      <a class="btn btn-sun" href="https://brotherspub.kwickmenu.com/">Order online</a>
-    </nav>
-  </header>
+<header class="top">
+  <a class="brand" href="#front">Brothers' Pub</a>
+  <nav aria-label="Main">
+    <div class="links" id="links">
+      <a href="#menu">Menu</a>
+      <a href="#friday">Fish fry</a>
+      <a href="#taps">On tap</a>
+      <a href="#patio">Patio</a>
+      <a href="#visit">Hours and directions</a>
+    </div>
+    <a class="btn red order" href="https://brotherspub.kwickmenu.com/">Order online</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </nav>
+</header>
 
-  <main>
-    <section class="hero">
-      <img class="hero-img" src="img/hero.webp" alt="Wooden dock running out into a calm Wisconsin lake under an orange and pink sunset">
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="hero-kicker">Lake Drive &middot; Shawano, Wisconsin</p>
-        <h1>Burgers, taps<br>&amp; sunsets <span>by the lake.</span></h1>
-        <p class="hero-lead">Homemade pizza, buttermilk-battered cheese curds, 16 beers on tap and 18+ big screens, on Lake Drive by Shawano Lake. Come off the water hungry.</p>
-        <div class="hero-actions">
-          <a class="btn btn-sun" href="#menu">See the menu</a>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=N5867+Lake+Dr+Shawano+WI+54166">Get directions</a>
-        </div>
-      </div>
-      <ul class="proof" aria-label="At a glance">
-        <li><b>4.6&#9733;</b><span>861 Google reviews</span></li>
-        <li><b>16</b><span>beers on tap</span></li>
-        <li><b>18+</b><span>big screens</span></li>
-        <li><b>Fri</b><span>fish fry</span></li>
-      </ul>
-      <svg class="wave wave-hero" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v40H0z"/></svg>
-    </section>
-
-    <section class="menu" id="menu">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">The menu</p>
-          <h2>Pick a section, pull up a stool.</h2>
-          <p class="note">A taste of the menu. Items and prices are from the pub's online ordering page, December 2026. The owner can change any of it.</p>
-        </div>
-
-        <div class="tabs" role="tablist" aria-label="Menu sections">
-          <button role="tab" aria-selected="true" aria-controls="p-starters" id="t-starters">Starters</button>
-          <button role="tab" aria-selected="false" aria-controls="p-burgers" id="t-burgers" tabindex="-1">Burgers &amp; sandwiches</button>
-          <button role="tab" aria-selected="false" aria-controls="p-pizza" id="t-pizza" tabindex="-1">Homemade pizza</button>
-          <button role="tab" aria-selected="false" aria-controls="p-fish" id="t-fish" tabindex="-1">Friday fish</button>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-starters" aria-labelledby="t-starters">
-          <img src="img/curds.webp" alt="Basket of fried cheese curds with a cup of ranch on a patio table" loading="lazy">
-          <ul class="items">
-            <li><span>Cheese curds</span><i></i><em>$11.99</em><small>White cheddar, buttermilk battered and deep fried, with ranch</small></li>
-            <li><span>Bone-in or boneless wings</span><i></i><em>$12.99</em><small>Tossed in your pick of sauce</small></li>
-            <li><span>Loaded nachos</span><i></i><em>$13.99</em><small>Piled high, made for sharing</small></li>
-            <li><span>Deep fried pickles</span><i></i><em>$11.99</em><small>Good with a cold one</small></li>
-            <li><span>Spinach dip</span><i></i><em>$12.99</em><small>Warm spinach and artichoke dip with tortilla chips, French bread or both</small></li>
-          </ul>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-burgers" aria-labelledby="t-burgers" hidden>
-          <img src="img/burger.webp" alt="Bacon cheeseburger with a pile of fries" loading="lazy">
-          <ul class="items">
-            <li><span>Pig and Cow</span><i></i><em>$16.99</em><small>Burger topped with pulled pork, fried onions, BBQ sauce and your pick of cheese</small></li>
-            <li><span>3 Brothers Burger</span><i></i><em>$22.99</em><small>The namesake. Come hungry</small></li>
-            <li><span>Burner Burger</span><i></i><em>$14.99</em><small>Pepper jack, jalape&ntilde;os and jalape&ntilde;o cream sauce</small></li>
-            <li><span>Classic cheeseburger</span><i></i><em>$13.99</em><small>Fresh patty, your pick of cheese, lettuce, tomato and onion</small></li>
-            <li><span>Chicken bacon ranch</span><i></i><em>$15.99</em><small>Grilled or crispy chicken, apple-smoked bacon, cheese and ranch</small></li>
-            <li><span>Cheese steak</span><i></i><em>$16.99</em><small>Chopped black Angus beef, onions, green pepper, tomato and cheese</small></li>
-          </ul>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-pizza" aria-labelledby="t-pizza" hidden>
-          <img src="img/pizza.webp" alt="Pepperoni pizza fresh out of the oven" loading="lazy">
-          <ul class="items">
-            <li><span>Deluxe</span><i></i><em>$17.99</em><small>Pepperoni, sausage, onion, green pepper, black olives and mushrooms</small></li>
-            <li><span>Thin-crust all meat</span><i></i><em>$18.99</em><small>Sausage, pepperoni, Canadian bacon and smoked bacon</small></li>
-            <li><span>Thin-crust Baja chicken</span><i></i><em>$18.99</em><small>Grilled chicken, bacon, tomatoes, homemade spinach artichoke dip, mozzarella and Parmesan</small></li>
-            <li><span>Pepperoni</span><i></i><em>$14.99</em><small>Thin or thick crust</small></li>
-            <li><span>Build your own</span><i></i><em>$13.99+</em><small>Thin or thick, start with cheese and pick your toppings</small></li>
-          </ul>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-fish" aria-labelledby="t-fish" hidden>
-          <img src="img/tacos.webp" alt="Fish tacos topped with radish and cilantro" loading="lazy">
-          <ul class="items">
-            <li><span>Fish and chips</span><i></i><em>$14.99</em><small>Three pieces of beer battered cod with coleslaw</small></li>
-            <li><span>All-you-can-eat fish</span><i></i><em>$14.99</em><small>Ask your server about today&#39;s details</small></li>
-            <li><span>Fisherman platter</span><i></i><em>$22.99</em><small>From the Friday fish fry menu</small></li>
-            <li><span>Salmon special</span><i></i><em>$21.99</em><small>From the Friday fish fry menu</small></li>
-            <li><span>Fish taco</span><i></i><em>$14.99</em><small>Beer battered cod, lettuce, onion, cheese and tomato with jalape&ntilde;o and chipotle cream sauce</small></li>
-          </ul>
-        </div>
-
-        <p class="menu-cta">Want it to go? <a href="https://brotherspub.kwickmenu.com/">Order online</a> or call <a href="tel:+17155245212">(715) 524-5212</a>.</p>
-      </div>
-    </section>
-
-    <section class="friday" id="friday">
-      <div class="wrap friday-inner">
-        <div class="friday-copy reveal">
-          <p class="script">It's Friday somewhere.</p>
-          <h2>Friday fish fry by the lake.</h2>
-          <p>The Wisconsin tradition, done the pub way. Grab a table inside with the game on, or take it out to the patio while the sun goes down.</p>
-          <p class="countdown" id="fishCountdown" aria-live="polite"></p>
-          <a class="btn btn-sun" href="tel:+17155245212">Call ahead</a>
-        </div>
-        <figure class="friday-photo reveal">
-          <img src="img/sunset-beer.webp" alt="A glass of beer held up against a sunset over the water" loading="lazy">
-        </figure>
-      </div>
-    </section>
-
-    <section class="patio" id="patio">
-      <div class="wrap">
-        <div class="section-head light">
-          <p class="eyebrow">Inside or out</p>
-          <h2>Something for every kind of lake day.</h2>
-        </div>
-        <div class="cards">
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">&#9728;</div>
-            <h3>The big patio</h3>
-            <p>A large outdoor seating area for summer nights. Leashed dogs are welcome out here, so bring the boat crew, four legs included.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">&#127831;</div>
-            <h3>Sunday chicken</h3>
-            <p>Sunday is for fried chicken dinners at the pub. Pull up a chair, watch the Packers and skip the dishes.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">&#9654;</div>
-            <h3>18+ big screens</h3>
-            <p>Packers Sundays, Brewers nights, Badgers Saturdays. Grab a stool and catch the game.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">&#127866;</div>
-            <h3>16 taps</h3>
-            <p>Sixteen cold ones on tap. Spotted Cow, Blue Moon, Guinness, Lakefront IPA, plus Brothers Golden Ale and Brothers Amber. The current tap list goes right here.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="reviews">
-      <div class="wrap">
-        <p class="big-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-        <p class="big-number"><b>4.6</b> from <b>861</b> Google reviews</p>
-        <p class="big-sub">96% recommend on Facebook, from 695 reviews</p>
-        <p class="review-note">Space for two or three real review quotes, picked with the owner.</p>
-      </div>
-    </section>
-
-    <section class="visit" id="visit">
-      <div class="wrap visit-inner">
-        <div>
-          <p class="eyebrow">Find us</p>
-          <h2>On Lake Drive, Shawano.</h2>
-          <address>N5867 Lake Dr<br>Shawano, WI 54166</address>
-          <p><a class="phone-big" href="tel:+17155245212">(715) 524-5212</a></p>
-          <div class="hero-actions">
-            <a class="btn btn-sun" href="https://www.google.com/maps/search/?api=1&amp;query=N5867+Lake+Dr+Shawano+WI+54166">Directions</a>
-            <a class="btn btn-line" href="https://www.facebook.com/brotherspub2015/">Facebook</a>
-          </div>
-        </div>
-        <div class="hours">
-          <h3>Hours</h3>
-          <table id="hoursTable">
-            <tr data-day="1"><td>Monday</td><td>11 am &ndash; 8 pm</td></tr>
-            <tr data-day="2"><td>Tuesday</td><td>11 am &ndash; 10 pm</td></tr>
-            <tr data-day="3"><td>Wednesday</td><td>11 am &ndash; 8 pm</td></tr>
-            <tr data-day="4"><td>Thursday</td><td>11 am &ndash; 9 pm</td></tr>
-            <tr data-day="5"><td>Friday</td><td>11 am &ndash; 9 pm</td></tr>
-            <tr data-day="6"><td>Saturday</td><td>12 pm &ndash; 8 pm</td></tr>
-            <tr data-day="0"><td>Sunday</td><td>11 am &ndash; 8 pm</td></tr>
-          </table>
-          <p class="note">Hours from the pub's online ordering page, owner to confirm. Today is highlighted.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <p class="foot-name">Brothers' Pub &middot; Shawano Lake, Wisconsin</p>
-    <p>Concept design, not the official website. Business details from public listings (their online ordering page, Facebook, Travel Wisconsin, BringFido, Restaurantji, Google). Photos are free stock from <a href="https://unsplash.com">Unsplash</a> by Dave Hoefler, Paul Esch-Laurent, Jonathan Borba, Alan Hardman, Amie Watson and Giulio Del Prete. They are not photos of Brothers' Pub.</p>
-  </footer>
-
-  <div class="callbar">
-    <a href="tel:+17155245212">Call</a>
-    <a href="https://brotherspub.kwickmenu.com/">Order</a>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=N5867+Lake+Dr+Shawano+WI+54166">Directions</a>
+<main>
+<section class="front" id="front" aria-label="Brothers' Pub">
+  <div class="wall">
+    <svg class="sign" viewBox="0 0 1206 220" role="img" aria-label="Brothers' Pub">
+      <g transform="translate(110 110)"><circle cx="0" cy="0" r="88" fill="#fff"/><circle cx="0" cy="0" r="80" fill="#c4161f"/>
+<g stroke="#17181b" stroke-width="3" stroke-linejoin="round"><path d="M-56 -22h36l-6 74h-24z" fill="#f0a92b"/><path d="M20 -22h36l-6 74h-24z" fill="#f0a92b"/><path d="M-22 -38h44l-8 98h-28z" fill="#f6bd4c"/>
+<path d="M-59 -20a12 12 0 0 1 9-18 13 13 0 0 1 23 0 12 12 0 0 1 10 18zM17 -20a12 12 0 0 1 9-18 13 13 0 0 1 23 0 12 12 0 0 1 10 18zM-26 -36a14 14 0 0 1 11-21 16 16 0 0 1 28 0 14 14 0 0 1 13 21z" fill="#fff"/></g></g>
+      <text x="222" y="152" class="sign-text">Brothers’ Pub</text>
+    </svg>
+    <div class="bays">
+      <div class="bay"><picture><source media="(max-width:760px)" srcset="img/inside-900.webp"><img src="img/inside-1600.webp" width="1600" height="800" fetchpriority="high" alt="Sports bar with football on every screen and warm lights over the bar"></picture><div class="door" aria-hidden="true"></div></div>
+      <div class="pillar" aria-hidden="true"></div>
+      <div class="bay second" aria-hidden="true"><img src="img/inside-1600.webp" width="1600" height="800" alt=""><div class="door"></div></div>
+    </div>
   </div>
+  <div class="apron">
+    <div class="apron-in">
+      <h1>Bar and grill on Shawano Lake <span>Burgers, wings and fish fry. Come on in, the door’s up.</span></h1>
+      <div class="apron-act">
+        <p class="status" id="status">Lake Drive, Shawano</p>
+        <p class="btns"><a class="btn red" href="#menu">See the menu</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Brothers%27+Pub+N5867+Lake+Dr+Shawano+WI+54166">Get directions</a><button class="door-btn" id="doorBtn" type="button">Close the garage door</button></p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <script src="script.js"></script>
+<section class="band fri" id="friday">
+  <img src="img/fish-fry.webp" width="1300" height="1195" loading="lazy" alt="Battered fish with fries, coleslaw, tartar sauce and lemon">
+  <div class="band-text">
+    <h2>Friday fish fry</h2>
+    <p class="when" data-next="5" data-what="Fish fry"></p>
+    <p class="lead">All-you-can-eat fish, cold beer and a table full of people you know. It’s Wisconsin, you know what to do.</p>
+    <ul class="prices">
+      <li><span>All-you-can-eat fish</span><b>$14.99</b></li>
+      <li><span>Salmon special</span><b>$21.99</b></li>
+      <li><span>Fisherman platter</span><b>$22.99</b></li>
+    </ul>
+    <a class="btn white" href="tel:+17155245212">Call (715) 524-5212</a>
+  </div>
+</section>
+
+<section class="band sun" id="sunday">
+  <img src="img/fried-chicken.webp" width="1300" height="963" loading="lazy" alt="A pile of golden fried chicken">
+  <div class="band-text">
+    <h2>Sunday fried chicken</h2>
+    <p class="when" data-next="0" data-what="Chicken"></p>
+    <p class="lead">Fried chicken dinners at the pub, with the Packers on 18 or more big screens. Nobody at your house has to cook or do dishes.</p>
+    <p>Sunday features change through the season. The latest ones are on <a href="https://www.facebook.com/brotherspub2015/">our Facebook page</a>.</p>
+    <a class="btn black" href="#visit">Sunday hours and directions</a>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2>The menu</h2>
+      <p><svg class="fav" viewBox="0 0 30 24" role="img" aria-label="Talked about in reviews"><path d="M1 7h8l-1.4 15H2.4zM21 7h8l-1.4 15h-5.2z" fill="#f0a92b"/><path d="M10.500 4h9l-1.600 18.500h-5.800z" fill="#f6bd4c"/><path d="M.6 7.500a2.500 2.500 0 0 1 4.400-2.200A2.500 2.500 0 0 1 9.400 7.500zM20.600 7.500A2.500 2.500 0 0 1 25 5.300a2.500 2.500 0 0 1 4.400 2.200zM10 4.500a2.700 2.700 0 0 1 5-2.300 2.700 2.700 0 0 1 5 2.300z" fill="#fff" stroke="#17181b" stroke-width=".6"/></svg> marks the ones people bring up in reviews and guides.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="tabs" role="tablist" aria-label="Menu sections">
+<button role="tab" id="t-starters" aria-controls="p-starters" aria-selected="false" tabindex=-1>Starters</button>
+<button role="tab" id="t-burgers" aria-controls="p-burgers" aria-selected="true">Burgers</button>
+<button role="tab" id="t-sandwiches" aria-controls="p-sandwiches" aria-selected="false" tabindex=-1>Sandwiches</button>
+<button role="tab" id="t-fish" aria-controls="p-fish" aria-selected="false" tabindex=-1>Fish and seafood</button>
+<button role="tab" id="t-pizza" aria-controls="p-pizza" aria-selected="false" tabindex=-1>Pizza</button>
+<button role="tab" id="t-wraps" aria-controls="p-wraps" aria-selected="false" tabindex=-1>Wraps and salads</button>
+<button role="tab" id="t-kids" aria-controls="p-kids" aria-selected="false" tabindex=-1>Kids</button>
+      </div>
+      <div class="panels">
+<div class="panel" role="tabpanel" id="p-starters" aria-labelledby="t-starters" hidden><ul>
+<li class=has-fav><p class="dish"><span>Cheese curds<svg class="fav" viewBox="0 0 30 24" role="img" aria-label="Talked about in reviews"><path d="M1 7h8l-1.4 15H2.4zM21 7h8l-1.4 15h-5.2z" fill="#f0a92b"/><path d="M10.500 4h9l-1.600 18.500h-5.800z" fill="#f6bd4c"/><path d="M.6 7.500a2.500 2.500 0 0 1 4.400-2.200A2.500 2.500 0 0 1 9.400 7.500zM20.600 7.500A2.500 2.500 0 0 1 25 5.300a2.500 2.500 0 0 1 4.400 2.200zM10 4.500a2.700 2.700 0 0 1 5-2.300 2.700 2.700 0 0 1 5 2.300z" fill="#fff" stroke="#17181b" stroke-width=".6"/></svg></span><b>$11.99</b></p><p class=desc>White cheddar, buttermilk battered, deep fried. Ranch on the side.</p></li>
+<li><p class="dish"><span>Loaded nachos</span><b>$13.99</b></p></li>
+<li><p class="dish"><span>Loaded tots</span><b>$11.99</b></p></li>
+<li><p class="dish"><span>Dirty fries</span><b>$10.99</b></p></li>
+<li><p class="dish"><span>Chili cheese fries</span><b>$13.99</b></p></li>
+<li><p class="dish"><span>Onion rings</span><b>$10.99</b></p></li>
+<li><p class="dish"><span>Onion tanglers</span><b>$10.99</b></p></li>
+<li><p class="dish"><span>Deep fried pickles</span><b>$11.99</b></p></li>
+<li><p class="dish"><span>Mozzarella sticks</span><b>$12.99</b></p></li>
+<li><p class="dish"><span>Chicken tenders</span><b>$13.99</b></p></li>
+<li><p class="dish"><span>Spinach dip</span><b>$12.99</b></p><p class=desc>Warm spinach and artichoke dip with tortilla chips, French bread or both.</p></li>
+<li><p class="dish"><span>Chips and salsa</span><b>$8.99</b></p></li>
+<li><p class="dish"><span>Wings, bone-in</span><b>$12.99</b></p></li>
+<li><p class="dish"><span>Wings, boneless</span><b>$12.99</b></p></li>
+<li><p class="dish"><span>Bowl of soup</span><b>$6.99</b></p><p class=desc>Cup $3.99.</p></li>
+</ul></div>
+<div class="panel" role="tabpanel" id="p-burgers" aria-labelledby="t-burgers"><ul>
+<li class=has-fav><p class="dish"><span>Pig and Cow<svg class="fav" viewBox="0 0 30 24" role="img" aria-label="Talked about in reviews"><path d="M1 7h8l-1.4 15H2.4zM21 7h8l-1.4 15h-5.2z" fill="#f0a92b"/><path d="M10.500 4h9l-1.600 18.500h-5.800z" fill="#f6bd4c"/><path d="M.6 7.500a2.500 2.500 0 0 1 4.400-2.200A2.500 2.500 0 0 1 9.400 7.500zM20.600 7.500A2.500 2.500 0 0 1 25 5.300a2.500 2.500 0 0 1 4.400 2.200zM10 4.500a2.700 2.700 0 0 1 5-2.300 2.700 2.700 0 0 1 5 2.300z" fill="#fff" stroke="#17181b" stroke-width=".6"/></svg></span><b>$16.99</b></p><p class=desc>Topped with pulled pork, fried onions, barbecue sauce and your choice of cheese.</p></li>
+<li><p class="dish"><span>3 Brothers Burger</span><b>$22.99</b></p></li>
+<li><p class="dish"><span>Hangover Burger</span><b>$19.99</b></p></li>
+<li class=has-fav><p class="dish"><span>Bleu Burger<svg class="fav" viewBox="0 0 30 24" role="img" aria-label="Talked about in reviews"><path d="M1 7h8l-1.4 15H2.4zM21 7h8l-1.4 15h-5.2z" fill="#f0a92b"/><path d="M10.500 4h9l-1.600 18.500h-5.800z" fill="#f6bd4c"/><path d="M.6 7.500a2.500 2.500 0 0 1 4.400-2.200A2.500 2.500 0 0 1 9.400 7.500zM20.600 7.500A2.500 2.500 0 0 1 25 5.300a2.500 2.500 0 0 1 4.400 2.200zM10 4.500a2.700 2.700 0 0 1 5-2.300 2.700 2.700 0 0 1 5 2.300z" fill="#fff" stroke="#17181b" stroke-width=".6"/></svg></span><b>$14.99</b></p><p class=desc>Blue cheese crumble and blue cheese dressing.</p></li>
+<li><p class="dish"><span>Burner Burger</span><b>$14.99</b></p><p class=desc>Pepper jack, jalapeños and jalapeño cream sauce.</p></li>
+<li><p class="dish"><span>Western Burger</span><b>$14.99</b></p><p class=desc>Melted cheese, bacon, barbecue sauce and onion tanglers.</p></li>
+<li><p class="dish"><span>Bacon Cheeseburger</span><b>$15.99</b></p></li>
+<li><p class="dish"><span>Mushroom Swiss</span><b>$14.99</b></p></li>
+<li><p class="dish"><span>Patty Melt</span><b>$15.99</b></p></li>
+<li><p class="dish"><span>Classic Cheeseburger</span><b>$13.99</b></p><p class=desc>Fresh patty, choice of cheese, lettuce, tomato and onion.</p></li>
+<li><p class="dish"><span>Hamburger</span><b>$13.99</b></p></li>
+</ul></div>
+<div class="panel" role="tabpanel" id="p-sandwiches" aria-labelledby="t-sandwiches" hidden><ul>
+<li><p class="dish"><span>Loaded Steer</span><b>$16.99</b></p><p class=desc>Black Angus steak, mushrooms, onions and your choice of cheese.</p></li>
+<li><p class="dish"><span>Cheese Steak</span><b>$16.99</b></p><p class=desc>Chopped black Angus beef, onions, green pepper, tomato and cheese.</p></li>
+<li><p class="dish"><span>Dixie</span><b>$14.99</b></p><p class=desc>Slow-cooked pulled pork with coleslaw and BBQ sauce.</p></li>
+<li><p class="dish"><span>Cuban</span><b>$16.99</b></p></li>
+<li><p class="dish"><span>Reuben</span><b>$16.99</b></p></li>
+<li class=has-fav><p class="dish"><span>Chicken Bacon Ranch<svg class="fav" viewBox="0 0 30 24" role="img" aria-label="Talked about in reviews"><path d="M1 7h8l-1.4 15H2.4zM21 7h8l-1.4 15h-5.2z" fill="#f0a92b"/><path d="M10.500 4h9l-1.600 18.500h-5.800z" fill="#f6bd4c"/><path d="M.6 7.500a2.500 2.500 0 0 1 4.400-2.200A2.500 2.500 0 0 1 9.400 7.500zM20.600 7.500A2.500 2.500 0 0 1 25 5.300a2.500 2.500 0 0 1 4.400 2.200zM10 4.500a2.700 2.700 0 0 1 5-2.300 2.700 2.700 0 0 1 5 2.300z" fill="#fff" stroke="#17181b" stroke-width=".6"/></svg></span><b>$15.99</b></p><p class=desc>Grilled or crispy, with apple-smoked bacon, cheese and ranch.</p></li>
+<li><p class="dish"><span>Cordon Bleu</span><b>$15.99</b></p><p class=desc>Chicken with Canadian bacon, Swiss and mustard aioli.</p></li>
+<li><p class="dish"><span>Baja Sandwich</span><b>$15.99</b></p><p class=desc>Grilled chicken, bruschetta tomatoes, bacon, homemade spinach dip and mozzarella.</p></li>
+<li><p class="dish"><span>Chicken Parm</span><b>$15.99</b></p><p class=desc>Crispy chicken, roasted garlic marinara and mozzarella on garlic bread.</p></li>
+<li><p class="dish"><span>Spicy Chicken</span><b>$16.99</b></p></li>
+<li><p class="dish"><span>Traditional Chicken</span><b>$14.99</b></p></li>
+<li><p class="dish"><span>Birria Tacos</span><b>$14.99</b></p></li>
+<li><p class="dish"><span>BLT</span><b>$14.99</b></p></li>
+<li><p class="dish"><span>Adult Grilled Cheese</span><b>$11.99</b></p></li>
+</ul></div>
+<div class="panel" role="tabpanel" id="p-fish" aria-labelledby="t-fish" hidden><ul>
+<li class=has-fav><p class="dish"><span>Fish Tacos<svg class="fav" viewBox="0 0 30 24" role="img" aria-label="Talked about in reviews"><path d="M1 7h8l-1.4 15H2.4zM21 7h8l-1.4 15h-5.2z" fill="#f0a92b"/><path d="M10.500 4h9l-1.600 18.500h-5.800z" fill="#f6bd4c"/><path d="M.6 7.500a2.500 2.500 0 0 1 4.400-2.200A2.500 2.500 0 0 1 9.400 7.500zM20.600 7.500A2.500 2.500 0 0 1 25 5.300a2.500 2.500 0 0 1 4.400 2.200zM10 4.500a2.700 2.700 0 0 1 5-2.300 2.700 2.700 0 0 1 5 2.300z" fill="#fff" stroke="#17181b" stroke-width=".6"/></svg></span><b>$14.99</b></p><p class=desc>Beer battered cod in a warm tortilla with jalapeño and chipotle cream sauce.</p></li>
+<li><p class="dish"><span>Fish and Chips</span><b>$14.99</b></p><p class=desc>Three pieces of beer battered cod with coleslaw.</p></li>
+<li><p class="dish"><span>All-you-can-eat fish</span><b>$14.99</b></p></li>
+<li><p class="dish"><span>Cod Sandwich</span><b>$14.99</b></p></li>
+<li><p class="dish"><span>White Fish Sandwich</span><b>$13.99</b></p></li>
+<li><p class="dish"><span>Shrimp Tacos</span><b>$16.99</b></p><p class=desc>Grilled Cajun shrimp with chipotle and jalapeño cream sauce.</p></li>
+<li><p class="dish"><span>Shrimp Dinner</span><b>$16.99</b></p><p class=desc>Sautéed or beer battered, with coleslaw and cocktail sauce.</p></li>
+</ul></div>
+<div class="panel" role="tabpanel" id="p-pizza" aria-labelledby="t-pizza" hidden><p class=panel-note>Thin or thick crust.</p><ul>
+<li><p class="dish"><span>Deluxe</span><b>$17.99</b></p><p class=desc>Pepperoni, sausage, onion, green pepper, black olives and mushrooms.</p></li>
+<li><p class="dish"><span>All Meat, thin</span><b>$18.99</b></p><p class=desc>Sausage, pepperoni, Canadian bacon and smoked bacon. Thick crust $16.99.</p></li>
+<li><p class="dish"><span>Baja Chicken, thin</span><b>$18.99</b></p><p class=desc>Grilled chicken, bacon, tomatoes, homemade spinach artichoke dip and Parmesan. Thick crust $17.99.</p></li>
+<li><p class="dish"><span>Sausage and Mushroom</span><b>$15.99</b></p></li>
+<li><p class="dish"><span>Pepperoni</span><b>$14.99</b></p></li>
+<li><p class="dish"><span>Sausage</span><b>$14.99</b></p></li>
+<li><p class="dish"><span>Build your own</span><b>$13.99</b></p><p class=desc>Starts as a cheese pizza. Pick your toppings.</p></li>
+</ul></div>
+<div class="panel" role="tabpanel" id="p-wraps" aria-labelledby="t-wraps" hidden><ul>
+<li><p class="dish"><span>Steakhouse Wrap</span><b>$16.99</b></p><p class=desc>Black Angus steak, cheddar, A1 and onion tanglers.</p></li>
+<li><p class="dish"><span>Chicken Bacon Wrap</span><b>$14.99</b></p><p class=desc>With applewood smoked bacon and ranch.</p></li>
+<li><p class="dish"><span>Buffalo Wrap</span><b>$14.99</b></p><p class=desc>With ranch and Frank&#x27;s Red Hot.</p></li>
+<li><p class="dish"><span>Southwest Wrap</span><b>$14.99</b></p><p class=desc>With green peppers and chipotle Southwest sauce.</p></li>
+<li><p class="dish"><span>Caesar Wrap</span><b>$14.99</b></p></li>
+<li><p class="dish"><span>Taco Salad Wrap</span><b>$14.99</b></p></li>
+<li><p class="dish"><span>Steakhouse Salad</span><b>$16.99</b></p><p class=desc>Black Angus steak, onion tanglers, tomato and cheddar.</p></li>
+<li><p class="dish"><span>Caesar Salad</span><b>$13.99</b></p></li>
+<li><p class="dish"><span>House Salad</span><b>$13.99</b></p><p class=desc>With grilled or crispy chicken.</p></li>
+<li><p class="dish"><span>Taco Salad</span><b>$12.99</b></p><p class=desc>In a fresh tortilla bowl.</p></li>
+</ul></div>
+<div class="panel" role="tabpanel" id="p-kids" aria-labelledby="t-kids" hidden><ul>
+<li><p class="dish"><span>Mini corn dogs</span><b>$8.99</b></p></li>
+<li><p class="dish"><span>Chicken tenders</span><b>$8.99</b></p></li>
+<li><p class="dish"><span>Grilled cheese</span><b>$8.99</b></p></li>
+<li><p class="dish"><span>Mac and cheese</span><b>$8.99</b></p></li>
+<li><p class="dish"><span>Taco</span><b>$8.99</b></p></li>
+<li><p class="dish"><span>One-piece fish</span><b>$10.99</b></p></li>
+</ul></div>
+      </div>
+    </div>
+    <p class="menu-foot"><a class="btn red" href="https://brotherspub.kwickmenu.com/">Order online for pickup</a><span>Prices from the pub’s online ordering page, December 2026.</span></p>
+  </div>
+</section>
+
+<section class="taps" id="taps">
+  <div class="wrap taps-head">
+    <h2>Sixteen taps. Pull one.</h2>
+    <p class="pour" aria-live="polite"><strong id="beerName">Spotted Cow</strong><span id="beerStyle">New Glarus farmhouse ale, from $5</span></p>
+  </div>
+  <div class="tap-scroll" id="tapScroll" tabindex="-1">
+    <div class="tap-row" id="tapRow">
+<button type="button" class="tap" style="--h:#f4f1e6;--t:#1c1c1c" data-beer="#e9b13c" data-name="Spotted Cow" data-style="New Glarus farmhouse ale" data-price="5" aria-pressed="false"><span class="handle"><span>Spotted Cow</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#f7f7f7;--t:#123a7a" data-beer="#f1c84f" data-name="Miller Lite" data-style="Milwaukee light lager" data-price="4" aria-pressed="false"><span class="handle"><span>Miller Lite</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#1d4fa3;--t:#fff" data-beer="#f3d05e" data-name="Bud Light" data-style="Light lager" data-price="4" aria-pressed="false"><span class="handle"><span>Bud Light</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#e4e7ea;--t:#a3141c" data-beer="#f3d05e" data-name="Michelob Ultra" data-style="Light lager" data-price="4" aria-pressed="false"><span class="handle"><span>Michelob Ultra</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#16305e;--t:#fff" data-beer="#e8a13a" data-name="Blue Moon" data-style="Belgian-style wheat" data-price="5" aria-pressed="false"><span class="handle"><span>Blue Moon</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#f28c1e;--t:#17181b" data-beer="#f2b632" data-name="Mango Cart" data-style="Mango wheat ale" data-price="5" aria-pressed="false"><span class="handle"><span>Mango Cart</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#2d6a4a;--t:#fff" data-beer="#d98a25" data-name="Lakefront IPA" data-style="Milwaukee IPA" data-price="5.50" aria-pressed="false"><span class="handle"><span>Lakefront IPA</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#f2c230;--t:#17181b" data-beer="#eeb04a" data-name="Beer Hug Hazy" data-style="Hazy IPA" data-price="5.50" aria-pressed="false"><span class="handle"><span>Beer Hug Hazy</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#c4161f;--t:#fff" data-beer="#eab13a" data-name="Brothers Golden" data-style="Golden ale with the pub’s name on it" data-price="5" aria-pressed="false"><span class="handle"><span>Brothers Golden</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#c4161f;--t:#fff" data-beer="#a8501a" data-name="Brothers Amber" data-style="Amber ale with the pub’s name on it" data-price="5" aria-pressed="false"><span class="handle"><span>Brothers Amber</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#7c1d16;--t:#fff" data-beer="#8f2f14" data-name="Appleton Red" data-style="Red ale" data-price="5.50" aria-pressed="false"><span class="handle"><span>Appleton Red</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#1f5a3a;--t:#fff" data-beer="#c67a22" data-name="Yuengling" data-style="Pennsylvania lager" data-price="5" aria-pressed="false"><span class="handle"><span>Yuengling</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#f0a92b;--t:#17181b" data-beer="#7a3512" data-name="Shiner Bock" data-style="Texas dark lager" data-price="5" aria-pressed="false"><span class="handle"><span>Shiner Bock</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#4c2465;--t:#fff" data-beer="#7a1f4a" data-name="Blackberry Cider" data-style="Sweet, dark and fruity" data-price="5" aria-pressed="false"><span class="handle"><span>Blackberry Cider</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#30343a;--t:#fff" data-beer="#241310" data-name="Widow Maker" data-style="Black ale from Michigan" data-price="5.50" aria-pressed="false"><span class="handle"><span>Widow Maker</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+<button type="button" class="tap" style="--h:#0c0c0d;--t:#f0d9a0" data-beer="#1a100d" data-name="Guinness" data-style="Irish stout" data-price="5.50" aria-pressed="false"><span class="handle"><span>Guinness</span></span><span class="collar" aria-hidden="true"></span><span class="spout" aria-hidden="true"></span></button>
+      <div class="stream" id="stream" aria-hidden="true"></div>
+      <svg class="glass" id="glass" viewBox="0 0 100 150" aria-hidden="true">
+        <defs><clipPath id="g"><path d="M8 4h84l-13 142H21z"/></clipPath></defs>
+        <g clip-path="url(#g)"><rect width="100" height="150" fill="rgba(255,255,255,.1)"/><g id="fill"><rect id="beer" y="26" width="100" height="130" fill="#e9b13c"/><rect y="10" width="100" height="20" fill="#fffaf0"/><circle cx="18" cy="12" r="9" fill="#fffaf0"/><circle cx="38" cy="10" r="10" fill="#fffaf0"/><circle cx="60" cy="11" r="10" fill="#fffaf0"/><circle cx="82" cy="12" r="9" fill="#fffaf0"/></g><path d="M20 14l9 122" stroke="#fff" stroke-width="5" opacity=".35"/></g>
+        <path d="M8 4l13 142h58L92 4" fill="none" stroke="#fff" stroke-width="3.500" opacity=".85"/>
+      </svg>
+      <div class="bartop" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="wrap taps-foot">Kegs change, so ask what’s pouring. This lineup comes from the pub’s online list.</p>
+</section>
+
+<section class="patio" id="patio">
+  <img class="lake" src="img/lake.webp" width="1600" height="1066" loading="lazy" alt="Wooden pier running out into a sunny lake">
+  <div class="wrap patio-in">
+    <div class="patio-text">
+      <h2>When it’s nice out, the wall goes up.</h2>
+      <p>Those glass garage doors open right onto a big patio on the west side of Shawano Lake. Come straight off the boat, still in your flip-flops.</p>
+      <p>Leashed dogs are welcome outside. This guy already ordered.</p>
+    </div>
+    <img class="dog" src="img/patio-dog.webp" width="900" height="1125" loading="lazy" alt="Happy red and white dog on a leash beside patio chairs">
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap story-in">
+    <h2>There really are brothers.</h2>
+    <div>
+      <p>In 2015 Jeff and Kathy White bought the old Landing Club on Lake Drive and renamed it for the two who’d be running it: their sons, Alex and Dustin.</p>
+      <p>A year later came the big addition, with the patio, the garage doors, room for live music and a whole lot more screens.</p>
+      <p class="proof"><b>4.6 stars from 861 Google reviews</b>, and 96% of 695 reviewers on Facebook recommend it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-in">
+    <div>
+      <h2>Come see us</h2>
+      <address>N5867 Lake Drive<br>Shawano, WI 54166</address>
+      <p><a class="phone" href="tel:+17155245212">(715) 524-5212</a></p>
+      <p class="btns"><a class="btn red" href="https://www.google.com/maps/search/?api=1&amp;query=Brothers%27+Pub+N5867+Lake+Dr+Shawano+WI+54166">Get directions</a><a class="btn dark-line" href="https://www.facebook.com/brotherspub2015/">Facebook</a></p>
+      <p class="fine">Dine in, order for pickup, or sit outside.</p>
+    </div>
+    <div>
+      <p class="status dark" id="status2"></p>
+      <table id="hours"><caption class="sr">Opening hours</caption><tbody>
+<tr data-day="1"><th scope="row">Monday</th><td>11 am to 8 pm</td></tr>
+<tr data-day="2"><th scope="row">Tuesday</th><td>11 am to 10 pm</td></tr>
+<tr data-day="3"><th scope="row">Wednesday</th><td>11 am to 8 pm</td></tr>
+<tr data-day="4"><th scope="row">Thursday</th><td>11 am to 9 pm</td></tr>
+<tr data-day="5"><th scope="row">Friday</th><td>11 am to 9 pm</td></tr>
+<tr data-day="6"><th scope="row">Saturday</th><td>Noon to 8 pm</td></tr>
+<tr data-day="0"><th scope="row">Sunday</th><td>11 am to 8 pm</td></tr>
+      </tbody></table>
+      <p class="fine">Kitchen and holiday hours can differ. Call ahead if it’s late.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-name">Brothers’ Pub</p>
+    <p>Concept design, not the official website. Menu, prices and hours come from the pub’s online ordering page. Other details come from its Facebook page, Travel Wisconsin, BringFido, Google and a July 2016 Shawano newspaper story. All of it is for the owner to confirm.</p>
+    <p>Photos are free stock from Pexels, including work by Mohit Marwaha and Ananthu. They are not photos of Brothers’ Pub.</p>
+  </div>
+</footer>
+
+<div class="callbar"><a href="tel:+17155245212">Call</a><a href="https://brotherspub.kwickmenu.com/">Order</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Brothers%27+Pub+N5867+Lake+Dr+Shawano+WI+54166">Directions</a></div>
+<script src="script.js"></script>
 </body>
 </html>
