@@ -1,0 +1,58 @@
+<section class="fetch" id="fetch">
+  <div class="wrap">
+    <h2>Send the dog for dinner</h2>
+    <p class="section-note">Throw the ball. Whatever comes back is what you're having.</p>
+    <div class="yard">
+      <svg viewBox="0 0 900 330" role="img" aria-label="A red retriever waiting on the grass beside Pike Lake">
+        <path d="M0 0H900V170H0Z" fill="#bfe9f8"/><path d="M0 132Q70 96 150 120T330 108T520 122T710 100T900 124V170H0Z" fill="#2f5d50"/>
+        <path d="M0 160H900V215H0Z" fill="#4aa9cf"/><path d="M60 178H190M300 190H460M560 176H640M700 196H850" stroke="#d8f3fc" stroke-width="4" stroke-linecap="round"/>
+        <path d="M0 208Q220 192 450 206T900 200V330H0Z" fill="#5f9a4a"/><path d="M0 262Q260 246 520 262T900 254V330H0Z" fill="#4f863d"/>
+        <g stroke="#7a4b2a" stroke-width="9"><path d="M0 214H900" stroke-width="7"/><path d="M0 238H900" stroke-width="7"/><path d="M40 200V256M190 200V256M340 200V256M490 200V256M640 200V256M790 200V256"/></g>
+        <ellipse id="ft-shade" rx="78" ry="9" fill="#2f5a25"/>
+        <g id="ft-dog"><g id="ft-body">
+          <path id="ft-tail" d="M-62-72Q-104-92-122-128Q-126-78-96-54Q-80-44-60-54Z" fill="#a63d1c"/>
+          <g stroke="#8a2f14" stroke-width="15" stroke-linecap="round"><path class="lg" d="M-42-42V-4"/><path class="lg" d="M44-42V-4"/></g>
+          <path d="M-70-66Q-64-96-20-92Q30-96 62-100Q82-92 74-60Q66-36 34-34Q-10-24-46-34Q-72-42-70-66Z" fill="#b8461f"/>
+          <path d="M-20-32Q10-16 48-34Q40-48 0-44Z" fill="#a63d1c"/>
+          <g stroke="#b8461f" stroke-width="17" stroke-linecap="round"><path class="lg" d="M-54-46V-4"/><path class="lg" d="M56-46V-4"/></g>
+          <path d="M44-94Q54-126 80-140L104-112Q92-92 78-72Z" fill="#b8461f"/><path d="M50-101L88-82L82-71L46-89Z" fill="#8fdcf7"/>
+          <path d="M70-140Q84-160 108-152Q122-148 126-136L148-130Q156-122 146-114Q124-106 104-110Q78-112 70-140Z" fill="#c4502a"/>
+          <path d="M82-146Q64-138 66-108Q74-94 88-104Q96-124 94-142Z" fill="#8a2f14"/><circle cx="112" cy="-137" r="4" fill="#1b1a22"/><ellipse cx="149" cy="-127" rx="6" ry="5" fill="#1b1a22"/><path d="M146-114Q132-108 118-112" stroke="#6b2310" stroke-width="3" fill="none"/>
+        </g></g>
+        <circle id="ft-ball" r="11" fill="#e8f24a" stroke="#7d8a10" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="ft-row"><button class="btn" id="ft-go" type="button">Throw the ball</button><p class="ft-say" id="ft-say" aria-live="polite">He's ready when you are.</p></div>
+  </div>
+  <script>
+  (function(){
+    var D=[['Cheese curds','Always a good first throw.'],['Bourbon shrimp street tacos','He likes the fancy ones.'],['A mushroom and Swiss burger','And he did not even take a bite.'],['Pizza fry','Big enough to share.'],['A hot honey clucker','Sweet, spicy, slightly drooled on.'],['The Friday battered fish','Fetched straight from the fryer.'],['Cheesecake rolls','Dessert first. Good dog.'],['An epic ham and cheese','He would like the crust, please.']];
+    var $=function(i){return document.getElementById(i);},dog=$('ft-dog'),body=$('ft-body'),ball=$('ft-ball'),shade=$('ft-shade'),go=$('ft-go'),say=$('ft-say'),legs=document.querySelectorAll('.lg'),tail=$('ft-tail');
+    var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,last=-1,home=150,ground=300;
+    function pose(x,dir,run){
+      var hop=run?Math.abs(Math.sin(run))*12:0;
+      dog.setAttribute('transform','translate('+x+' '+(ground-hop)+') scale('+dir+' 1)');shade.setAttribute('cx',x);shade.setAttribute('cy',ground);
+      legs.forEach(function(l,i){l.setAttribute('transform','rotate('+(run?Math.sin(run+(i%2?0:2.4)+(i>1?.6:0))*32:0)+' '+[-42,44,-54,56][i]+' -46)');});
+    }
+    function mouth(x,dir){ball.setAttribute('cx',x+dir*146);ball.setAttribute('cy',ground-110);}
+    function rest(){pose(home,1,0);ball.setAttribute('cx',home+168);ball.setAttribute('cy',ground-6);}
+    function serve(){var n;do{n=Math.floor(Math.random()*D.length);}while(n===last);last=n;say.innerHTML='<b></b> <span></span>';say.firstChild.textContent=D[n][0]+'.';say.lastChild.textContent=D[n][1];go.disabled=false;go.textContent='Throw it again';}
+    rest();
+    go.addEventListener('click',function(){
+      if(calm){serve();return;}
+      go.disabled=true;say.textContent='Go get it!';
+      var land=640+Math.random()*90,t0=null,sx=home+168,far=land-150;
+      requestAnimationFrame(function step(t){
+        if(t0===null)t0=t;var s=(t-t0)/1000;
+        if(s<.9){var k=s/.9;ball.setAttribute('cx',sx+(land-sx)*k);ball.setAttribute('cy',ground-6-Math.sin(k*Math.PI)*230);}
+        if(s<.35)pose(home,1,0);
+        else if(s<1.6){pose(home+(far-home)*(s-.35)/1.25,1,s*17);if(s>=.9){ball.setAttribute('cx',land);ball.setAttribute('cy',ground-6);}}
+        else if(s<3){var x=far+(home+60-far)*(s-1.6)/1.4;pose(x,-1,s*17);mouth(x,-1);}
+        else{rest();serve();wag();return;}
+        requestAnimationFrame(step);
+      });
+    });
+    function wag(){var a=null;requestAnimationFrame(function w(t){if(a===null)a=t;var s=(t-a)/1000;tail.setAttribute('transform','rotate('+(s<1.4?Math.sin(s*26)*13:0)+' -62 -62)');if(s<1.4&&!go.disabled)requestAnimationFrame(w);else tail.removeAttribute('transform');});}
+  })();
+  </script>
+</section>

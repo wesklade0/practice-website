@@ -1,0 +1,38 @@
+<section class="bear" id="hungry">
+  <div class="wrap bear-grid">
+    <svg class="bear-svg" viewBox="0 0 420 430" aria-hidden="true">
+      <ellipse cx="210" cy="416" rx="170" ry="12" fill="#c3d2e0"/>
+      <g fill="#5d381f"><ellipse cx="140" cy="396" rx="48" ry="24"/><ellipse cx="280" cy="396" rx="48" ry="24"/></g>
+      <ellipse id="hb-body" cx="210" cy="310" rx="112" ry="100" fill="#7a4a2a"/><ellipse id="hb-tum" cx="210" cy="326" rx="70" ry="66" fill="#c99a6b"/>
+      <g stroke="#6b3f22" stroke-width="40" stroke-linecap="round" fill="none"><path id="hb-la" d="M122 262Q92 300 118 336"/><path id="hb-ra" d="M298 262Q328 300 302 336"/></g>
+      <circle cx="122" cy="96" r="32" fill="#7a4a2a"/><circle cx="298" cy="96" r="32" fill="#7a4a2a"/><circle cx="122" cy="98" r="17" fill="#c99a6b"/><circle cx="298" cy="98" r="17" fill="#c99a6b"/>
+      <ellipse cx="210" cy="156" rx="108" ry="94" fill="#7a4a2a"/><ellipse cx="210" cy="190" rx="58" ry="44" fill="#d9b185"/>
+      <circle cx="166" cy="142" r="10" fill="#2b1b12"/><circle cx="254" cy="142" r="10" fill="#2b1b12"/><circle cx="169" cy="138" r="3" fill="#fff"/><circle cx="257" cy="138" r="3" fill="#fff"/>
+      <g id="hb-brow" stroke="#2b1b12" stroke-width="7" stroke-linecap="round"><path d="M150 120L178 118"/><path d="M270 120L242 118"/></g>
+      <ellipse cx="210" cy="168" rx="17" ry="12" fill="#2b1b12"/><ellipse id="hb-mouth" cx="210" cy="203" rx="17" ry="3" fill="#5c1520"/>
+      <path d="M116 88Q122 18 210 16Q298 18 304 88Q210 58 116 88Z" fill="#d7263d"/><path d="M108 94Q210 52 312 94L306 112Q210 74 114 112Z" fill="#fff"/><circle cx="210" cy="16" r="17" fill="#fff"/>
+      <path d="M118 226Q210 268 302 226L306 252Q210 298 114 252Z" fill="#d7263d"/><path d="M248 262L292 252L306 340L268 348Z" fill="#b01e32"/><path d="M274 344l2 14M288 341l2 14M301 338l2 14" stroke="#b01e32" stroke-width="6"/>
+    </svg>
+    <div>
+      <h2>How hungry are you?</h2>
+      <label for="hb-range" class="section-note">Slide from a nibble to a full winter's nap.</label>
+      <input type="range" id="hb-range" min="0" max="4" step="1" value="2" aria-describedby="hb-level">
+      <p class="hb-level" id="hb-level"></p>
+      <div aria-live="polite" class="hb-say"><h3 id="hb-dish"></h3><p id="hb-text"></p></div>
+      <a class="btn" href="#menu">See the menu</a>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var S=[['Just a nibble','Pie and a cup of coffee','Homemade pie counts as a small meal here.'],['A little hungry','Stuffed French toast','With strawberries, any time of day.'],['Pretty hungry','The Bear skillet','The one with our name on it.'],['Hungry as a bear','The Hungry Bear burger','Bacon, hash browns and an egg, all on one bun.'],['Just woke up from winter','Chicken fried steak, then pie','Bring a friend, or don\'t.']];
+    var $=function(i){return document.getElementById(i);},r=$('hb-range'),A=function(e,o){for(var k in o)e.setAttribute(k,o[k]);};
+    function draw(){
+      var v=+r.value;$('hb-level').textContent=S[v][0];$('hb-dish').textContent=S[v][1];$('hb-text').textContent=S[v][2];r.setAttribute('aria-valuetext',S[v][0]);
+      A($('hb-mouth'),{ry:3+v*6,cy:203+v*2,rx:17+v*3});A($('hb-body'),{rx:124-v*6});A($('hb-tum'),{rx:80-v*6});
+      var b=$('hb-brow').children;b[0].setAttribute('d','M150 '+(124-v*5)+'L178 '+(116+v*3));b[1].setAttribute('d','M270 '+(124-v*5)+'L242 '+(116+v*3));
+      var y=336-v*26;$('hb-la').setAttribute('d','M122 262Q'+(92-v*6)+' '+(300-v*4)+' '+(118-v*13)+' '+y);$('hb-ra').setAttribute('d','M298 262Q'+(328+v*6)+' '+(300-v*4)+' '+(302+v*13)+' '+y);
+    }
+    r.addEventListener('input',draw);draw();
+  })();
+  </script>
+</section>
