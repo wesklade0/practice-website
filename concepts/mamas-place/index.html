@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- CONCEPT ONLY: keep search engines from listing this page -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Concept: Mama's Place | Hometown bar on Main Street, Wittenberg, WI</title>
-  <meta name="description" content="Mama's Place: a homey bar on Main Street in Wittenberg, Wisconsin. Cold drinks, warm food, and a seat that feels like yours.">
+  <title>Concept: Mama's Place | Hometown bar on Main Street, Elderon, WI</title>
+  <meta name="description" content="Mama's Place: a homey bar on Main Street in Elderon, Wisconsin. Cold drinks, warm food, and a seat that feels like yours.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=Yeseva+One&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/pie.jpg">
+  <link rel="preload" as="image" href="img/burger-basket.webp">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="demo-ribbon"><strong>Concept design, not their official site.</strong> A sample made to show Mama's Place what a website could look like. Facts come from public listings; photos are stock from Unsplash.</div>
+  <div class="demo-ribbon"><strong>Concept design, not their official site.</strong> A sample made to show Mama's Place what a website could look like. Facts come from public listings; photos are stock.</div>
 
   <header class="top">
     <a class="brand" href="#top" aria-label="Mama's Place, home">
@@ -22,9 +22,13 @@
       <span class="brand-text">Mama's Place</span>
     </a>
     <nav aria-label="Main">
-      <a href="#tonight">Tonight</a>
-      <a href="#kitchen">The kitchen</a>
-      <a href="#visit">Find us</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-controls="main-links" aria-expanded="false">Menu</button>
+      <div class="links" id="main-links">
+        <a href="#tonight">Tonight</a>
+        <a href="#kitchen">The kitchen</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Find us</a>
+      </div>
       <a class="btn btn-red" href="tel:+17154546822">Call (715) 454-6822</a>
     </nav>
   </header>
@@ -32,12 +36,12 @@
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <p class="kicker">9312 Main Street &middot; Wittenberg, Wisconsin</p>
+        <p class="kicker">9312 Main Street &middot; Elderon, Wisconsin</p>
         <h1>Pull up a chair.<br><span>You're family here.</span></h1>
         <p class="hero-lead">A hometown tavern with a kitchen-table heart. Cold drinks, warm plates, and the kind of welcome that makes Main Street feel like home.</p>
         <div class="hero-actions">
           <a class="btn btn-red" href="#tonight">What's cooking tonight</a>
-          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=9312+Main+St+Wittenberg+WI+54499">Get directions</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Mama%27s+Place+9312+Main+St+Wittenberg+WI+54499">Get directions</a>
         </div>
         <div class="rating" aria-label="4.7 out of 5 stars from 72 Google reviews">
           <span class="rating-num">4.7</span>
@@ -45,8 +49,8 @@
         </div>
       </div>
       <figure class="hero-photo">
-        <img src="img/pie.jpg" alt="A lattice-top pie with one slice cut out, on a dark slate board (stock photo)">
-        <figcaption class="note">fresh out of<br>the oven&hellip;</figcaption>
+        <img src="img/burger-basket.webp" alt="A crispy chicken sandwich and onion rings in a red basket lined with gingham paper (stock photo)">
+        <figcaption class="note">order up,<br>hon!</figcaption>
       </figure>
     </section>
 
@@ -88,14 +92,14 @@
         </div>
         <div class="tiles">
           <article class="tile reveal">
-            <img src="img/fish-fry.webp" alt="Golden fried fish with fries, lemon and tartar sauce (stock photo)" loading="lazy">
+            <img src="img/fish.webp" alt="Golden battered fish with fries and a lemon wedge (stock photo)" loading="lazy">
             <h3>The Friday fish fry</h3>
-            <p>A Wisconsin must. Crispy, golden and best with an old fashioned on the side.</p>
+            <p>Cod, haddock, perch or bluegill. Best with an old fashioned on the side.</p>
           </article>
           <article class="tile reveal">
-            <img src="img/bacon-skillet.jpg" alt="An egg in a small cast iron skillet with strips of bacon (stock photo)" loading="lazy">
-            <h3>Comfort off the grill</h3>
-            <p>Simple food done right, the way Mama would make it if you stopped by her kitchen.</p>
+            <img src="img/wings.webp" alt="A bowl of sauced chicken wings with ranch and hot sauce (stock photo)" loading="lazy">
+            <h3>Wings, burgers and pizza</h3>
+            <p>Bar food a notch above, plus cheese curds and chicken sandwiches.</p>
           </article>
           <article class="tile reveal">
             <img src="img/coffee.webp" alt="Three friends clinking coffee cups over a table (stock photo)" loading="lazy">
@@ -107,11 +111,23 @@
       </div>
     </section>
 
-    <section class="quote reveal">
+    <section class="quote reveal" id="reviews">
       <div class="wrap">
-        <p class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-        <blockquote>&ldquo;A favorite review from a happy regular would go right here.&rdquo;</blockquote>
-        <p class="who">Google review <span class="tag">Placeholder</span></p>
+        <h2>What folks are saying</h2>
+        <div class="quotes">
+          <figure>
+            <blockquote>&ldquo;Great little country bar right along the snowmobile trail.&rdquo;</blockquote>
+            <figcaption class="who">Bryan W., Google review</figcaption>
+          </figure>
+          <figure>
+            <blockquote>&ldquo;The baked Cod was scrumptious.&rdquo;</blockquote>
+            <figcaption class="who">Dale B., Google review</figcaption>
+          </figure>
+          <figure>
+            <blockquote>&ldquo;They make a great old fashioned as well!&rdquo;</blockquote>
+            <figcaption class="who">Carl K., Google review</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -120,7 +136,7 @@
         <div class="reveal">
           <p class="script">come on in</p>
           <h2>Find Mama's</h2>
-          <address>9312 Main Street<br>Wittenberg, WI 54499</address>
+          <address>9312 Main Street, Elderon<br><small>Mailing address: Wittenberg, WI 54499</small></address>
           <p class="big-phone"><a href="tel:+17154546822">(715) 454-6822</a></p>
           <table class="hours">
             <caption>Hours <span class="tag">Placeholder</span></caption>
@@ -131,12 +147,12 @@
             </tbody>
           </table>
           <div class="visit-actions">
-            <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=9312+Main+St+Wittenberg+WI+54499">Open in Google Maps</a>
+            <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Mama%27s+Place+9312+Main+St+Wittenberg+WI+54499">Open in Google Maps</a>
             <a class="btn btn-ghost" href="tel:+17154546822">Call the bar</a>
           </div>
         </div>
         <div class="map reveal">
-          <iframe title="Map to Mama's Place, 9312 Main St, Wittenberg WI" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=9312+Main+St,+Wittenberg,+WI+54499&amp;z=15&amp;output=embed"></iframe>
+          <iframe title="Map to Mama's Place, 9312 Main St, Elderon WI" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Mama%27s+Place,+9312+Main+St,+Wittenberg,+WI+54499&amp;z=14&amp;output=embed"></iframe>
         </div>
       </div>
     </section>
@@ -146,11 +162,11 @@
     <div class="wrap foot-grid">
       <div>
         <p class="foot-brand">Mama's Place</p>
-        <p>9312 Main St, Wittenberg, WI 54499 &middot; (715) 454-6822</p>
+        <p>9312 Main St, Elderon (mail: Wittenberg, WI 54499) &middot; (715) 454-6822</p>
       </div>
       <div class="foot-note">
-        <p><strong>Concept design, not their official site.</strong> Made as a sample for Mama's Place. Name, address, phone and rating come from public listings. Specials, hours, food descriptions and the review quote are placeholders.</p>
-        <p>Photos: stock images from <a href="https://unsplash.com">Unsplash</a> (not photos of Mama's Place or its food).</p>
+        <p><strong>Concept design, not their official site.</strong> Made as a sample for Mama's Place. Name, address, phone, rating, reviews and the food types come from public listings. Nightly specials and hours are placeholders.</p>
+        <p>Photos: free stock images (not photos of Mama's Place or its food).</p>
       </div>
     </div>
   </footer>
