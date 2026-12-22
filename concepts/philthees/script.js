@@ -10,32 +10,60 @@
     return { day: days[get("weekday")], hour: Number(get("hour")) % 24, minute: Number(get("minute")) };
   }
 
-  // Status: public listing says doors open at 4 PM. Closing time is unknown,
-  // so this assumes "open from 4 PM until late" (placeholder: 2 AM).
-  var OPEN_HOUR = 16;
+  // Hours from public listings, by day (0 = Sunday), in hours. 25 = 1 AM the next day.
+  var HOURS = { 0: [13, 22], 3: [16, 24], 4: [16, 24], 5: [16, 25], 6: [13, 25] };
+  var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function clock(h) { return (h % 12 || 12) + (h % 24 < 12 ? " AM" : " PM"); }
+
   var dot = document.getElementById("statusDot");
   var text = document.getElementById("statusText");
   function updateStatus() {
     var now = centralNow();
     var mins = now.hour * 60 + now.minute;
-    var open = mins >= OPEN_HOUR * 60 || mins < 2 * 60;
-    dot.classList.toggle("open", open);
+    var today = HOURS[now.day], before = HOURS[(now.day + 6) % 7];
+    var lateNight = before && mins < (before[1] - 24) * 60;
+    var open = lateNight || (today && mins >= today[0] * 60 && mins < today[1] * 60);
+    dot.classList.toggle("open", !!open);
     if (open) {
       text.textContent = "Open now · come on in";
-    } else {
-      var left = OPEN_HOUR * 60 - mins;
+    } else if (today && mins < today[0] * 60) {
+      var left = today[0] * 60 - mins;
       var h = Math.floor(left / 60), m = left % 60;
       text.textContent = "Doors open in " + (h ? h + "h " : "") + m + "m";
+    } else {
+      var next = (now.day + 1) % 7;
+      while (!HOURS[next]) next = (next + 1) % 7;
+      text.textContent = "Opens " + DAY_NAMES[next] + " at " + clock(HOURS[next][0]);
     }
   }
   updateStatus();
   setInterval(updateStatus, 30000);
 
-  // Highlight tonight's card (after midnight still counts as the night before).
+  // Highlight tonight's card, or the next open night when the bar is closed that day.
+  // After midnight still counts as the night before.
   var cn = centralNow();
   var night = cn.hour < 4 ? (cn.day + 6) % 7 : cn.day;
+  var label = HOURS[night] ? "Tonight" : "Next up";
+  while (!HOURS[night]) night = (night + 1) % 7;
   var card = document.querySelector('.night[data-day="' + night + '"]');
-  if (card) card.classList.add("today");
+  if (card) {
+    card.classList.add("today");
+    card.querySelector(".night-day").textContent += " · " + label;
+  }
+
+  // Phone menu
+  var hdr = document.querySelector(".top");
+  var menuBtn = document.getElementById("menuBtn");
+  function setMenu(open) {
+    hdr.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!hdr.classList.contains("menu-open")); });
+  hdr.querySelectorAll(".links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("click", function (e) { if (!hdr.contains(e.target)) setMenu(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 760) setMenu(false); });
 
   // Who's buying the next round?
   var crew = ["Jake", "Becca", "Big Mike"];
