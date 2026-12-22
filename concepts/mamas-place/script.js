@@ -7,7 +7,7 @@
     2: { day: "Tuesday", title: "Taco Tuesday", desc: "Seasoned beef tacos, chips and salsa. Add a pitcher for the table.", time: "Kitchen 4 to 9 pm" },
     3: { day: "Wednesday", title: "Wing Night", desc: "Bone-in wings tossed in mild, hot or garlic parmesan, with ranch or blue cheese.", time: "Kitchen 4 to 9 pm" },
     4: { day: "Thursday", title: "Mama's Meatloaf", desc: "A thick slice of homemade meatloaf, mashed potatoes and green beans.", time: "Kitchen 4 to 9 pm" },
-    5: { day: "Friday", title: "Friday Fish Fry", desc: "Beer-battered cod, coleslaw, rye bread and your pick of fries or potato pancakes.", time: "Kitchen 4 to 9 pm" },
+    5: { day: "Friday", title: "Friday Fish Fry", desc: "Pick your fish: cod, haddock, perch or bluegill. Coleslaw, rye bread and fries or potato pancakes.", time: "Kitchen 4 to 9 pm" },
     6: { day: "Saturday", title: "Broasted Chicken", desc: "Four-piece broasted chicken dinner with coleslaw and a dinner roll.", time: "Kitchen 4 to 9 pm" }
   };
 
@@ -47,6 +47,20 @@
     });
   });
   show(new Date().getDay());
+
+  // Phone menu
+  var hdr = document.querySelector(".top");
+  var menuBtn = document.getElementById("menu-btn");
+  function setMenu(open) {
+    hdr.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.textContent = open ? "Close" : "Menu";
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!hdr.classList.contains("menu-open")); });
+  hdr.querySelectorAll(".links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("click", function (e) { if (!hdr.contains(e.target)) setMenu(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 820) setMenu(false); });
 
   // Reveal sections as they scroll into view.
   var items = document.querySelectorAll(".reveal");
