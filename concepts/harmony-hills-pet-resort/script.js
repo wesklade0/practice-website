@@ -115,3 +115,70 @@ if ("IntersectionObserver" in window && !reduce) {
 } else {
   items.forEach(function (el) { el.classList.add("in"); });
 }
+
+// 4. Phone menu.
+var hdr = document.querySelector(".top");
+var menuBtn = document.getElementById("menu-btn");
+function setMenu(open) {
+  hdr.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+}
+menuBtn.addEventListener("click", function () { setMenu(!hdr.classList.contains("menu-open")); });
+hdr.querySelectorAll(".links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+document.addEventListener("click", function (e) { if (!hdr.contains(e.target)) setMenu(false); });
+window.addEventListener("resize", function () { if (window.innerWidth > 900) setMenu(false); });
+
+// 5. "Open for drop-off now?" line and the holiday card, both driven by hours.js (Wisconsin time).
+function wisconsinNow() {
+  var p = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+    .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+  return { date: p.year + "-" + p.month + "-" + p.day, hour: Number(p.hour) + Number(p.minute) / 60 };
+}
+function windowsFor(date) {
+  if (HOURS.special[date]) return HOURS.special[date];
+  return HOURS.week[new Date(date + "T12:00:00Z").getUTCDay()];
+}
+function addDays(date, n) {
+  var d = new Date(date + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function clock(h) { return (h % 12 || 12) + (h < 12 ? " AM" : " PM"); }
+function showStatus() {
+  var now = wisconsinNow();
+  var text = "";
+  var open = false;
+  windowsFor(now.date).forEach(function (w) {
+    if (text) return;
+    if (now.hour >= w[0] && now.hour < w[1]) { open = true; text = "Open for drop-off and pickup until " + clock(w[1]); }
+    else if (now.hour < w[0]) text = "Next drop-off and pickup: today at " + clock(w[0]);
+  });
+  for (var i = 1; !text && i < 8; i++) {
+    var day = addDays(now.date, i);
+    var next = windowsFor(day)[0];
+    if (next) {
+      var name = i === 1 ? "tomorrow" : new Date(day + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+      text = "Next drop-off and pickup: " + name + " at " + clock(next[0]);
+    }
+  }
+  document.getElementById("status-text").textContent = text;
+  document.getElementById("status").classList.toggle("is-open", open);
+
+  var h = HOURS.holiday;
+  var show = now.date >= h.showFrom && now.date <= h.showUntil;
+  document.getElementById("holiday").hidden = !show;
+}
+document.getElementById("holiday-title").textContent = HOURS.holiday.title;
+document.getElementById("holiday-note").textContent = HOURS.holiday.note;
+HOURS.holiday.rows.forEach(function (row) {
+  var li = document.createElement("li");
+  li.innerHTML = "<span></span><strong></strong>";
+  li.firstChild.textContent = row[0];
+  li.lastChild.textContent = row[1];
+  document.getElementById("holiday-list").appendChild(li);
+});
+showStatus();
+setInterval(showStatus, 60000);
