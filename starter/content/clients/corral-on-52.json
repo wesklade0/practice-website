@@ -1,0 +1,203 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Open every day. Closing time can move with the crowd.",
+  "closures": [],
+  "menu_note": "A sample from your posts and your reviews. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Burgers",
+      "items": [
+        {
+          "name": "The all-pork one",
+          "price": "",
+          "description": "A seared brat patty stacked with shaved ham and a double layer of the good stuff.",
+          "tag": "Corral original",
+          "photo": ""
+        },
+        {
+          "name": "Bacon burger",
+          "price": "",
+          "description": "Ask us to load it up with the new spread.",
+          "tag": "",
+          "photo": "/images/clients/corral-burger.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Fish fry",
+      "items": [
+        {
+          "name": "Lemon pepper perch",
+          "price": "",
+          "description": "",
+          "tag": "Guest favorite",
+          "photo": ""
+        },
+        {
+          "name": "Deep-fried cod",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/corral-fish.jpg"
+        },
+        {
+          "name": "Clam strips",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "For the brave",
+      "items": [
+        {
+          "name": "The food challenge",
+          "price": "",
+          "description": "Ask at the bar. We are not going to talk you out of it.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [
+    {
+      "title": "LOD Dart Tournament",
+      "date": "2027-01-30",
+      "time": "6:30 PM",
+      "text": "Call or message us on Facebook for details."
+    }
+  ],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "The absolute best fish fries we have had, great flavor in the breading and food all around, great service, and great atmosphere.",
+      "name": "A guest",
+      "source": "Restaurantji"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I get it to go?",
+      "a": "Yes, we do curbside pickup. Call it in."
+    },
+    {
+      "q": "Can we sit outside?",
+      "a": "Yes, there is outdoor seating when the weather is good."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "BarOrPub",
+    "name": "The Corral on 52",
+    "kind": "Bar and grill",
+    "town": "Aniwa",
+    "state": "WI",
+    "tagline": "Cold drinks, tasty food and a good time. Open every day.",
+    "intro": "A small country bar on Highway 52 with a fish fry people drive for, burgers that get a little out of hand, and a dart league crowd that will make room for you.",
+    "founded": "",
+    "price_range": "$",
+    "cuisine": "Burgers, fish fry, bar food",
+    "hero_image": "/images/clients/corral-road.jpg",
+    "hero_alt": "A two-lane highway at sunset",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 610-6286",
+    "text_ok": false,
+    "email": "sscorral52@yahoo.com",
+    "street": "168925 State Hwy 52",
+    "city_state_zip": "Aniwa, WI 54408",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/Corralon52",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#17150f",
+    "paper": "#f6f3ea",
+    "brand": "#1b1a17",
+    "accent": "#f3e6c4",
+    "accent_ink": "#17150f",
+    "second": "#14613f",
+    "display_font": "Overpass",
+    "display_weight": "900",
+    "body_font": "Overpass",
+    "radius": "8px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "3 PM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "3 PM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "3 PM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "3 PM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "3 PM",
+      "close": "2:30 AM",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": ""
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "corral-on-52/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "corral-on-52/section.html",
+        "nav": "Throw darts"
+      }
+    ]
+  }
+}

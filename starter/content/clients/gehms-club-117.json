@@ -1,0 +1,269 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "These are the hours listed online today. Holiday hours can go right here.",
+  "closures": [],
+  "menu_note": "From a menu posted online a while back, so prices are left off. Send the current one and it all goes in.",
+  "menu": [
+    {
+      "category": "Friday fish fry",
+      "items": [
+        {
+          "name": "Perch plate",
+          "price": "",
+          "description": "Light breading, small, medium or large.",
+          "tag": "Guest favorite",
+          "photo": "/images/clients/gehms-fish.jpg"
+        },
+        {
+          "name": "Bluegill plate",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Beer battered cod",
+          "price": "",
+          "description": "Two or three pieces.",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Poor man's lobster",
+          "price": "",
+          "description": "Boiled cod with melted butter.",
+          "tag": "Regulars love it",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Wings",
+      "items": [
+        {
+          "name": "Traditional, breaded or boneless",
+          "price": "",
+          "description": "BBQ, garlic parmesan, honey mustard, teriyaki, spicy ranch and more.",
+          "tag": "Wednesday",
+          "photo": "/images/clients/gehms-wings.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Steaks",
+      "items": [
+        {
+          "name": "Top sirloin",
+          "price": "",
+          "description": "With potato, vegetable and garlic bread.",
+          "tag": "",
+          "photo": "/images/clients/gehms-steak.jpg"
+        },
+        {
+          "name": "Sirloin for two",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Ribeye steak sandwich",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Burgers and baskets",
+      "items": [
+        {
+          "name": "Bacon cheeseburger",
+          "price": "",
+          "description": "On a toasted bun, or make it chicken.",
+          "tag": "",
+          "photo": "/images/clients/gehms-burgers.jpg"
+        },
+        {
+          "name": "Mushroom and Swiss",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Combo basket",
+          "price": "",
+          "description": "Onion rings, mushrooms, mozzarella sticks and more.",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "White cheddar cheese curds",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Fried green beans",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Sunday",
+      "items": [
+        {
+          "name": "Four-piece chicken dinner",
+          "price": "",
+          "description": "With potato, baked beans and coleslaw.",
+          "tag": "Sunday",
+          "photo": "/images/clients/gehms-chicken.jpg"
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [
+    {
+      "title": "Make your own stuffed teddy bear",
+      "date": "2026-12-24",
+      "time": "5 PM",
+      "text": "A craft class with Wildman Arts. Details are on our Facebook page."
+    }
+  ],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Friendly people, delicious fish fry (our first visit), great prices.",
+      "name": "A guest",
+      "source": "Restaurantji"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you have a kids menu?",
+      "a": "Yes, with fries on the side."
+    },
+    {
+      "q": "When is the next puzzle night?",
+      "a": "Follow us on Facebook or call. The next date can go right on this page."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "BarOrPub",
+    "name": "Gehm's Club 117",
+    "kind": "Bar and grill",
+    "town": "Bonduel",
+    "state": "WI",
+    "tagline": "Friday perch, Wednesday wings, and a table saved for puzzle night.",
+    "intro": "A small-town bar and grill at 117 North Cecil, on Highway 117. Come for the fish fry, bring the kids, and stay for whatever we have cooked up this month.",
+    "founded": "",
+    "price_range": "$",
+    "cuisine": "Fish fry, steaks, wings, burgers",
+    "hero_image": "/images/clients/gehms-bar.jpg",
+    "hero_alt": "Green stools along a wooden bar",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 758-2164",
+    "text_ok": false,
+    "email": "Jgehm74@gmail.com",
+    "street": "117 N Cecil St",
+    "city_state_zip": "Bonduel, WI 54107",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/club117bonduel",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#20151f",
+    "paper": "#faf7fa",
+    "brand": "#40203f",
+    "accent": "#ffb648",
+    "accent_ink": "#2b1500",
+    "second": "#7a2e62",
+    "display_font": "Lilita One",
+    "display_weight": "400",
+    "body_font": "Nunito Sans",
+    "radius": "12px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "8 PM",
+      "note": "Wing night"
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "8 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "9 PM",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "8 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "8 PM",
+      "note": "Chicken dinner"
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "gehms-club-117/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "gehms-club-117/section.html",
+        "nav": "Puzzle race"
+      }
+    ]
+  }
+}

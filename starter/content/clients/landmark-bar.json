@@ -1,0 +1,208 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Open daily at 11. Holidays may change that, so check here first.",
+  "closures": [],
+  "menu_note": "A short sample from what you post and what guests mention. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Specialty pizza",
+      "items": [
+        {
+          "name": "Chicken bacon ranch",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/landmark-pizza.jpg"
+        },
+        {
+          "name": "Landmark Ultimate Hamburger",
+          "price": "",
+          "description": "",
+          "tag": "House special",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Burgers",
+      "items": [
+        {
+          "name": "Burger on a toasted bun",
+          "price": "",
+          "description": "Guests say the toasted bun makes the difference.",
+          "tag": "Guest favorite",
+          "photo": "/images/clients/landmark-burger.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Soup of the day",
+      "items": [
+        {
+          "name": "Broccoli cheddar",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/landmark-bowl.jpg"
+        },
+        {
+          "name": "Chili",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Easy favorites",
+      "items": [
+        {
+          "name": "Grilled cheese and fries",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Chicken strips and fries",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "The burgers are so good and I love the toasted buns. It makes such a difference.",
+      "name": "A guest",
+      "source": "Restaurantji"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I get it to go?",
+      "a": "Yes. Call in your order and pick it up at the bar."
+    },
+    {
+      "q": "Are you open today?",
+      "a": "We open at 11 every day. Holidays may be different."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "BarOrPub",
+    "name": "Landmark Bar",
+    "kind": "Bar and grill",
+    "town": "Athens",
+    "state": "WI",
+    "tagline": "Soup on, pizza in the oven, open every day at 11.",
+    "intro": "Friendly bartenders, burgers on toasted buns, and something hot in the soup pot. Eat here or call it in and take it home.",
+    "founded": "",
+    "price_range": "$",
+    "cuisine": "Burgers, pizza, soup",
+    "hero_image": "/images/clients/landmark-soup.jpg",
+    "hero_alt": "Steam rising from a bowl of soup by a window",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 257-7436",
+    "text_ok": false,
+    "email": "",
+    "street": "117 Alfred St",
+    "city_state_zip": "Athens, WI 54411",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/landmarkbarathens",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#16202b",
+    "paper": "#f3f6f9",
+    "brand": "#1d3a5c",
+    "accent": "#f4c430",
+    "accent_ink": "#231a00",
+    "second": "#a32638",
+    "display_font": "Anton",
+    "display_weight": "400",
+    "body_font": "Libre Franklin",
+    "radius": "4px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": ""
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "landmark-bar/extra.css",
+    "sections": [
+      {
+        "after": "hero",
+        "file": "landmark-bar/section.html",
+        "nav": "Today's board"
+      }
+    ]
+  }
+}

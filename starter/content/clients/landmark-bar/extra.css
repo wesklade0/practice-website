@@ -1,0 +1,16 @@
+.display{font-size:clamp(4.4rem,21vw,11rem);line-height:.95;max-width:7ch}
+.board-sec{background:#dfe7ee}
+/* the grooved felt board that hangs behind the bar */
+.felt{background:repeating-linear-gradient(#14171b 0 15px,#0b0d10 15px 18px);border:14px solid #8c5a33;border-radius:4px;box-shadow:0 14px 30px rgba(22,32,43,.3);padding:1.6rem 1.25rem 1.9rem;min-height:23rem;color:#fff;text-align:center;max-width:860px;margin-inline:auto}
+.felt p{margin:0;max-width:none;overflow-wrap:anywhere}
+.lb-h{font:400 1.35rem/1.2 var(--body);font-weight:700;color:#f4c430;margin-top:1rem!important}
+.lb-h:first-child{margin-top:0!important}
+.lb-l{font:400 clamp(1.9rem,7.6vw,3.6rem)/1.2 var(--display);letter-spacing:.05em}
+.lb-note{font-size:1.15rem;margin-top:1.2rem!important}
+.owner{max-width:860px;margin:1.5rem auto 0;background:#fff;border-radius:var(--radius);padding:0 1.25rem}
+.owner summary{font-weight:700;padding:1rem 0;min-height:48px;cursor:pointer}
+.lb-form{display:grid;gap:1rem;padding-bottom:1.5rem}
+.lb-form label{font-weight:700;display:grid;gap:.35rem}
+.lb-form input{font:400 1.05rem var(--body);padding:.7rem;border:1.5px solid #64788c;border-radius:4px;min-width:0;width:100%}
+@media (min-width:700px){.lb-form{grid-template-columns:1fr 1fr}}
+@media (max-width:899px){.hero::before{background:linear-gradient(to top,#12263d 0%,rgba(22,44,72,.86) 45%,rgba(22,44,72,.62) 80%,rgba(22,44,72,.2))}}

@@ -1,0 +1,27 @@
+<section class="puzzle" id="puzzle">
+  <div class="wrap pz-grid">
+    <div>
+      <h2>Warm up for puzzle night</h2>
+      <p class="section-note">Tap two pieces to swap them. The clock starts on your first tap. The real thing is teams, a table and a much bigger box.</p>
+      <p class="pz-say" id="pz-say" aria-live="polite">Twelve pieces. Go when you're ready.</p>
+      <p class="actions"><button class="btn" id="pz-new" type="button">Mix it up again</button></p>
+    </div>
+    <div class="pz-board" id="pz-board" role="group" aria-label="Puzzle, three rows of four pieces"></div>
+  </div>
+  <script>
+  (function(){
+    var C=4,R=3,N=12,box=document.getElementById('pz-board'),say=document.getElementById('pz-say'),at=[],pick=-1,t0=0,done=false,tick;
+    for(var i=0;i<N;i++){(function(i){var b=document.createElement('button');b.type='button';b.addEventListener('click',function(){tap(i);});box.appendChild(b);})(i);}
+    function secs(){return Math.max(1,Math.round((Date.now()-t0)/1000));}
+    function draw(){[].forEach.call(box.children,function(b,i){var p=at[i];b.style.backgroundPosition=(p%C)/(C-1)*100+'% '+Math.floor(p/C)/(R-1)*100+'%';b.setAttribute('aria-pressed',String(i===pick));b.setAttribute('aria-label','Spot '+(i+1)+', piece '+(p+1)+(p===i?', in place':''));});}
+    function mix(){at=[];for(var i=0;i<N;i++)at.push(i);do{for(i=N-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=at[i];at[i]=at[j];at[j]=x;}}while(at.filter(function(p,i){return p===i;}).length>2);pick=-1;t0=0;done=false;clearInterval(tick);box.classList.remove('done');say.textContent="Twelve pieces. Go when you're ready.";draw();}
+    function tap(i){if(done)return;if(!t0){t0=Date.now();}
+      if(pick<0){pick=i;}else{var x=at[i];at[i]=at[pick];at[pick]=x;pick=-1;}
+      draw();
+      var ok=at.filter(function(p,i){return p===i;}).length;
+      if(ok===N){done=true;box.classList.add('done');say.textContent='Done in '+secs()+(secs()===1?' second. ':' seconds. ')+'Now bring that speed to puzzle night.';}
+      else say.textContent=ok+' of 12 in place.';}
+    document.getElementById('pz-new').addEventListener('click',mix);mix();
+  })();
+  </script>
+</section>
