@@ -39,9 +39,16 @@
       <span class="brand-text"><span class="brand-name">Coachlight</span><span class="brand-sub">Bar &amp; Grill · Shawano</span></span>
     </a>
     <nav aria-label="Main">
-      <a href="#tonight">Tonight</a>
-      <a href="#menu">Menu</a>
-      <a href="#visit">Hours &amp; directions</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-controls="main-links" aria-expanded="false">
+        <span class="bars" aria-hidden="true"><span></span></span>
+        <span class="menu-label">Menu</span>
+      </button>
+      <div class="links" id="main-links">
+        <a href="#tonight">Tonight</a>
+        <a href="#menu">Food</a>
+        <a href="#fun">Games &amp; music</a>
+        <a href="#visit">Hours &amp; directions</a>
+      </div>
       <a class="btn btn-lamp" href="tel:+17155243063">(715) 524-3063</a>
     </nav>
   </header>
@@ -53,14 +60,14 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span> <span id="open-status">On Lake Drive, by Shawano Lake</span></p>
         <h1>The light's on<br><em>at the Coachlight.</em></h1>
-        <p class="lede">Friday fish fry, Thursday wing night, broasted chicken by the dozen, and a seat at the bar with the game on. Pull up a stool.</p>
+        <p class="lede">Chicken dinners Wednesday, wing night Thursday, fish fry Friday, burgers Saturday, and a seat at the bar with the game on. Pull up a stool.</p>
         <div class="hero-cta">
           <a class="btn btn-lamp" href="#tonight">What's on tonight</a>
           <a class="btn btn-ghost" href="#visit">Get directions</a>
         </div>
-        <div class="stars" aria-label="Rated 4.4 out of 5 from 258 Google reviews">
+        <div class="stars" aria-label="Rated 4.4 out of 5 from 259 Google reviews">
           <span class="star-row" aria-hidden="true">★★★★<span class="half">★</span></span>
-          <span><strong>4.4</strong> from 258 reviews</span>
+          <span><strong>4.4</strong> from 259 Google reviews</span>
         </div>
       </div>
     </section>
@@ -142,19 +149,21 @@
       </div>
     </section>
 
-    <section class="bar">
+    <section class="bar" id="fun">
       <img class="bar-img" src="img/bulbs.webp" alt="A long bar lit by hanging filament bulbs" loading="lazy">
       <div class="bar-shade" aria-hidden="true"></div>
       <div class="wrap bar-inner">
         <div class="bar-copy reveal">
           <p class="kicker">At the bar</p>
           <h2>Old-school bar. <em>Easy company.</em></h2>
-          <p>Regulars talk about friendly, long-time bartenders and servers, Wisconsin sports on the TVs, a pool table, and music you can still talk over. Stop in after the lake, after work, or after the game.</p>
+          <p>There is always something going on: karaoke, music bingo, darts, volleyball and cornhole, with Wisconsin sports on the TVs. Stop in after the lake, after work, or after the game.</p>
           <ul class="perks">
-            <li>Packers, Bucks &amp; Brewers on TV</li>
-            <li>Pool table &amp; bar games</li>
-            <li>Outdoor seating</li>
-            <li>Plenty of parking</li>
+            <li>Karaoke</li>
+            <li>Music bingo</li>
+            <li>Volleyball</li>
+            <li>Cornhole</li>
+            <li>Darts &amp; pool</li>
+            <li>Wisconsin sports on TV</li>
           </ul>
         </div>
         <figure class="bar-drink reveal">
@@ -182,8 +191,8 @@
         <div class="hours-card reveal">
           <h3>Hours</h3>
           <table class="hours" id="hours">
-            <tr data-day="1"><td>Monday</td><td>Call to confirm</td></tr>
-            <tr data-day="2"><td>Tuesday</td><td>1 pm – 2 am</td></tr>
+            <tr data-day="1"><td>Monday</td><td>Closed</td></tr>
+            <tr data-day="2"><td>Tuesday</td><td>Closed</td></tr>
             <tr data-day="3"><td>Wednesday</td><td>1 pm – 2 am</td></tr>
             <tr data-day="4"><td>Thursday</td><td>1 pm – 2 am</td></tr>
             <tr data-day="5"><td>Friday</td><td>1 pm – 2:30 am</td></tr>
