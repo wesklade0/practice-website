@@ -46,6 +46,9 @@ h3 { font-size: 1.3rem; }
 .top nav { display: flex; align-items: center; gap: 1.4rem; font-weight: 700; }
 .top nav a { text-decoration: none; color: var(--teal-dark); }
 .top nav a:not(.nav-book):hover { color: var(--teal); }
+.links { display: contents; }
+.menu-btn { display: none; }
+main section[id] { scroll-margin-top: 76px; }
 .nav-book { background: var(--teal); color: #fff !important; padding: .55rem 1.1rem; border-radius: 999px; }
 .nav-book:hover { background: var(--teal-dark); }
 
@@ -273,7 +276,21 @@ cite { font-style: normal; font-weight: 800; color: #8a6a12; font-size: .9rem; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; padding-bottom: 72px; }
-  .top nav a:not(.nav-book) { display: none; }
+  /* The bottom bar already has "Book a groom", so the header shows the menu instead */
+  .top .nav-book { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .45rem 1rem; border: 0; border-radius: 999px; background: var(--teal); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+  .bars { position: relative; width: 16px; height: 12px; }
+  .bars::before, .bars::after, .bars span { content: ""; position: absolute; left: 0; right: 0; height: 2.5px; border-radius: 2px; background: #fff; transition: transform .25s, opacity .2s; }
+  .bars::before { top: 0; }
+  .bars span { top: 4.75px; }
+  .bars::after { bottom: 0; }
+  .menu-open .bars::before { transform: translateY(4.75px) rotate(45deg); }
+  .menu-open .bars span { opacity: 0; }
+  .menu-open .bars::after { transform: translateY(-4.75px) rotate(-45deg); }
+  .links { display: none; position: absolute; left: .6rem; right: .6rem; top: calc(100% + .4rem); flex-direction: column; gap: .2rem; padding: .6rem; background: var(--paper); border: 2px solid var(--teal); border-radius: var(--r); box-shadow: 0 18px 40px -10px rgba(8, 54, 60, .45); }
+  .menu-open .links { display: flex; }
+  .links a { display: block; padding: .9rem 1rem; border-radius: 14px; font-size: 1.1rem; }
+  .links a:hover, .links a:focus-visible { background: var(--cream); }
   .brand-name { font-size: 1.25rem; }
   .hero { padding: 2.2rem 0 5rem; }
   .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
