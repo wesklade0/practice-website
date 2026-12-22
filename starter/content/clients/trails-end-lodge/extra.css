@@ -1,0 +1,27 @@
+.display{font-size:clamp(4rem,19.5vw,8rem);line-height:.88;letter-spacing:0;text-transform:none;max-width:8ch}
+h2{font-size:clamp(2.6rem,10vw,4.4rem);line-height:1}
+.brand{font-size:1.7rem}
+.tr-sec{background:#20292e;color:#fff;overflow:hidden}
+.tr-sec h2,.tr-sec .section-note{color:#fff}
+.tr-pick{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 1.4rem}
+.tr-pick button{min-height:50px;padding:.4rem 1.15rem;border:2px solid #ffb02e;border-radius:7px;background:transparent;color:#fff;font:600 1.1rem var(--body);cursor:pointer}
+.tr-pick [aria-pressed=true]{background:#ffb02e;color:#241600}
+.tr-pick button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tr-view{line-height:0}
+.tr-view svg{width:100%;height:clamp(300px,38vw,520px)}
+.tr-view *{transition:fill .6s,stroke .6s}
+.tr-sky{fill:#8fc1dd}.tr-sun{fill:#fff3c4}.tr-hill{fill:#4e7d5c}.tr-trees{fill:#1f4a35}.tr-bank{fill:#5f8f4c}.tr-river{fill:#2f7196}.tr-roof{fill:#39434a}.tr-shine{stroke:#8fc4de;stroke-width:6;stroke-linecap:round}.tr-smoke{stroke:none}.tr-snow{opacity:0}
+[data-ride=sled] .tr-sky{fill:#31465c}[data-ride=sled] .tr-sun{fill:#e9f1f7}[data-ride=sled] .tr-hill{fill:#5d7890}[data-ride=sled] .tr-trees{fill:#26433f}[data-ride=sled] .tr-bank{fill:#f2f7fb}[data-ride=sled] .tr-river{fill:#dbe9f3}[data-ride=sled] .tr-roof{fill:#f2f7fb}[data-ride=sled] .tr-shine{stroke:#b9d0e0}[data-ride=sled] .tr-smoke{stroke:#aebfcd}
+[data-ride=sled] .tr-snow{opacity:1;animation:fall 5s linear infinite}
+@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(120px)}}
+.ride{opacity:0}
+[data-ride=boat] .boat,[data-ride=sled] .sled,[data-ride=truck] .truck,[data-ride=dog] .dog{opacity:1;animation:ride 1.7s cubic-bezier(.2,.6,.3,1)}
+@keyframes ride{from{transform:translateX(-700px)}}
+.tail{animation:wag .25s infinite alternate;transform-origin:560px 276px}
+@keyframes wag{to{transform:rotate(22deg)}}
+.tr-say{font:900 clamp(1.7rem,6.4vw,2.6rem)/1.12 var(--display);min-height:6rem;margin:1.4rem 0 0}
+@media (min-width:900px){.tr-say{min-height:3rem}}
+@media (prefers-reduced-motion:reduce){.tr-sec *{animation:none!important;transition:none!important}}
+.hero{background:#141b1f}
+@media (max-width:899px){.hero-media{bottom:auto;height:56%}.hero-img{object-position:72% 50%}.hero-copy{padding-top:15.5rem}.hero::before{background:linear-gradient(to top,#141b1f 46%,transparent 80%)}}
+@media (min-width:900px){.hero-media{left:26%}.hero::before{background:linear-gradient(90deg,#141b1f 28%,transparent 62%)}}

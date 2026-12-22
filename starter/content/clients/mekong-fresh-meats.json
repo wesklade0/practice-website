@@ -1,0 +1,232 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Counter hours listed on Google today. We accept SNAP and EBT.",
+  "closures": [],
+  "menu_note": "A sample of what you are known for. Send the list with prices per pound and it all goes in.",
+  "menu": [
+    {
+      "category": "Pork",
+      "items": [
+        {
+          "name": "Fresh pork",
+          "price": "",
+          "description": "",
+          "tag": "Customer favorite",
+          "photo": "/images/clients/mekong-pork.jpg"
+        },
+        {
+          "name": "Chops",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/mekong-chops.jpg"
+        },
+        {
+          "name": "Pork belly",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/mekong-belly.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Sausage",
+      "items": [
+        {
+          "name": "Hmong sausage",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/mekong-grill.jpg"
+        },
+        {
+          "name": "Bean thread sausage",
+          "price": "",
+          "description": "",
+          "tag": "Customer favorite",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Poultry",
+      "items": [
+        {
+          "name": "Fresh chicken",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Stuffed chicken wings",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Custom work",
+      "items": [
+        {
+          "name": "Poultry processing",
+          "price": "",
+          "description": "USDA inspected.",
+          "tag": "",
+          "photo": "/images/clients/mekong-cut.jpg"
+        },
+        {
+          "name": "Hog slaughter",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "This is my family's go to place for pork!",
+      "name": "A customer",
+      "source": "Google"
+    },
+    {
+      "quote": "Best prices and fresh meat in town.",
+      "name": "A customer",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you take SNAP or EBT?",
+      "a": "Yes, at the Locker Road counter."
+    },
+    {
+      "q": "What languages do you speak?",
+      "a": "English, Hmong and Spanish."
+    },
+    {
+      "q": "Can you process my birds or hogs?",
+      "a": "Yes, by arrangement. Call the plant at (715) 693-1341."
+    }
+  ],
+  "menu_title": "At the counter",
+  "business": {
+    "type": "restaurant",
+    "schema_type": "ButcherShop",
+    "name": "Mekong Fresh Meats",
+    "kind": "Family butcher shop",
+    "town": "Mosinee",
+    "state": "WI",
+    "tagline": "Fresh pork, poultry and sausage from a family that has been at it for years.",
+    "intro": "Three brothers moved to Wisconsin and bought a butcher shop from their cousin. The family still runs it, cutting fresh at the Locker Road counter and processing under USDA inspection across town.",
+    "founded": "",
+    "price_range": "$",
+    "cuisine": "",
+    "hero_image": "/images/clients/mekong-hero.jpg",
+    "hero_alt": "Links of fresh sausage hanging in a butcher shop",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 693-1342",
+    "text_ok": false,
+    "email": "mekong905@gmail.com",
+    "street": "151120 Locker Rd",
+    "city_state_zip": "Mosinee, WI 54455",
+    "map_link": "",
+    "parking": "This is the shop counter. For poultry processing and hog slaughter, our plant is at 905 South Park View Circle, (715) 693-1341.",
+    "facebook": "https://www.facebook.com/mekongfreshmeats/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#15193a",
+    "paper": "#fafafd",
+    "brand": "#1b2258",
+    "accent": "#ffc02b",
+    "accent_ink": "#15193a",
+    "second": "#b3202c",
+    "display_font": "Paytone One",
+    "display_weight": "400",
+    "body_font": "Libre Franklin",
+    "radius": "8px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3:30 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3:30 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3:30 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3:30 PM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "2:30 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "mekong-fresh-meats/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "mekong-fresh-meats/section.html",
+        "nav": "Weigh it out"
+      }
+    ]
+  }
+}

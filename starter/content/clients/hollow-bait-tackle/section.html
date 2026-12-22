@@ -1,0 +1,42 @@
+<section class="ice-sec" id="ice">
+  <div class="wrap ice-grid">
+    <div class="ice-top">
+      <h2>Drop a line</h2>
+      <p class="section-note">Pick your bait, then send it down the hole and see who is home.</p>
+      <div class="ice-bait" id="ice-bait" role="group" aria-label="Pick your bait"></div>
+      <button class="btn" type="button" id="ice-go">Drop it</button>
+      <p class="ice-say" id="ice-say" aria-live="polite">Twelve feet of water under you. Quiet so far.</p>
+      <p class="ice-log" id="ice-log"></p>
+    </div>
+    <div class="ice-water" id="ice-water">
+      <svg viewBox="0 0 520 600" role="img" aria-label="A fishing line going down through a hole in the ice">
+        <path d="M0 0H520V96H0Z" fill="#f4fafc"/><path d="M0 96H200V136H0ZM320 96H520V136H320Z" fill="#cfe7ee"/><path d="M200 96H320V136H200Z" fill="#2d7787"/><path d="M0 96H200M320 96H520" stroke="#9fcbd7" stroke-width="5"/>
+        <path d="M0 136H520V600H0Z" fill="#1d5d6e"/><path d="M0 300H520V600H0Z" fill="#174b5b"/><path d="M0 450H520V600H0Z" fill="#103a48"/>
+        <path d="M0 566Q80 540 170 560T360 556T520 566V600H0Z" fill="#0a2630"/><path d="M62 566q-14-46 6-88t-4-70M96 564q12-34-4-66t8-52M442 562q14-44-6-84t8-74M470 566q-10-30 4-58" fill="none" stroke="#2f7a56" stroke-width="9" stroke-linecap="round"/>
+        <g class="ice-school" fill="#2d7787"><path d="M90 250q22-18 44 0q-22 18-44 0l-16-12v24ZM380 330q22-18 44 0q-22 18-44 0l-16-12v24ZM150 390q18-14 36 0q-18 14-36 0l-13-10v20ZM400 210q16-12 32 0q-16 12-32 0l-12-9v18Z"/></g>
+        <g transform="translate(260 74)"><path d="M-104 14L-6-34" stroke="#7a4a1c" stroke-width="9" stroke-linecap="round"/><path d="M-128 22q18-22 36-2" stroke="#ff8a24" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M-6-34L0-26" stroke="#16241b" stroke-width="4"/></g>
+        <g id="ice-line"><path d="M260-560V96" stroke="#fff" stroke-width="2.5"/><g id="ice-hook" transform="translate(260 96)"></g></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var FISH={perch:['Yellow perch','#e8b42c','#5b6b1a',1],walleye:['Walleye','#b99a3c','#5f5626',1.35],crappie:['Crappie','#c3d0cf','#3b4a4d',1.05],bluegill:['Bluegill','#5a86b5','#e58b2c',.95],pike:['Northern pike','#6f8f45','#e6e6a5',1.7],boot:['Somebody\'s boot','#7a4a1c','#3f240b',1]};
+    var B=[['Minnow','<path d="M-14 16q14-12 28 0q-14 12-28 0l-9-8v16Z" fill="#dfe8ea"/><circle cx="8" cy="14" r="2"/>',['walleye','crappie','pike','perch']],['Crawler','<path d="M0 6q-16 8-4 18t2 20" stroke="#c97a6a" stroke-width="8" fill="none" stroke-linecap="round"/>',['walleye','perch','bluegill','boot']],['Worm','<path d="M0 6q10 8 0 16t2 12" stroke="#e29a88" stroke-width="6" fill="none" stroke-linecap="round"/>',['bluegill','perch','crappie','bluegill']]];
+    var $=function(i){return document.getElementById(i);},k=0,n=[0,0,0],st=0,got=0,line=$('ice-line'),go=$('ice-go'),say=$('ice-say'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function fish(f){if(f==='boot')return '<g transform="translate(-34 14)"><path d="M10 0H44V46Q74 52 74 72H10Z" fill="#7a4a1c"/><path d="M8 72H78V82H8Z" fill="#3f240b"/><path d="M10 14H44" stroke="#c99b62" stroke-width="7"/></g>';
+      var c=FISH[f],s=c[3],bars='';for(var i=0;i<5;i++)bars+='<path d="M'+(-6-i*13)+' '+(-13+Math.abs(i-2)*2)+'q-5 13 0 '+(26-Math.abs(i-2)*4)+'" stroke="'+c[2]+'" stroke-width="5" fill="none"/>';
+      return '<g transform="rotate(-90) scale('+s*1.15+') translate(-4 0)"><path d="M0 0Q-34-32-78-6L-104-24V24L-78 6Q-34 32 0 0Z" fill="'+c[1]+'"/><path d="M-26-20Q-44-38-62-16Z" fill="'+c[2]+'"/>'+bars+'<circle cx="-12" cy="-5" r="5" fill="#fff"/><circle cx="-11" cy="-5" r="2.5"/></g>';}
+    var b=B.map(function(x,i){var e=document.createElement('button');e.type='button';e.innerHTML='<svg viewBox="-28 0 50 48" aria-hidden="true">'+x[1]+'</svg>'+x[0];e.addEventListener('click',function(){if(st)return;k=i;bait();});$('ice-bait').appendChild(e);return e;});
+    function bait(){b.forEach(function(e,i){e.setAttribute('aria-pressed',i===k);});$('ice-hook').innerHTML='<path d="M0-4V14q0 12 10 10" stroke="#ff8a24" stroke-width="4" fill="none"/>'+B[k][1];}
+    go.addEventListener('click',function(){
+      if(st===0){st=1;go.disabled=true;$('ice-water').className='ice-water down';line.style.transform='translateY(350px)';say.textContent='Down it goes. Give it a second.';
+        setTimeout(function(){st=2;go.disabled=false;go.textContent='Set the hook!';line.classList.add('bite');say.textContent='Tap, tap. Something is there.';},still?0:1900);}
+      else if(st===2){st=3;go.disabled=true;var f=B[k][2][n[k]++%4],z=f==='boot'?0:Math.round(FISH[f][3]*8)+got%4;line.classList.remove('bite');$('ice-hook').innerHTML=fish(f);line.style.transform='translateY(130px)';got++;
+        setTimeout(function(){st=4;go.disabled=false;go.textContent='Let it go, drop again';say.textContent=f==='boot'?"Somebody's boot. Size 11, if you are missing one.":FISH[f][0]+', '+z+' inches. The '+B[k][0].toLowerCase()+' did it.';$('ice-log').textContent=got+(got>1?' trips':' trip')+' up the hole today.';},still?0:1100);}
+      else if(st===4){st=0;$('ice-water').className='ice-water';line.style.transform='';bait();go.textContent='Drop it';say.textContent='Back in the water. Same bait, or something new?';}
+    });
+    bait();
+  })();
+  </script>
+</section>

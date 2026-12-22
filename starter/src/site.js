@@ -14,6 +14,8 @@
   var text = "", cls = "", noteRow = null;
   var y = openSpan(yday), t = openSpan(today);
   if (y && mins + 1440 < y[1]) { text = "Open now until " + fmt(y[1]); cls = "open"; noteRow = yday; }       // after midnight on a late night
+  else if (t && today.b && mins >= today.b[0] && mins < today.b[1]) { text = "On a break. Opens again at " + fmt(today.b[1]); cls = "soon"; }   // closes for part of the day
+  else if (t && today.b && mins >= t[0] && mins < today.b[0]) { text = "Open now until " + fmt(today.b[0]); cls = "open"; noteRow = today; }
   else if (t && mins >= t[0] && mins < t[1]) { text = "Open now until " + fmt(t[1]); cls = "open"; noteRow = today; }
   else if (t && mins < t[0]) { text = "Opens today at " + fmt(t[0]); cls = "soon"; noteRow = today; }
   else {

@@ -1,0 +1,268 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "These are the hours listed on Google today. Holiday hours can go right here.",
+  "closures": [],
+  "menu_note": "A sample from your posts and what guests mention. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Breakfast, all day",
+      "items": [
+        {
+          "name": "Eggs any way",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/witt-eggs.jpg"
+        },
+        {
+          "name": "Skillets",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Potato pancakes",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Waffles",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/witt-waffle.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Soup and sandwiches",
+      "items": [
+        {
+          "name": "Chicken dumpling soup",
+          "price": "",
+          "description": "Made here.",
+          "tag": "Guest favorite",
+          "photo": "/images/clients/witt-soup.jpg"
+        },
+        {
+          "name": "Soup in a bread bowl",
+          "price": "",
+          "description": "",
+          "tag": "Winter",
+          "photo": ""
+        },
+        {
+          "name": "Burgers",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/witt-burger.jpg"
+        },
+        {
+          "name": "Country fried steak",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Liver and onions",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Reuben melt",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Sunday comfort plates",
+      "items": [
+        {
+          "name": "Roast chicken",
+          "price": "",
+          "description": "",
+          "tag": "Sunday",
+          "photo": "/images/clients/witt-chicken.jpg"
+        },
+        {
+          "name": "Roast beef",
+          "price": "",
+          "description": "",
+          "tag": "Sunday",
+          "photo": ""
+        },
+        {
+          "name": "Hot turkey",
+          "price": "",
+          "description": "",
+          "tag": "Sunday",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Friday and dessert",
+      "items": [
+        {
+          "name": "Friday fish fry",
+          "price": "",
+          "description": "",
+          "tag": "Friday",
+          "photo": "/images/clients/witt-fish.jpg"
+        },
+        {
+          "name": "Amish pies",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/witt-pie.jpg"
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "The burgers are huge, tasty, and served on a toasted bun.",
+      "name": "A guest",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the soup today?",
+      "a": "It changes daily, so call or check our Facebook page. It could show up right here too."
+    },
+    {
+      "q": "Is there a kids menu?",
+      "a": "Yes."
+    },
+    {
+      "q": "Can I get it to go?",
+      "a": "Yes. Call ahead and it will be ready."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "Restaurant",
+    "name": "Wittenberg Family Restaurant",
+    "kind": "Family restaurant",
+    "town": "Wittenberg",
+    "state": "WI",
+    "tagline": "Breakfast all day, soup made this morning, and somebody coming around with the coffee.",
+    "intro": "Home-cooked meals and a friendly table, right on Genesee Street. Bread bowls all winter, comfort plates on Sunday, and pie worth saving room for.",
+    "founded": "",
+    "price_range": "$$",
+    "cuisine": "Breakfast, homemade soup, comfort food",
+    "hero_image": "/images/clients/witt-hero.jpg",
+    "hero_alt": "A white coffee cup on a diner counter",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 253-2300",
+    "text_ok": false,
+    "email": "",
+    "street": "101 N Genesee St",
+    "city_state_zip": "Wittenberg, WI 54499",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/p/Wittenberg-Family-Restaurant-61560227350328/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#1f1a16",
+    "paper": "#fafcf9",
+    "brand": "#2a1b14",
+    "accent": "#e4432a",
+    "accent_ink": "#1a0a05",
+    "second": "#2f5e3c",
+    "display_font": "Corben",
+    "display_weight": "700",
+    "body_font": "Hind",
+    "radius": "12px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "8 PM",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3 PM",
+      "note": "Comfort plates from 11"
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "wittenberg-family-restaurant/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "wittenberg-family-restaurant/section.html",
+        "nav": "Refill, hon?"
+      }
+    ]
+  }
+}

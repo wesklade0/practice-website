@@ -1,0 +1,134 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "",
+  "closures": [],
+  "menu_note": "",
+  "menu": [],
+  "services": [
+    {
+      "name": "Tree removal and trimming",
+      "description": "From one bad limb to a yard full of big ones, cut and hauled off.",
+      "price_from": "",
+      "photo": "/images/clients/wirkus-saw.jpg",
+      "details": "Tell us how many trees, about how tall, and what is near them, like a house, a fence or power lines. A photo from a few steps back helps the most."
+    },
+    {
+      "name": "Stump grinding",
+      "description": "Ground down so you can mow right over it.",
+      "price_from": "",
+      "photo": "/images/clients/wirkus-stump.jpg",
+      "details": "Measure across the widest part and count how many there are. Tell us if a truck can get close."
+    },
+    {
+      "name": "Snow plowing",
+      "description": "A few more driveways open for this winter.",
+      "price_from": "",
+      "photo": "/images/clients/wirkus-plow.jpg",
+      "details": "Tell us where you are and how long the driveway is. Point out anything buried under the snow that a plow should miss."
+    },
+    {
+      "name": "Yards and patios",
+      "description": "Lawn care, patios, mulch, cleanup and asphalt sealing.",
+      "price_from": "",
+      "photo": "/images/clients/wirkus-patio.jpg",
+      "details": "Tell us the size of the area and what you would like it to look like. We can do one job or keep it up all season."
+    }
+  ],
+  "process": [
+    {
+      "step": "Call or text",
+      "text": "Send a photo if you can."
+    },
+    {
+      "step": "Get a free quote",
+      "text": "So you know before we start."
+    },
+    {
+      "step": "We do the work",
+      "text": "With our own equipment."
+    },
+    {
+      "step": "We haul it away",
+      "text": "Brush, logs and all."
+    }
+  ],
+  "service_area": [
+    "Marathon"
+  ],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [],
+  "faq": [
+    {
+      "q": "Are you insured?",
+      "a": "Yes."
+    },
+    {
+      "q": "Do you haul the brush?",
+      "a": "Yes, cleanup and hauling are part of what we do."
+    },
+    {
+      "q": "Are you taking new driveways?",
+      "a": "We had a few spots open this winter. Call or text to check."
+    }
+  ],
+  "business": {
+    "type": "trades",
+    "schema_type": "LandscapingBusiness",
+    "name": "Wirkus Landscaping",
+    "kind": "Tree work, stumps, yards and driveways",
+    "town": "Marathon",
+    "state": "WI",
+    "tagline": "Trees down, stumps gone, driveway plowed.",
+    "intro": "Nearly 25 years of taking care of yards around Marathon. We bring the saws, the grinder and the truck, and we haul it all away when we are done.",
+    "founded": "",
+    "licensed": false,
+    "warranty": "",
+    "radius": "",
+    "hero_image": "/images/clients/wirkus-hero.jpg",
+    "hero_alt": "A climber cutting a tall trunk with sawdust flying",
+    "primary_action": "quote"
+  },
+  "contact": {
+    "phone": "(715) 212-1940",
+    "text_ok": true,
+    "email": "",
+    "street": "1010 County Road B",
+    "city_state_zip": "Marathon, WI 54448",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/p/Wirkus-Landscaping-Tree-Trimming-Stump-Grinding-61574226983613/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#1b1d1a",
+    "paper": "#f8faf5",
+    "brand": "#1e211d",
+    "accent": "#e0242b",
+    "accent_ink": "#ffffff",
+    "second": "#2d6a2e",
+    "display_font": "Changa One",
+    "display_weight": "400",
+    "body_font": "Roboto Condensed",
+    "radius": "4px"
+  },
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "wirkus-landscaping/extra.css",
+    "sections": [
+      {
+        "after": "services",
+        "file": "wirkus-landscaping/section.html",
+        "nav": "Read a stump"
+      }
+    ]
+  }
+}

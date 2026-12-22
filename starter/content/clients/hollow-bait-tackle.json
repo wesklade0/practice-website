@@ -1,0 +1,257 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Weekdays we close for a few hours in the middle of the day. Please double-check these with us before a long drive.",
+  "closures": [],
+  "menu_note": "From your Google page. What is in the tanks today could go right here every morning.",
+  "menu": [
+    {
+      "category": "Live bait",
+      "items": [
+        {
+          "name": "Minnows",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/hollow-hole.jpg"
+        },
+        {
+          "name": "Crawlers",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Worms",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Tackle",
+      "items": [
+        {
+          "name": "Terminal tackle",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/hollow-spoons.jpg"
+        },
+        {
+          "name": "Plastics",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/hollow-frog.jpg"
+        },
+        {
+          "name": "Lures and jigs",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/hollow-box.jpg"
+        }
+      ]
+    },
+    {
+      "category": "For the cooler",
+      "items": [
+        {
+          "name": "Ice",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Drinks",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Snacks",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [
+    {
+      "image": "/images/clients/hollow-tent.jpg",
+      "caption": "Ice season"
+    },
+    {
+      "image": "/images/clients/hollow-hand.jpg",
+      "caption": "Worth the cold fingers"
+    }
+  ],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Good service and great selection of bait.",
+      "name": "A customer",
+      "source": "Google"
+    },
+    {
+      "quote": "Friendly staff that's always helpful and has what you need.",
+      "name": "A customer",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is biting?",
+      "a": "Ask when you come in, or give us a call. A fishing report could go right here."
+    },
+    {
+      "q": "Are you open on weekends?",
+      "a": "Yes, 6 AM to noon on Saturday and Sunday."
+    },
+    {
+      "q": "Do you have ice?",
+      "a": "The kind for your cooler, yes. For the lake, check the thickness yourself before you walk out."
+    }
+  ],
+  "menu_title": "What we stock",
+  "business": {
+    "type": "restaurant",
+    "schema_type": "SportingGoodsStore",
+    "name": "Hollow Bait & Tackle",
+    "kind": "Bait shop",
+    "town": "Wausau",
+    "state": "WI",
+    "tagline": "Live bait, tackle and snacks, open before the fish are awake.",
+    "intro": "We are on the dead end of Cottage Street, less than a block from the Eagles Club and close to Lake Wausau. Open seven days a week, most of them at 6 AM sharp.",
+    "founded": "2020",
+    "price_range": "$",
+    "cuisine": "",
+    "hero_image": "/images/clients/hollow-hero.jpg",
+    "hero_alt": "Two people and a yellow shelter out on a frozen lake",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 297-2790",
+    "text_ok": false,
+    "email": "hollowbaittackle@yahoo.com",
+    "street": "322 Cottage St",
+    "city_state_zip": "Wausau, WI 54401",
+    "map_link": "",
+    "parking": "A dead-end road, less than a block from the Eagles Club.",
+    "facebook": "https://www.facebook.com/Hollowbaittackle/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#16241b",
+    "paper": "#f6faf7",
+    "brand": "#1a3323",
+    "accent": "#ff8a24",
+    "accent_ink": "#221000",
+    "second": "#7a4a1c",
+    "display_font": "Passion One",
+    "display_weight": "700",
+    "body_font": "Cabin",
+    "radius": "9px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "5:30 PM",
+      "note": "",
+      "break": [
+        "10 AM",
+        "2 PM"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "5:30 PM",
+      "note": "",
+      "break": [
+        "10 AM",
+        "2 PM"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "5:30 PM",
+      "note": "",
+      "break": [
+        "10 AM",
+        "2 PM"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "5:30 PM",
+      "note": "",
+      "break": [
+        "10 AM",
+        "2 PM"
+      ]
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "5:30 PM",
+      "note": "",
+      "break": [
+        "10 AM",
+        "2 PM"
+      ]
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "12 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "12 PM",
+      "note": ""
+    }
+  ],
+  "gallery_title": "Out on the ice",
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "hollow-bait-tackle/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "hollow-bait-tackle/section.html",
+        "nav": "Drop a line"
+      }
+    ]
+  }
+}
