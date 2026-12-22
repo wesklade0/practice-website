@@ -38,6 +38,19 @@
   updateOpen();
   setInterval(updateOpen, 60000);
 
+  /* ---------- Phone menu ---------- */
+  var header = document.querySelector(".top"), menuBtn = document.getElementById("menu-btn");
+  function setMenu(open) {
+    header.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!header.classList.contains("menu-open")); });
+  header.querySelectorAll(".links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("click", function (e) { if (!header.contains(e.target)) setMenu(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 760) setMenu(false); });
+
   /* ---------- Count-up numbers ---------- */
   function countUp(el) {
     var end = parseInt(el.getAttribute("data-count"), 10), suffix = el.getAttribute("data-suffix") || "";
