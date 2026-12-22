@@ -4,6 +4,19 @@
 const bar = document.getElementById("top-bar");
 addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 20), { passive: true });
 
+// Phone and tablet menu
+const menuBtn = document.getElementById("menu-btn");
+function setMenu(open) {
+  bar.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+}
+menuBtn.addEventListener("click", () => setMenu(!bar.classList.contains("menu-open")));
+bar.querySelectorAll(".links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+document.addEventListener("click", (e) => { if (!bar.contains(e.target)) setMenu(false); });
+addEventListener("resize", () => { if (innerWidth > 900) setMenu(false); });
+
 // Fade sections in as they scroll into view
 const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
