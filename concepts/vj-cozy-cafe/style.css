@@ -39,7 +39,10 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.3rem); }
 nav { display: flex; gap: 1.4rem; align-items: center; font-weight: 700; }
 nav a { text-decoration: none; }
 nav a:not(.pill):hover { color: var(--sunrise); }
-.pill { background: var(--butter); padding: .5rem 1rem; border-radius: 99px; }
+.links { display: contents; }
+.menu-btn { display: none; }
+#menu, #hours, #visit { scroll-margin-top: 84px; }
+.pill { background: var(--butter); padding: .5rem 1rem; border-radius: 99px; display: inline-flex; align-items: center; min-height: 42px; }
 .pill:hover { background: var(--sunrise); color: #fff; }
 
 /* Buttons */
@@ -154,7 +157,7 @@ td { text-align: right; }
 tr.today { background: var(--butter-soft); }
 tr.today th::after { content: " · today"; color: var(--sunrise); font-weight: 800; }
 address { font-style: normal; font-family: var(--head); font-size: 1.6rem; font-weight: 800; line-height: 1.25; margin-top: 1rem; }
-.phone { font-size: 1.3rem; font-weight: 800; color: var(--toast); text-decoration: none; }
+.phone { font-size: 1.3rem; font-weight: 800; color: var(--toast); text-decoration: none; display: inline-block; padding: .35rem 0; }
 .map-art { margin-top: 1.6rem; background: var(--butter-soft); border-radius: 16px; overflow: hidden; }
 .map-art .road { stroke: var(--coffee); stroke-width: 14; fill: none; }
 .map-art .road.thin { stroke-width: 6; opacity: .35; }
@@ -167,6 +170,8 @@ address { font-style: normal; font-family: var(--head); font-size: 1.6rem; font-
 .foot-brand { font-family: var(--script); font-size: 2rem; color: var(--butter); margin: 0; }
 .foot .small { font-size: .82rem; opacity: .75; max-width: 46em; margin: 1rem auto 0; }
 
+.foot a { display: inline-block; padding: .35rem .15rem; }
+
 /* Call bar (phones) */
 .callbar { display: none; }
 
@@ -178,7 +183,32 @@ address { font-style: normal; font-family: var(--head); font-size: 1.6rem; font-
 .strip .reveal.in:hover { transform: rotate(0) scale(1.03); }
 
 @media (max-width: 860px) {
-  nav a:not(.pill) { display: none; }
+  nav { gap: .6rem; }
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer;
+    padding: .45rem .9rem; border-radius: 99px; border: 2px solid var(--coffee); background: transparent;
+    color: var(--coffee); font: inherit; font-weight: 800; font-size: .9rem;
+  }
+  .menu-btn .bars { position: relative; width: 16px; height: 12px; }
+  .menu-btn .bars::before, .menu-btn .bars::after, .menu-btn .bars span {
+    content: ""; position: absolute; left: 0; right: 0; height: 2.5px; border-radius: 2px;
+    background: var(--coffee); transition: transform .25s, opacity .2s;
+  }
+  .menu-btn .bars::before { top: 0; }
+  .menu-btn .bars span { top: 4.75px; }
+  .menu-btn .bars::after { bottom: 0; }
+  .top.menu-open .menu-btn .bars::before { transform: translateY(4.75px) rotate(45deg); }
+  .top.menu-open .menu-btn .bars span { opacity: 0; }
+  .top.menu-open .menu-btn .bars::after { transform: translateY(-4.75px) rotate(-45deg); }
+  .links {
+    display: none; position: absolute; left: .6rem; right: .6rem; top: calc(100% + .4rem);
+    flex-direction: column; gap: .2rem; padding: .6rem;
+    background: var(--cream); border: 2px solid var(--coffee); border-radius: 18px;
+    box-shadow: 0 18px 40px -10px rgba(58, 35, 23, .45);
+  }
+  .top.menu-open .links { display: flex; }
+  .links a { display: block; padding: .9rem 1rem; border-radius: 12px; font-size: 1.1rem; }
+  .links a:hover, .links a:focus-visible { background: var(--butter-soft); color: var(--coffee); }
   .hero { padding: 2.5rem 0 5rem; }
   .hero-grid, .menu-grid, .about-grid, .hours-grid { grid-template-columns: 1fr; gap: 2rem; }
   .sun { width: 300px; height: 300px; left: 50%; margin-left: -150px; bottom: auto; top: 30px; }
@@ -196,7 +226,7 @@ address { font-style: normal; font-family: var(--head); font-size: 1.6rem; font-
 }
 @media (max-width: 480px) {
   .brand-name { font-size: 1.1rem; }
-  .pill { font-size: .85rem; padding: .45rem .8rem; }
+  .pill { font-size: .85rem; padding: .7rem .9rem; }
   .tabs button { padding: .6rem 1rem; }
   .strip { grid-template-columns: 1fr; }
   .strip figure:last-child { display: block; }

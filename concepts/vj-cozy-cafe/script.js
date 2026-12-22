@@ -71,6 +71,22 @@ tabs.forEach(function (t, i) {
   });
 });
 
+// Phone menu
+const hdr = document.querySelector(".top");
+const menuBtn = document.getElementById("menu-btn");
+function setMenu(open) {
+  hdr.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+}
+if (menuBtn) {
+  menuBtn.addEventListener("click", function () { setMenu(!hdr.classList.contains("menu-open")); });
+  hdr.querySelectorAll(".links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("click", function (e) { if (!hdr.contains(e.target)) setMenu(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 860) setMenu(false); });
+}
+
 // Fade sections in as they scroll into view
 const io = new IntersectionObserver(function (entries) {
   entries.forEach(function (e) {
