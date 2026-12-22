@@ -172,6 +172,8 @@ address { font-style: normal; font-family: var(--head); font-size: 1.6rem; font-
 
 .foot a { display: inline-block; padding: .35rem .15rem; }
 
+.hours td .tag { display: inline-block; margin-left: .4rem; padding: .1rem .55rem; border-radius: 99px; background: var(--butter); color: var(--coffee); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; vertical-align: middle; }
+
 /* Call bar (phones) */
 .callbar { display: none; }
 
