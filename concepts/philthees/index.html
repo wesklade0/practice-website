@@ -6,7 +6,7 @@
   <!-- CONCEPT ONLY: keep search engines from listing this page -->
   <meta name="robots" content="noindex, nofollow">
   <title>Concept: Philthee's | Bowler, WI</title>
-  <meta name="description" content="Philthee's on West Main Street in Bowler, Wisconsin. Cold drinks, good company, doors at 4.">
+  <meta name="description" content="Philthee's on West Main Street in Bowler, Wisconsin. Sports bar with cold drinks, pizza and good company. Open Wednesday through Sunday.">
   <meta name="theme-color" content="#0b0a10">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,11 +20,17 @@
   <header class="top">
     <a class="brand" href="#top" aria-label="Philthee's, home">Philthee's</a>
     <nav aria-label="Main">
-      <a href="#tonight">Tonight</a>
-      <a href="#pour">What we pour</a>
-      <a href="#round">Who's buying?</a>
-      <a href="#visit">Find us</a>
-      <a class="btn btn-pink" href="tel:+17157934930">(715) 793-4930</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-controls="mainLinks" aria-expanded="false">
+        <span class="bars" aria-hidden="true"><span></span></span>
+        <span class="menu-label">Menu</span>
+      </button>
+      <div class="links" id="mainLinks">
+        <a href="#tonight">This week</a>
+        <a href="#pour">What we pour</a>
+        <a href="#round">Who's buying?</a>
+        <a href="#visit">Hours &amp; find us</a>
+      </div>
+      <a class="btn btn-pink" href="tel:+17157934930" aria-label="Call (715) 793-4930"><span class="num">(715) 793-4930</span><span class="call">Call</span></a>
     </nav>
   </header>
 
@@ -35,30 +41,30 @@
       <div class="hero-grid" aria-hidden="true"></div>
 
       <div class="hero-copy">
-        <p class="kicker"><span class="dot" id="statusDot"></span><span id="statusText">Doors at 4 PM</span></p>
+        <p class="kicker"><span class="dot" id="statusDot"></span><span id="statusText">Open Wed to Sun</span></p>
         <h1>
           <span class="h1-small">Clean drinks.</span>
           <span class="h1-big">Philthee's</span>
           <span class="h1-small right">Dirty good times.</span>
         </h1>
-        <p class="lede">Bowler's favorite little bar on West Main. Cold beer, honest pours, and the kind of regulars who remember your name by the second visit.</p>
+        <p class="lede">Bowler's sports bar on West Main. Cold beer, hot pizza, the game on, and regulars who remember your name by the second visit.</p>
         <div class="hero-actions">
           <a class="btn btn-pink btn-lg" href="tel:+17157934930">Call the bar</a>
           <a class="btn btn-ghost btn-lg" href="https://www.google.com/maps/search/?api=1&query=211+W+Main+St+Bowler+WI+54416" target="_blank" rel="noopener">Get directions</a>
         </div>
       </div>
 
-      <div class="rating" aria-label="Rated 4.8 out of 5 from 64 Google reviews">
+      <div class="rating" aria-label="Rated 4.8 out of 5 from more than 60 Google reviews">
         <span class="rating-num">4.8</span>
         <span class="rating-stars" aria-hidden="true">★★★★★</span>
-        <span class="rating-sub">64 Google reviews</span>
+        <span class="rating-sub">60+ Google<br>reviews</span>
       </div>
     </section>
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>Cold beer</span><span>✦</span><span>Good company</span><span>✦</span><span>Doors at 4</span><span>✦</span><span>211 W Main St</span><span>✦</span><span>Bowler, WI</span><span>✦</span><span>Rated 4.8★</span><span>✦</span>
-        <span>Cold beer</span><span>✦</span><span>Good company</span><span>✦</span><span>Doors at 4</span><span>✦</span><span>211 W Main St</span><span>✦</span><span>Bowler, WI</span><span>✦</span><span>Rated 4.8★</span><span>✦</span>
+        <span>Cold beer</span><span>✦</span><span>Good company</span><span>✦</span><span>Hot pizza</span><span>✦</span><span>211 W Main St</span><span>✦</span><span>Bowler, WI</span><span>✦</span><span>Rated 4.8★</span><span>✦</span>
+        <span>Cold beer</span><span>✦</span><span>Good company</span><span>✦</span><span>Hot pizza</span><span>✦</span><span>211 W Main St</span><span>✦</span><span>Bowler, WI</span><span>✦</span><span>Rated 4.8★</span><span>✦</span>
       </div>
     </div>
 
@@ -67,19 +73,9 @@
         <div class="section-head reveal">
           <p class="eyebrow">This week</p>
           <h2>What's going on</h2>
-          <p class="placeholder-note">Sample lineup. The owner fills in real nights.</p>
+          <p class="placeholder-note">Sample lineup around your real hours. You fill in the real nights.</p>
         </div>
         <div class="nights">
-          <article class="night reveal" data-day="1">
-            <span class="night-day">Mon</span>
-            <h3>Industry night</h3>
-            <p>Work a shift? Your first rail is on the house.</p>
-          </article>
-          <article class="night reveal" data-day="2">
-            <span class="night-day">Tue</span>
-            <h3>Dart league</h3>
-            <p>Bring your throw. Teams always looking for subs.</p>
-          </article>
           <article class="night reveal" data-day="3">
             <span class="night-day">Wed</span>
             <h3>Pint night</h3>
@@ -103,7 +99,12 @@
           <article class="night reveal" data-day="0">
             <span class="night-day">Sun</span>
             <h3>Game day</h3>
-            <p>Every snap on every screen. Bloody Marys flowing.</p>
+            <p>Doors at 1. Every snap, cold beer, hot pizza.</p>
+          </article>
+          <article class="night closed reveal">
+            <span class="night-day">Mon + Tue</span>
+            <h3>Closed</h3>
+            <p>Resting up. See you Wednesday at 4.</p>
           </article>
         </div>
       </div>
@@ -124,6 +125,7 @@
             <li><span>Rail drinks</span><span class="dots"></span><span class="price">$&nbsp;—</span></li>
             <li><span>Brandy old fashioned, sweet or sour</span><span class="dots"></span><span class="price">$&nbsp;—</span></li>
             <li><span>Bloody Mary with a beer chaser</span><span class="dots"></span><span class="price">$&nbsp;—</span></li>
+            <li><span>Hot pizza</span><span class="dots"></span><span class="price">$&nbsp;—</span></li>
             <li><span>Something Philthee (ask the bartender)</span><span class="dots"></span><span class="price">??</span></li>
           </ul>
           <p class="placeholder-note">Drink list and prices are placeholders until the owner shares the real ones.</p>
@@ -165,7 +167,7 @@
           <span class="big-num">4.8</span>
           <div>
             <p class="big-stars" aria-hidden="true">★★★★★</p>
-            <p>from 64 reviews on Google</p>
+            <p>from 60+ reviews on Google</p>
           </div>
         </div>
         <div class="quotes">
@@ -183,9 +185,11 @@
           <h2>211 W Main St<br>Bowler, WI 54416</h2>
           <ul class="facts">
             <li><span>Phone</span><a href="tel:+17157934930">(715) 793-4930</a></li>
-            <li><span>Doors</span><strong>4 PM</strong></li>
-            <li><span>Close</span><strong class="ph">Ask the bar</strong></li>
-            <li><span>Days</span><strong class="ph">To confirm with owner</strong></li>
+            <li><span>Wed + Thu</span><strong>4 PM to midnight</strong></li>
+            <li><span>Friday</span><strong>4 PM to 1 AM</strong></li>
+            <li><span>Saturday</span><strong>1 PM to 1 AM</strong></li>
+            <li><span>Sunday</span><strong>1 PM to 10 PM</strong></li>
+            <li><span>Mon + Tue</span><strong class="ph">Closed</strong></li>
           </ul>
           <div class="hero-actions">
             <a class="btn btn-pink" href="tel:+17157934930">Call now</a>
@@ -194,7 +198,7 @@
         </div>
         <figure class="visit-photo reveal">
           <img src="img/bottles.webp" alt="Liquor bottles backlit in glowing orange and red" loading="lazy">
-          <div class="sign" aria-hidden="true">Open<br><small>from 4</small></div>
+          <div class="sign" aria-hidden="true">Open<br><small>Wed to Sun</small></div>
         </figure>
       </div>
     </section>
@@ -204,7 +208,7 @@
     <div class="wrap">
       <p class="foot-brand">Philthee's</p>
       <p>211 W Main St, Bowler, WI 54416 · <a href="tel:+17157934930">(715) 793-4930</a></p>
-      <p class="foot-note">Concept design made as a sample for Philthee's. Not their official website and not affiliated with the business. Address, phone, opening time and rating come from public listings; events, drinks, prices, closing time and review quotes are placeholders. Photos are stock images from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> under the Unsplash License, not photos of the bar.</p>
+      <p class="foot-note">Concept design made as a sample for Philthee's. Not their official website and not affiliated with the business. Address, phone, hours and rating come from public listings; events, drinks, prices and review quotes are placeholders. Photos are stock images from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> under the Unsplash License, not photos of the bar.</p>
     </div>
   </footer>
 

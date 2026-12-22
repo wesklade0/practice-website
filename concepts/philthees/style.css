@@ -66,6 +66,11 @@ a { color: var(--teal); }
 }
 .top nav a:not(.btn):hover::after { transform: scaleX(1); }
 
+.links { display: contents; }
+.menu-btn, .btn .call { display: none; }
+.btn .num, .foot a[href^="tel"] { white-space: nowrap; }
+main section[id] { scroll-margin-top: 90px; }
+
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -186,7 +191,7 @@ h2 em { font-style: normal; color: var(--teal); }
 /* Tonight */
 .tonight { padding: 110px 0 100px; }
 .nights {
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px;
 }
 .night {
   background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: var(--radius);
@@ -205,7 +210,7 @@ h2 em { font-style: normal; color: var(--teal); }
   box-shadow: 0 18px 40px rgba(255,46,147,.35);
 }
 .night.today .night-day { color: #fff; }
-.night.today .night-day::after { content: " · Tonight"; }
+.night.closed { border-style: dashed; background: transparent; }
 .night.today p { color: #ffe3f0; }
 
 /* Pour */
@@ -341,8 +346,37 @@ h2 em { font-style: normal; color: var(--teal); }
 
 @media (max-width: 760px) {
   body { font-size: 16px; }
-  .top nav a:not(.btn) { display: none; }
-  .top nav .btn { padding: 8px 14px; font-size: 13px; }
+  .top nav { gap: 10px; }
+  .btn .num { display: none; }
+  .btn .call { display: inline; }
+  .kicker { background: rgba(11, 10, 16, .8); }
+  .top nav .btn { padding: 8px 14px; font-size: 13px; min-height: 44px; }
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px;
+    border-radius: 999px; border: 2px solid var(--teal); background: transparent; color: var(--teal);
+    font: 700 14px var(--body); cursor: pointer;
+  }
+  .bars { position: relative; width: 16px; height: 12px; }
+  .bars::before, .bars::after, .bars span {
+    content: ""; position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px;
+    background: var(--teal); transition: transform .25s, opacity .2s;
+  }
+  .bars::before { top: 0; }
+  .bars span { top: 5px; }
+  .bars::after { bottom: 0; }
+  .menu-open .bars::before { transform: translateY(5px) rotate(45deg); }
+  .menu-open .bars span { opacity: 0; }
+  .menu-open .bars::after { transform: translateY(-5px) rotate(-45deg); }
+  .links {
+    display: none; position: absolute; left: 10px; right: 10px; top: calc(100% + 8px);
+    flex-direction: column; gap: 2px; padding: 10px;
+    background: var(--ink-2); border: 2px solid var(--pink); border-radius: var(--radius);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .7);
+  }
+  .menu-open .links { display: flex; }
+  .top .links a:not(.btn) { padding: 13px 14px; border-radius: 12px; font-size: 18px; }
+  .top .links a:not(.btn)::after { display: none; }
+  .top .links a:hover, .top .links a:focus-visible { background: var(--ink-3); }
   .brand { font-size: 24px; }
   .hero { min-height: 92vh; align-items: flex-end; }
   .hero-shade { background: linear-gradient(0deg, var(--ink) 8%, rgba(11,10,16,.75) 55%, rgba(11,10,16,.35) 100%); }
@@ -355,7 +389,7 @@ h2 em { font-style: normal; color: var(--teal); }
   .ticker-track { font-size: 19px; }
   .tonight, .pour, .round, .reviews { padding: 70px 0; }
   .nights { grid-template-columns: 1fr 1fr; }
-  .night.today { grid-column: 1 / -1; transform: none; }
+  .night.today, .night.closed { grid-column: 1 / -1; transform: none; }
   .pour-grid, .round-grid, .visit-grid { grid-template-columns: 1fr; gap: 40px; }
   .pour-photo img { aspect-ratio: 4/3; }
   .tilt-l { transform: rotate(-1.5deg); }
@@ -378,7 +412,12 @@ h2 em { font-style: normal; color: var(--teal); }
     text-align: center; padding: 12px; border-radius: 999px; text-decoration: none;
     font-weight: 700; color: var(--teal); border: 2px solid var(--teal);
   }
-  .callbar .callbar-call { background: var(--pink); color: #fff; border-color: var(--pink); }
+  .callbar .callbar-call { background: var(--pink); color: var(--ink); border-color: var(--pink); }
+}
+
+@media (max-width: 360px) {
+  .h1-big { font-size: 54px; }
+  .kicker { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
