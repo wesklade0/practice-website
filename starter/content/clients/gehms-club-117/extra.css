@@ -1,12 +1,1 @@
 .display{font-size:clamp(3.8rem,17vw,9rem);line-height:.9;max-width:8ch}
-.puzzle{background:var(--brand);color:#fff}
-.puzzle h2{color:#fff}
-.puzzle .section-note{color:#e2d0e0}
-.pz-grid{display:grid;gap:1.75rem}
-.pz-say{font-weight:700;font-size:1.25rem;min-height:3.2em;margin:1rem 0}
-.pz-board{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;aspect-ratio:4/3;width:100%}
-.pz-board button{border:0;padding:0;border-radius:4px;cursor:pointer;background:#6b4a68 url(images/_r/gehms-burgers-960.webp) 0 0/400% 300%}
-.pz-board button[aria-pressed=true]{outline:4px solid var(--accent);outline-offset:-4px;transform:scale(.94)}
-.pz-board.done{gap:0}
-.pz-board.done button{border-radius:0}
-@media (min-width:900px){.pz-grid{grid-template-columns:1fr 1.25fr;align-items:center;gap:4rem}}

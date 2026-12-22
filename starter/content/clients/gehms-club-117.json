@@ -257,13 +257,6 @@
   ],
   "credits": "Sample site. Photos are stock images and do not show this business. ",
   "extras": {
-    "css": "gehms-club-117/extra.css",
-    "sections": [
-      {
-        "after": "intro",
-        "file": "gehms-club-117/section.html",
-        "nav": "Puzzle race"
-      }
-    ]
+    "css": "gehms-club-117/extra.css"
   }
 }

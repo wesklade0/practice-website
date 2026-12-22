@@ -279,17 +279,6 @@ main section[id]{scroll-margin-top:60px}
 .other-services{margin-top:3rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline}
 .other-services a{color:var(--brand);font-weight:600}
 .display{font-size:clamp(3.8rem,17vw,9rem);line-height:.9;max-width:8ch}
-.puzzle{background:var(--brand);color:#fff}
-.puzzle h2{color:#fff}
-.puzzle .section-note{color:#e2d0e0}
-.pz-grid{display:grid;gap:1.75rem}
-.pz-say{font-weight:700;font-size:1.25rem;min-height:3.2em;margin:1rem 0}
-.pz-board{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;aspect-ratio:4/3;width:100%}
-.pz-board button{border:0;padding:0;border-radius:4px;cursor:pointer;background:#6b4a68 url(images/_r/gehms-burgers-960.webp) 0 0/400% 300%}
-.pz-board button[aria-pressed=true]{outline:4px solid var(--accent);outline-offset:-4px;transform:scale(.94)}
-.pz-board.done{gap:0}
-.pz-board.done button{border-radius:0}
-@media (min-width:900px){.pz-grid{grid-template-columns:1fr 1.25fr;align-items:center;gap:4rem}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Gehm's Club 117","description":"A small-town bar and grill at 117 North Cecil, on Highway 117. Come for the fish fry, bring the kids, and stay for whatever we have cooked up this month.","telephone":"(715) 758-2164","email":"Jgehm74@gmail.com","priceRange":"$","servesCuisine":"Fish fry, steaks, wings, burgers","address":{"@type":"PostalAddress","streetAddress":"117 N Cecil St","addressLocality":"Bonduel","addressRegion":"WI","postalCode":"54107","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:00","closes":"20:00"}],"hasMenu":"#menu","sameAs":["https://www.facebook.com/club117bonduel"]}</script>
 </head>
@@ -298,7 +287,7 @@ main section[id]{scroll-margin-top:60px}
 <div class="demo-ribbon">Sample website made for Gehm&#39;s Club 117. Not their official site yet.</div>
 <div class="topbar"><div class="wrap topbar-inner">
   <a class="brand" href="#top">Gehm&#39;s Club 117</a>
-  <nav class="nav" id="site-nav" aria-label="Sections"><a href="#puzzle">Puzzle race</a><a href="#menu">Menu</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="#visit">Hours &amp; directions</a></nav>
+  <nav class="nav" id="site-nav" aria-label="Sections"><a href="#menu">Menu</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="#visit">Hours &amp; directions</a></nav>
   <a class="top-call" href="tel:+17157582164">(715) 758-2164</a>
   <button class="nav-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 </div></div>
@@ -315,33 +304,6 @@ main section[id]{scroll-margin-top:60px}
 </header>
 <main>
 <section class="intro wrap"><p class="lead">A small-town bar and grill at 117 North Cecil, on Highway 117. Come for the fish fry, bring the kids, and stay for whatever we have cooked up this month.</p></section>
-<section class="puzzle" id="puzzle">
-  <div class="wrap pz-grid">
-    <div>
-      <h2>Warm up for puzzle night</h2>
-      <p class="section-note">Tap two pieces to swap them. The clock starts on your first tap. The real thing is teams, a table and a much bigger box.</p>
-      <p class="pz-say" id="pz-say" aria-live="polite">Twelve pieces. Go when you're ready.</p>
-      <p class="actions"><button class="btn" id="pz-new" type="button">Mix it up again</button></p>
-    </div>
-    <div class="pz-board" id="pz-board" role="group" aria-label="Puzzle, three rows of four pieces"></div>
-  </div>
-  <script>
-  (function(){
-    var C=4,R=3,N=12,box=document.getElementById('pz-board'),say=document.getElementById('pz-say'),at=[],pick=-1,t0=0,done=false,tick;
-    for(var i=0;i<N;i++){(function(i){var b=document.createElement('button');b.type='button';b.addEventListener('click',function(){tap(i);});box.appendChild(b);})(i);}
-    function secs(){return Math.max(1,Math.round((Date.now()-t0)/1000));}
-    function draw(){[].forEach.call(box.children,function(b,i){var p=at[i];b.style.backgroundPosition=(p%C)/(C-1)*100+'% '+Math.floor(p/C)/(R-1)*100+'%';b.setAttribute('aria-pressed',String(i===pick));b.setAttribute('aria-label','Spot '+(i+1)+', piece '+(p+1)+(p===i?', in place':''));});}
-    function mix(){at=[];for(var i=0;i<N;i++)at.push(i);do{for(i=N-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=at[i];at[i]=at[j];at[j]=x;}}while(at.filter(function(p,i){return p===i;}).length>2);pick=-1;t0=0;done=false;clearInterval(tick);box.classList.remove('done');say.textContent="Twelve pieces. Go when you're ready.";draw();}
-    function tap(i){if(done)return;if(!t0){t0=Date.now();}
-      if(pick<0){pick=i;}else{var x=at[i];at[i]=at[pick];at[pick]=x;pick=-1;}
-      draw();
-      var ok=at.filter(function(p,i){return p===i;}).length;
-      if(ok===N){done=true;box.classList.add('done');say.textContent='Done in '+secs()+(secs()===1?' second. ':' seconds. ')+'Now bring that speed to puzzle night.';}
-      else say.textContent=ok+' of 12 in place.';}
-    document.getElementById('pz-new').addEventListener('click',mix);mix();
-  })();
-  </script>
-</section>
 <section class="menu" id="menu"><div class="wrap">
     <h2>Menu</h2>
     <p class="section-note">From a menu posted online a while back, so prices are left off. Send the current one and it all goes in.</p>
