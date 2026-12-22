@@ -47,6 +47,20 @@ tabs.forEach((tab) => tab.addEventListener("click", () => {
   });
 }));
 
+// Phone menu
+const hdr = document.querySelector(".top");
+const menuBtn = document.getElementById("menu-btn");
+function setMenu(open) {
+  hdr.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+}
+menuBtn.addEventListener("click", () => setMenu(!hdr.classList.contains("menu-open")));
+hdr.querySelectorAll(".links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+document.addEventListener("click", (e) => { if (!hdr.contains(e.target)) setMenu(false); });
+window.addEventListener("resize", () => { if (window.innerWidth > 860) setMenu(false); });
+
 // 4) Catering pan planner: rough amounts per guest (sample math, owner would tune it)
 const FOOD = {
   chicken:  { label: "Broasted chicken", per: 2,    unit: "pieces" },
