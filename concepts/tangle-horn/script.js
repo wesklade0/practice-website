@@ -15,6 +15,24 @@
     items.forEach(function (el) { el.classList.add("in"); });
   }
 
+  // ---------- Phone menu ----------
+  var hdr = document.getElementById("top-bar");
+  var menuBtn = document.getElementById("menu-btn");
+  function setMenu(open) {
+    hdr.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+  }
+  if (hdr && menuBtn) {
+    menuBtn.addEventListener("click", function () { setMenu(!hdr.classList.contains("menu-open")); });
+    hdr.querySelectorAll(".links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && hdr.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); }
+    });
+    document.addEventListener("click", function (e) { if (!hdr.contains(e.target)) setMenu(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 900) setMenu(false); });
+  }
+
   // ---------- Time in Wisconsin (Central) ----------
   function centralParts(date) {
     var f = new Intl.DateTimeFormat("en-US", {
