@@ -88,6 +88,20 @@
 
   update();
 
+  // Phone menu
+  const header = document.querySelector(".top");
+  const menuBtn = $("menu-btn");
+  function setMenu(open) {
+    header.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+  }
+  menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+  header.querySelectorAll(".links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("click", (e) => { if (!header.contains(e.target)) setMenu(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 760) setMenu(false); });
+
   // Fade sections in as they scroll into view.
   const items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
