@@ -24,10 +24,16 @@
         <span>Gary's<small>Plumbing &middot; Shawano</small></span>
       </a>
       <nav aria-label="Main">
-        <a href="#services">Services</a>
-        <a href="#help">Quick help</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#contact">Contact</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-controls="main-links" aria-expanded="false">
+          <span class="bars" aria-hidden="true"><span></span></span>
+          <span class="menu-label">Menu</span>
+        </button>
+        <div class="links" id="main-links">
+          <a href="#services">Services</a>
+          <a href="#help">Quick help</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </div>
         <a class="nav-call" href="tel:+17155848464">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z"/></svg>
           (715) 584-8464
@@ -73,8 +79,8 @@
     <section class="strip" aria-label="Why call Gary">
       <div class="wrap strip-grid">
         <div><strong>Local</strong><span>Based on Woods Rd, just outside Shawano</span></div>
-        <div><strong>5.0&#9733;</strong><span>Every one of 46 Google reviews</span></div>
-        <div><strong>Straight answers</strong><span>Know the plan before work starts</span></div>
+        <div><strong>5.0&#9733;</strong><span>Average across 46 Google reviews</span></div>
+        <div><strong>20 years</strong><span>Of experience, licensed and insured</span></div>
       </div>
     </section>
 
@@ -176,9 +182,9 @@
           </div>
         </div>
         <div class="quote-grid">
-          <blockquote class="quote reveal"><p>[Placeholder] A real Google review from one of Gary's customers goes here, with their permission.</p><cite>Customer name, Shawano</cite></blockquote>
-          <blockquote class="quote reveal"><p>[Placeholder] A second short review, ideally about a fast emergency call or a fair price.</p><cite>Customer name, nearby town</cite></blockquote>
-          <blockquote class="quote reveal"><p>[Placeholder] A third review, about a bigger job like a water heater or remodel.</p><cite>Customer name</cite></blockquote>
+          <blockquote class="quote reveal"><p>Always does a great job, very personable. Great rates! Call him.</p><cite>Kevin C., Google review</cite></blockquote>
+          <div class="quote note reveal"><h3>Quick to show up</h3><p>Customers mention Gary coming over right away and getting the job done fast.</p><cite>Summed up from his Google reviews</cite></div>
+          <div class="quote note reveal"><h3>Fair and honest</h3><p>One customer had a water heater cleaned out and repaired to buy more time before a full replacement.</p><cite>Summed up from his Google reviews</cite></div>
         </div>
         <a class="btn btn-ghost dark" href="https://www.google.com/maps/search/?api=1&amp;query=Garys+Plumbing+W6497+Woods+Rd+Shawano+WI" target="_blank" rel="noopener">Read all reviews on Google</a>
       </div>
@@ -192,7 +198,8 @@
           <a class="phone-big" href="tel:+17155848464">(715) 584-8464</a>
           <dl>
             <dt>Shop</dt><dd>W6497 Woods Rd<br>Shawano, WI 54166</dd>
-            <dt>Hours</dt><dd>[Placeholder] Mon&ndash;Fri 7am&ndash;5pm<br>[Placeholder] Emergency calls: ask Gary</dd>
+            <dt>Hours</dt><dd>Mon&ndash;Fri 8am&ndash;5pm<br>Sat 8am&ndash;12pm, Sun closed<br><small>From his online listing. Gary to confirm.</small></dd>
+            <dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100077286346779" target="_blank" rel="noopener">Garys Plumbing</a></dd>
             <dt>Area</dt><dd>[Placeholder] Shawano and nearby towns</dd>
           </dl>
           <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=W6497+Woods+Rd+Shawano+WI+54166" target="_blank" rel="noopener">Get directions &rarr;</a>
@@ -218,7 +225,7 @@
 
   <a class="call-bar" href="tel:+17155848464" aria-label="Call Gary's Plumbing">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z"/></svg>
-    Tap to call Gary &middot; (715) 584-8464
+    <span>Call Gary &middot; (715) 584-8464</span>
   </a>
 
   <script src="script.js"></script>
