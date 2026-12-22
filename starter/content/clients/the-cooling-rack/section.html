@@ -1,0 +1,32 @@
+<section class="rack-sec" id="box">
+  <div class="wrap rack-grid">
+    <div class="rk-left">
+      <h2>Take one off the rack</h2>
+      <p class="section-note">Tap a treat to add half a dozen. Then copy the note and send it to us on Facebook.</p>
+      <div class="rack" id="rk-rack"></div>
+    </div>
+    <div class="rk-note">
+      <label for="rk-msg">Your note to the baker</label>
+      <textarea id="rk-msg" rows="7"></textarea>
+      <div class="rk-row"><button class="btn" type="button" id="rk-copy">Copy the note</button><button class="rk-clear" type="button" id="rk-clear">Start over</button></div>
+      <p id="rk-say" aria-live="polite">Sample order form. Amounts are only a guess at how you sell them.</p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var chip='<g fill="#4b2418"><circle cx="38" cy="40" r="5"/><circle cx="60" cy="33" r="5"/><circle cx="70" cy="54" r="5"/><circle cx="46" cy="62" r="5"/><circle cx="56" cy="48" r="4"/></g>';
+    var B=[['Chocolate chip cookies','<circle cx="54" cy="50" r="33" fill="#d59a55"/>'+chip],['Sugar cookies','<path d="M54 16l10 20 23 3-17 16 4 23-20-11-20 11 4-23-17-16 23-3Z" fill="#f3d9a4" stroke="#f3d9a4" stroke-width="10" stroke-linejoin="round"/><path d="M54 24l8 16 17 2-13 12 3 17-15-8-15 8 3-17-13-12 17-2Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><g stroke-width="4" stroke-linecap="round"><path d="M46 42l4 3M62 52l4-3" stroke="#a02850"/><path d="M50 60l3-4M58 38l1 4" stroke="#5f9a34"/></g>'],['Macarons','<path d="M20 44Q20 16 54 16T88 44Z" fill="#e58aa8"/><path d="M18 44H90V51H18Z" fill="#c95f84"/><path d="M22 51H86V60H22Z" fill="#fff6ea"/><path d="M18 60H90V66H18Z" fill="#c95f84"/><path d="M20 66H88Q86 82 54 82T20 66Z" fill="#e58aa8"/>'],['Scones','<path d="M54 16L92 74Q54 90 16 74Z" fill="#e3b26c"/><path d="M54 16L92 74Q88 78 80 80L54 30L28 80Q20 78 16 74Z" fill="#c98f47"/><g fill="#4a3a8c"><circle cx="48" cy="54" r="4"/><circle cx="62" cy="62" r="4"/><circle cx="50" cy="71" r="4"/></g><path d="M40 60l12-14M54 74l14-18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'],['Muffins','<path d="M28 50H80L72 86H36Z" fill="#a02850"/><path d="M40 52l3 32M54 52v32M68 52l-3 32" stroke="#7d1c3c" stroke-width="3"/><path d="M18 50Q16 34 32 32Q38 14 56 16T78 32Q94 36 90 50Q84 58 54 58T18 50Z" fill="#d59a55"/><g fill="#3b3f8f"><circle cx="42" cy="38" r="5"/><circle cx="62" cy="30" r="5"/><circle cx="70" cy="45" r="5"/></g>'],['Cupcakes','<path d="M30 54H78L71 86H37Z" fill="#8fc062"/><path d="M42 56l3 28M54 56v28M66 56l-3 28" stroke="#5f9a34" stroke-width="3"/><path d="M22 54Q20 42 34 42Q32 30 46 30Q48 14 56 12Q66 20 64 30Q78 32 75 42Q88 44 86 54Q70 60 54 60T22 54Z" fill="#fff"/><path d="M36 43Q56 50 74 42M46 31Q56 36 64 30" stroke="#ead7dd" stroke-width="3" fill="none"/><circle cx="56" cy="13" r="7" fill="#c02a4f"/>'],['Bars','<path d="M16 42L54 28L92 42L54 58Z" fill="#6b3422"/><path d="M16 42L54 58V80L16 62Z" fill="#8a4a2e"/><path d="M92 42L54 58V80L92 62Z" fill="#4b2418"/><path d="M34 42l10-4M54 50l12-5M56 38l8 2M70 43l6-1" stroke="#ffe2b0" stroke-width="4" stroke-linecap="round"/>'],['Fruit-filled cake','<path d="M16 46H92V80H16Z" fill="#f6dfb0"/><path d="M16 58H92V67H16Z" fill="#a02850"/><path d="M16 46Q16 34 54 34T92 46Q88 56 82 48Q76 58 68 49Q60 60 52 49Q44 58 36 49Q28 57 24 48Q18 54 16 46Z" fill="#fff"/><g fill="#c02a4f"><circle cx="38" cy="33" r="7"/><circle cx="54" cy="30" r="7"/><circle cx="70" cy="33" r="7"/></g>']];
+    var $=function(i){return document.getElementById(i);},q=B.map(function(){return 0;}),msg=$('rk-msg'),say=$('rk-say');
+    var b=B.map(function(x,i){var e=document.createElement('button');e.type='button';e.innerHTML='<svg viewBox="0 0 108 100" aria-hidden="true">'+x[1]+'</svg><span>'+x[0]+'</span><i hidden></i>';e.addEventListener('click',function(){q[i]++;draw();e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop');});$('rk-rack').appendChild(e);return e;});
+    function amt(i){return i===7?q[i]+(q[i]>1?' cakes':' cake'):q[i]*6;}
+    function draw(){
+      var l=[];b.forEach(function(e,i){var n=e.lastChild;n.hidden=!q[i];n.textContent=i===7?q[i]:q[i]*6;e.setAttribute('aria-label',B[i][0]+(q[i]?', '+amt(i)+' in your box':''));if(q[i])l.push(i===7?'- '+amt(i)+', fruit-filled':'- '+amt(i)+' '+B[i][0].toLowerCase());});
+      msg.value=l.length?'Hi! Could I pre-order:\n'+l.join('\n')+'\n\nWhen could I pick them up?':'Hi! What is on the rack this week?';
+    }
+    function done(){say.textContent='Copied. ';var a=document.createElement('a');a.href='https://www.facebook.com/TheCoolingRackLLC/';a.textContent='Open our Facebook page and paste it in a message.';say.appendChild(a);}
+    $('rk-copy').addEventListener('click',function(){function old(){msg.select();try{document.execCommand('copy');done();}catch(e){say.textContent='Press and hold the note to copy it.';}}if(navigator.clipboard)navigator.clipboard.writeText(msg.value).then(done,old);else old();});
+    $('rk-clear').addEventListener('click',function(){q=q.map(function(){return 0;});draw();say.textContent='Empty box. Start with a cookie.';});
+    draw();
+  })();
+  </script>
+</section>

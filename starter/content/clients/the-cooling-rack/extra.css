@@ -1,0 +1,30 @@
+.display{font-size:clamp(4.2rem,20vw,10rem);line-height:.86;letter-spacing:-.01em;text-transform:none;max-width:6ch}
+h2{font-size:clamp(2.4rem,9vw,4rem);line-height:1.05}
+.brand{font-size:1.5rem}
+.rack-sec{background:#cdebb0;color:#1b2e0c}
+.rack-sec h2{color:#53282a}
+.rack-sec .section-note{color:#1b2e0c}
+.rack-grid{display:grid;gap:2rem}
+.rack{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:1.5rem;border:7px solid #8d979c;border-radius:16px;background:repeating-linear-gradient(90deg,#aab4b8 0 3px,transparent 3px 22px),repeating-linear-gradient(#aab4b8 0 3px,transparent 3px 66px),#eef8e4;box-shadow:0 12px 0 -4px #a6cb84}
+.rack button{position:relative;background:none;border:0;padding:.8rem .4rem .7rem;cursor:pointer;display:grid;justify-items:center;gap:.35rem;min-width:0}
+.rack svg{width:min(100%,118px);transition:transform .2s}
+.rack span{background:#fff;color:#33191a;font:600 1rem/1.2 var(--body);padding:.25rem .55rem;border-radius:8px}
+.rack i{position:absolute;top:.5rem;right:.5rem;min-width:40px;height:40px;padding:0 .4rem;border-radius:20px;background:#a02850;color:#fff;font:700 1.15rem/40px var(--body);text-align:center}
+.rack button:hover svg{transform:translateY(-4px)}
+.rack .hop svg{animation:hop .35s}
+@keyframes hop{40%{transform:translateY(-18px) rotate(-6deg)}}
+.rack button:focus-visible{outline:4px solid #a02850;outline-offset:-4px;border-radius:12px}
+.rk-note{background:#fff;border-radius:var(--radius);padding:1.4rem 1.25rem;align-self:center}
+.rk-note label{display:block;font:700 1.9rem/1.1 var(--display);color:#53282a;margin-bottom:.7rem}
+.rk-note textarea{width:100%;box-sizing:border-box;font:500 1.1rem/1.5 var(--body);color:#33191a;border:2px solid #53282a;border-radius:10px;padding:.8rem;min-height:15rem;background:#fafcf6}
+.rk-row{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+.rk-row .btn{background:#a02850;border-color:#a02850;color:#fff}
+.rk-clear{background:none;border:0;font:600 1.05rem var(--body);color:#53282a;text-decoration:underline;min-height:48px;cursor:pointer}
+.rk-note p{margin:0;color:#33191a}
+@media (min-width:640px){.rack{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1000px){.rack-grid{grid-template-columns:1.6fr 1fr;gap:3rem}}
+@media (prefers-reduced-motion:reduce){.rack svg{transition:none}.rack .hop svg{animation:none}}
+/* photo sits beside the name on wide screens and above it on phones */
+.hero{background:#2b1415}
+@media (max-width:899px){.hero-media{bottom:auto;height:60%}.hero-copy{padding-top:17rem}.hero::before{background:linear-gradient(to top,#2b1415 38%,transparent 80%)}}
+@media (min-width:900px){.hero-media{left:38%}.hero::before{background:linear-gradient(90deg,#2b1415 38%,transparent 70%)}}

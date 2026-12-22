@@ -1,0 +1,266 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "These are the hours listed online today. Holiday hours can go right here.",
+  "closures": [],
+  "menu_note": "A sample of what guests order. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Breakfast, all day",
+      "items": [
+        {
+          "name": "Eggs Benedict",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/mosinee-benedict.jpg"
+        },
+        {
+          "name": "Omelets",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/mosinee-omelet.jpg"
+        },
+        {
+          "name": "Steak and eggs",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Biscuits and gravy",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "French toast platter",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Pancakes",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/mosinee-pancakes.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Burgers and sandwiches",
+      "items": [
+        {
+          "name": "Western burger",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/mosinee-burger.jpg"
+        },
+        {
+          "name": "Grilled ham and cheese",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Club sandwich",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Melts",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Dinner plates",
+      "items": [
+        {
+          "name": "Friday fish fry",
+          "price": "",
+          "description": "",
+          "tag": "Friday",
+          "photo": "/images/clients/mosinee-fish.jpg"
+        },
+        {
+          "name": "Country-fried steak",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Something sweet",
+      "items": [
+        {
+          "name": "Pie",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/mosinee-pie.jpg"
+        },
+        {
+          "name": "Root beer float",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Great food, hearty portions, friendly staff, clean bathrooms, good prices.",
+      "name": "A guest",
+      "source": "Google"
+    },
+    {
+      "quote": "Their fish fry is affordable and very tasty.",
+      "name": "A guest",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the special today?",
+      "a": "We post it on Facebook with the soups. It can show up right here too."
+    },
+    {
+      "q": "Do you have a kids menu?",
+      "a": "Yes, and high chairs."
+    },
+    {
+      "q": "Can I get it to go?",
+      "a": "Yes. Call ahead and pick it up inside or at the curb."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "CafeOrCoffeeShop",
+    "name": "Mosinee Cafe",
+    "kind": "Small-town cafe",
+    "town": "Mosinee",
+    "state": "WI",
+    "tagline": "Eggs at 6 AM, soup by lunch, and fish on Friday night.",
+    "intro": "A small-town cafe on Main Street with roots back to 1945. Hearty plates, hot coffee, and nobody rushing you out the door.",
+    "founded": "",
+    "price_range": "$",
+    "cuisine": "Breakfast, burgers, fish fry",
+    "hero_image": "/images/clients/mosinee-hero.jpg",
+    "hero_alt": "Three eggs, bacon, hash browns and toast on a white plate",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 693-3600",
+    "text_ok": false,
+    "email": "",
+    "street": "313 Main St",
+    "city_state_zip": "Mosinee, WI 54455",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/MosineeCafe/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#141d16",
+    "paper": "#f3f9f3",
+    "brand": "#101a13",
+    "accent": "#6bd67a",
+    "accent_ink": "#06210c",
+    "second": "#1d6b31",
+    "display_font": "Bevan",
+    "display_weight": "400",
+    "body_font": "Public Sans",
+    "radius": "4px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "2 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "2 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "2 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "2 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "7 PM",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "2 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "2 PM",
+      "note": ""
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "mosinee-cafe/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "mosinee-cafe/section.html",
+        "nav": "Order like a regular"
+      }
+    ]
+  }
+}

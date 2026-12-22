@@ -1,0 +1,184 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "",
+  "closures": [],
+  "menu_note": "From your Facebook page. Flavors and prices can change here every week.",
+  "menu": [
+    {
+      "category": "Cookies and bars",
+      "items": [
+        {
+          "name": "Chocolate chip cookies",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/rack-chip.jpg"
+        },
+        {
+          "name": "Sugar cookies",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/rack-sugar.jpg"
+        },
+        {
+          "name": "Bars",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Macarons",
+      "items": [
+        {
+          "name": "Macarons",
+          "price": "",
+          "description": "Ask about this batch's flavors.",
+          "tag": "",
+          "photo": "/images/clients/rack-macarons.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Breakfast bakes",
+      "items": [
+        {
+          "name": "Scones",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/rack-scone.jpg"
+        },
+        {
+          "name": "Muffins",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Pastries",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Cakes",
+      "items": [
+        {
+          "name": "Cupcakes",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Fruit-filled cakes",
+          "price": "",
+          "description": "",
+          "tag": "Baker's favorite",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [
+    {
+      "image": "/images/clients/rack-dark.jpg",
+      "caption": "Double chocolate"
+    },
+    {
+      "image": "/images/clients/rack-jam.jpg",
+      "caption": "Jam in the middle"
+    },
+    {
+      "image": "/images/clients/rack-macarons.jpg",
+      "caption": "Macarons by the box"
+    }
+  ],
+  "projects": [],
+  "reviews": [],
+  "faq": [
+    {
+      "q": "How do I order?",
+      "a": "Fill a box on this page and copy the note into a Facebook message, or give us a call."
+    },
+    {
+      "q": "Can I ask for something that is not listed?",
+      "a": "Please do. New ideas for the menu are always welcome."
+    },
+    {
+      "q": "Where do I pick up?",
+      "a": "We will send you the details when your order is set."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "Bakery",
+    "name": "The Cooling Rack",
+    "kind": "Home bakery",
+    "town": "Mosinee",
+    "state": "WI",
+    "tagline": "Making life sweeter, one tray at a time.",
+    "intro": "Muffins, scones, cupcakes, cookies and bars, baked at home in Mosinee. The menu changes, and pre-orders go first.",
+    "founded": "",
+    "price_range": "$$",
+    "cuisine": "Cookies, scones, macarons, cakes",
+    "hero_image": "/images/clients/rack-hero.jpg",
+    "hero_alt": "Swirled butter cookies on a wire cooling rack",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(608) 728-0547",
+    "text_ok": false,
+    "email": "",
+    "street": "",
+    "city_state_zip": "Mosinee, WI",
+    "map_link": "",
+    "parking": "A home bakery, so please order first. We will tell you where and when to pick up.",
+    "facebook": "https://www.facebook.com/TheCoolingRackLLC/",
+    "instagram": "https://www.instagram.com/thecoolingrackllcwi/",
+    "order_link": "",
+    "gift_card_link": "",
+    "no_map": true
+  },
+  "theme": {
+    "ink": "#33191a",
+    "paper": "#fafcf6",
+    "brand": "#53282a",
+    "accent": "#cdebb0",
+    "accent_ink": "#1b2e0c",
+    "second": "#a02850",
+    "display_font": "Oleo Script",
+    "display_weight": "700",
+    "body_font": "Outfit",
+    "radius": "14px"
+  },
+  "gallery_title": "Fresh trays",
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "the-cooling-rack/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "the-cooling-rack/section.html",
+        "nav": "Fill a box"
+      }
+    ]
+  }
+}
