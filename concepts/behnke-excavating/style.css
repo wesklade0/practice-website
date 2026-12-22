@@ -56,6 +56,18 @@ h3 { font-size: 1.55rem; }
 .call-pill { display: inline-flex; align-items: center; gap: .5rem; background: var(--yellow); color: var(--ink); text-decoration: none; font-weight: 700; padding: .6rem 1rem; border-radius: 999px; white-space: nowrap; }
 .call-pill svg { width: 18px; height: 18px; }
 
+/* Phone menu button (shown at 960px and under) */
+.menu-btn { display: none; align-items: center; gap: .55rem; min-height: 44px; margin-left: auto; padding: .5rem .9rem; border: 2px solid rgba(255,255,255,.35); border-radius: 4px; background: transparent; color: #fff; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; }
+.menu-btn .bars { position: relative; width: 18px; height: 12px; }
+.menu-btn .bars::before, .menu-btn .bars::after, .menu-btn .bars span { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: var(--yellow); transition: transform .25s, opacity .2s; }
+.menu-btn .bars::before { top: 0; }
+.menu-btn .bars span { top: 5px; }
+.menu-btn .bars::after { bottom: 0; }
+.menu-open .menu-btn .bars::before { transform: translateY(5px) rotate(45deg); }
+.menu-open .menu-btn .bars span { opacity: 0; }
+.menu-open .menu-btn .bars::after { transform: translateY(-5px) rotate(-45deg); }
+main section[id] { scroll-margin-top: 74px; }
+
 /* Hero */
 .hero { position: relative; min-height: min(88vh, 820px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--dirt); }
 .hero-photo { position: absolute; inset: -4% 0 0; background: url("img/hero.webp") 75% 60% / cover no-repeat; animation: slowpush 18s ease-out both; }
@@ -205,8 +217,13 @@ input[type="range"] { width: 100%; accent-color: var(--yellow); height: 34px; cu
 .reveal.in { opacity: 1; transform: none; }
 
 @media (max-width: 960px) {
-  .links { display: none; }
-  .call-pill { margin-left: auto; }
+  .menu-btn { display: inline-flex; }
+  .top-row { gap: .8rem; }
+  .links { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 3px); flex-direction: column; gap: 0; padding: .4rem 1.25rem 1rem; background: var(--dirt); border-bottom: 3px solid var(--yellow); box-shadow: 0 22px 40px rgba(0,0,0,.45); }
+  .menu-open .links { display: flex; }
+  .links a { padding: .9rem .2rem; font-size: 1.1rem; opacity: 1; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .links a:last-child { border-bottom: 0; }
+  .links a::after { display: none; }
   .grid { grid-template-columns: 1fr 1fr; }
   .card-tall { grid-row: auto; }
   .depth-grid { grid-template-columns: 1fr; grid-template-areas: "head" "soil" "ctrl"; row-gap: 2rem; }
@@ -219,8 +236,9 @@ input[type="range"] { width: 100%; accent-color: var(--yellow); height: 34px; cu
 @media (max-width: 620px) {
   body { padding-bottom: 68px; }
   .call-pill span { display: none; }
-  .call-pill { padding: .6rem; }
+  .call-pill { padding: .8rem; }
   .mark-big { font-size: 1.45rem; }
+  .mark-small { font-size: .62rem; letter-spacing: .14em; white-space: nowrap; }
   .hero { min-height: 640px; }
   .hero-photo { background-position: 62% 60%; }
   .hero-shade { background: linear-gradient(0deg, rgba(29,18,8,.95) 0%, rgba(29,18,8,.7) 55%, rgba(29,18,8,.25) 100%); }
@@ -238,6 +256,11 @@ input[type="range"] { width: 100%; accent-color: var(--yellow); height: 34px; cu
   .callbar a { text-decoration: none; font-weight: 700; display: grid; place-items: center; padding: .85rem; border-radius: 4px; }
   .callbar-call { flex: 1; background: var(--yellow); color: var(--ink); }
   .callbar-map { width: 84px; border: 2px solid rgba(255,255,255,.5); color: #fff; }
+}
+
+/* Very small phones: the bottom bar already has a Call button */
+@media (max-width: 370px) {
+  .call-pill { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
