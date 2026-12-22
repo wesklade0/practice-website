@@ -1,0 +1,37 @@
+<section class="st-sec" id="stump">
+  <div class="wrap st-grid">
+    <div>
+      <h2>How old was that tree?</h2>
+      <p class="section-note">Pick the tree, then slide to match how wide the stump is. We will count the rings for you.</p>
+      <div class="st-pick" id="st-pick" role="group" aria-label="Kind of tree"></div>
+      <label class="st-lab" for="st-w">Across the stump: <b id="st-in">24 inches</b></label>
+      <input type="range" id="st-w" min="6" max="48" value="24">
+      <p class="st-age" id="st-age" aria-live="polite"></p>
+      <p class="st-more" id="st-more"></p>
+      <button class="btn" type="button" id="st-go">Grind it out</button>
+    </div>
+    <svg class="st-art" id="st-art" viewBox="0 0 520 520" role="img" aria-label="Growth rings on a stump"><g id="st-chips"></g><g id="st-log"></g><g class="st-grass" fill="#2d6a2e"><path d="M60 490l12-46 10 46ZM86 494l18-60 8 60ZM418 494l14-54 12 54ZM448 490l16-40 6 40ZM236 508l12-38 10 38ZM268 508l16-50 6 50Z"/></g></svg>
+  </div>
+  <script>
+  (function(){
+    var T=[['Silver maple',3,'#d9b487','#6d5b4a'],['Red oak',4,'#d99f72','#4e3a2c'],['Sugar maple',5.5,'#e6c79b','#5d5046'],['White pine',5,'#efd296','#5a4335']];
+    var $=function(i){return document.getElementById(i);},k=1,gone=false,Y=new Date().getFullYear(),w=$('st-w');
+    var b=T.map(function(x,i){var e=document.createElement('button');e.type='button';e.textContent=x[0];e.addEventListener('click',function(){k=i;draw();});$('st-pick').appendChild(e);return e;});
+    function blob(r,s){var d='',n=24;for(var i=0;i<=n;i++){var a=i/n*Math.PI*2,q=r*(1+.035*Math.sin(a*3+s)+.02*Math.sin(a*5));d+=(i?'L':'M')+(260+Math.cos(a)*q).toFixed(1)+' '+(250+Math.sin(a)*q*.96).toFixed(1);}return d+'Z';}
+    function draw(){
+      gone=false;var v=+w.value,age=Math.round(v*T[k][1]),R=70+(v-6)/42*165,n=Math.min(age,46),h='';
+      h+='<path d="'+blob(R+13,1)+'" fill="'+T[k][3]+'"/><path d="'+blob(R,1)+'" fill="'+T[k][2]+'"/>';
+      for(var i=n-1;i>0;i--)h+='<path d="'+blob(R*i/n,1+i*.02)+'" fill="none" stroke="'+T[k][3]+'" stroke-opacity="'+(i%5?.32:.7)+'" stroke-width="'+(i%5?1.6:2.6)+'"/>';
+      h+='<circle cx="260" cy="250" r="5" fill="'+T[k][3]+'"/><path d="M262 252L'+(260+R*.8)+' '+(250+R*.36)+'M258 247L'+(260-R*.5)+' '+(250-R*.34)+'" stroke="'+T[k][3]+'" stroke-width="3" opacity=".6"/>';
+      $('st-log').innerHTML=h;$('st-art').setAttribute('class','st-art');$('st-in').textContent=v+' inches';
+      $('st-age').textContent='About '+age+' years old';$('st-more').textContent='It was a sapling around '+(Y-age)+'. This is a rule of thumb for yard trees, so give or take.';$('st-go').textContent='Grind it out';
+      b.forEach(function(e,i){e.setAttribute('aria-pressed',i===k);});
+    }
+    var c='',C=['#e6c79b','#d99f72','#b98452'];for(var i=0;i<46;i++){var a=i*2.4,r=60+i*4.2;c+='<path d="M0 0l15 4-4 9-14-4Z" fill="'+C[i%3]+'" style="--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r).toFixed(0)+'px;--r:'+(i*77%360)+'deg" transform="translate(260 260)"/>';}
+    $('st-chips').innerHTML=c.replace(/<path/g,'<g transform="translate(260 260)"><path').replace(/ transform="translate\(260 260\)"\/>/g,'/></g>');
+    w.addEventListener('input',draw);
+    $('st-go').addEventListener('click',function(){if(gone){draw();return;}gone=true;$('st-art').setAttribute('class','st-art gone');$('st-age').textContent='Gone.';$('st-more').textContent='Now you can mow right over it. Send us the width for a free quote.';$('st-go').textContent='Put it back';});
+    draw();
+  })();
+  </script>
+</section>

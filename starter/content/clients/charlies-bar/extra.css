@@ -1,0 +1,30 @@
+.display{font-size:clamp(3.3rem,15.5vw,7.4rem);line-height:.98;letter-spacing:-.02em;text-transform:none;max-width:6ch}
+h2{line-height:1.12}
+.bingo-sec{background:#c22a1e;color:#fff}
+.bingo-sec h2,.bingo-sec .section-note{color:#fff}
+.bg-grid{display:grid;gap:2rem}
+.bg-stage{display:flex;align-items:center;gap:1.25rem;margin:1.25rem 0 1rem;flex-wrap:wrap}
+.bg-ball{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#ffdc3d 40%,#e0ad12);color:#0b2b30;display:grid;align-content:center;justify-items:center;line-height:1;flex:none}
+.bg-ball b{font:400 1.3rem/1 var(--display)}
+.bg-ball span{font:400 2.7rem/1 var(--display)}
+.drop{animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{transform:translateY(-70px) rotate(-90deg)}}
+.bingo-sec .btn{background:#0c3a40;border-color:#0c3a40;color:#fff}
+.bingo-sec .btn[disabled]{opacity:.6}
+.bg-say{font-weight:700;font-size:1.2rem;min-height:3.4rem;margin:0}
+.bg-new{background:none;border:0;color:#fff;text-decoration:underline;font:600 1.05rem var(--body);min-height:48px;padding:0;cursor:pointer}
+.bg-card{background:#0c3a40;border-radius:14px;padding:.7rem;max-width:520px;width:100%;margin-inline:auto}
+.bg-head,.bg-cells{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.bg-head i{font:400 clamp(1.8rem,8vw,2.8rem)/1.3 var(--display);text-align:center;color:#ffdc3d}
+.bg-cells button{aspect-ratio:1;min-width:0;border:0;border-radius:8px;background:#fff;color:#0b2b30;font:400 clamp(1.2rem,5.4vw,1.8rem)/1 var(--display);cursor:pointer;padding:0;position:relative}
+.bg-cells [aria-pressed=true]{background:radial-gradient(circle,#ffdc3d 0 58%,#fff 60%)}
+.bg-cells .free{background:#ffdc3d;font:700 .95rem/1 var(--body);display:grid;justify-items:center;align-content:center}
+.free svg{width:52%}
+.bg-cells .win{background:#ffdc3d;animation:pop .4s 2 alternate}
+@keyframes pop{to{transform:scale(1.09)}}
+.bingo-sec button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+@media (min-width:900px){.bg-grid{grid-template-columns:1fr 1.05fr;gap:4rem;align-items:center}}
+@media (prefers-reduced-motion:reduce){.drop,.bg-cells .win{animation:none}}
+.hero{background:#071f23}
+@media (max-width:899px){.hero-media{bottom:auto;height:58%}.hero-copy{padding-top:16rem}.hero::before{background:linear-gradient(to top,#071f23 44%,transparent 78%)}}
+@media (min-width:900px){.hero-media{left:34%}.hero::before{background:linear-gradient(90deg,#071f23 34%,transparent 62%)}}

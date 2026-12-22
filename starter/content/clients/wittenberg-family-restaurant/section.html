@@ -1,0 +1,34 @@
+<section class="cup-sec" id="refill">
+  <div class="wrap cup-grid">
+    <button class="cup" type="button" id="cup" aria-label="Take a sip of coffee">
+      <svg viewBox="0 0 440 400" aria-hidden="true">
+        <defs><clipPath id="cup-in"><path d="M78 176H322L304 316Q296 350 262 350H138Q104 350 96 316Z"/></clipPath></defs>
+        <ellipse cx="200" cy="362" rx="178" ry="24" fill="#fff"/><ellipse cx="200" cy="358" rx="120" ry="12" fill="#b9d3bb"/>
+        <path d="M318 206Q396 196 392 256T300 310" fill="none" stroke="#fff" stroke-width="26"/>
+        <path d="M66 164H334L314 320Q306 360 264 360H136Q94 360 86 320Z" fill="#fff"/>
+        <g clip-path="url(#cup-in)"><path d="M78 176H322L304 316Q296 350 262 350H138Q104 350 96 316Z" fill="#dfeadf"/><g id="cup-lvl"><path d="M40 184Q120 174 200 184T360 184V420H40Z" fill="#3a2015"/><path d="M40 184Q120 174 200 184T360 184V198Q280 188 200 198T40 198Z" fill="#7a4a2c"/></g></g>
+        <path d="M80 242H320" stroke="#e4432a" stroke-width="7" opacity=".9"/><path d="M83 258H317" stroke="#2f5e3c" stroke-width="4"/>
+        <g class="cup-steam" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M150 146q-16-20 0-38t0-38"/><path d="M200 146q-16-20 0-38t0-38"/><path d="M250 146q-16-20 0-38t0-38"/></g>
+        <g class="cup-pour"><path d="M206 96V340" stroke="#3a2015" stroke-width="15"/><g transform="rotate(-24 330 50)"><path d="M262 0H372L392 98Q392 112 376 112H258Q242 112 242 98Z" fill="#cfd8d8"/><path d="M248 54H388L392 98Q392 112 376 112H258Q242 112 242 98Z" fill="#3a2015"/><path d="M262 0L232 16L258 26Z" fill="#cfd8d8"/><path d="M256-14H378V4H256Z" fill="#e4432a"/><path d="M388 14Q436 20 426 84H396" fill="none" stroke="#1f1a16" stroke-width="15"/></g></g>
+      </svg>
+    </button>
+    <div>
+      <h2>Go ahead, it's hot</h2>
+      <p class="section-note">Tap the cup to take a sip. Don't worry about running out.</p>
+      <p class="cup-say" id="cup-say" aria-live="polite">"Morning! Sit anywhere you like."</p>
+      <p class="cup-n" id="cup-n">First cup</p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var S=['"Soup is made. You can smell it from here."','"Eggs any time. Nobody is looking at the clock."','"Save room. There is pie."','"Bread bowl today? It is cold enough."','"Sunday it is roast chicken, roast beef or hot turkey."','"Friday we stay open till eight for the fish."','"Kids menu is right behind the ketchup."','"You want that toast buttered, right?"'];
+    var $=function(i){return document.getElementById(i);},l=0,s=0,c=1,busy=false,cup=$('cup'),W=['First','Second','Third','Fourth','Fifth','Sixth'];
+    function lvl(){$('cup-lvl').style.transform='translateY('+l*42+'px)';}
+    cup.addEventListener('click',function(){
+      if(busy)return;l++;lvl();$('cup-say').textContent=S[s++%S.length];
+      cup.classList.remove('sip');void cup.offsetWidth;cup.classList.add('sip');
+      if(l>2){busy=true;setTimeout(function(){cup.classList.add('pour');$('cup-say').textContent='"Let me top that off for you."';l=0;lvl();c++;$('cup-n').textContent=(W[c-1]||'Another')+' cup'+(c>4?', and still counting':'');setTimeout(function(){cup.classList.remove('pour');busy=false;},1300);},900);}
+    });
+  })();
+  </script>
+</section>

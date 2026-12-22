@@ -1,0 +1,35 @@
+<section class="st-sec" id="starter">
+  <div class="wrap st-grid">
+    <div>
+      <h2>Feed the starter</h2>
+      <p class="section-note">This is what does the work in every loaf. Give it flour and water, then watch it climb.</p>
+      <button class="btn" type="button" id="st-go">Feed it</button>
+      <p class="st-say" id="st-say" aria-live="polite">It has not eaten since last night. It is hungry.</p>
+      <ul class="st-shelf" id="st-shelf" aria-label="Baked so far"></ul>
+    </div>
+    <svg class="st-jar" id="st-jar" viewBox="0 0 320 420" role="img" aria-label="A jar of sourdough starter">
+      <defs><clipPath id="st-clip"><path d="M52 92H268Q282 112 282 136V366Q282 400 248 400H72Q38 400 38 366V136Q38 112 52 92Z"/></clipPath></defs>
+      <path d="M52 92H268Q282 112 282 136V366Q282 400 248 400H72Q38 400 38 366V136Q38 112 52 92Z" fill="#fff" opacity=".75"/>
+      <g clip-path="url(#st-clip)"><g id="st-dough"><path d="M20 300Q60 284 100 296T180 292T260 294T310 298V640H20Z" fill="#f2dfb4"/><path d="M20 300Q60 284 100 296T180 292T260 294T310 298V312Q250 304 180 308T20 314Z" fill="#fff5da"/><g id="st-bub" fill="#d9bd84"><circle cx="70" cy="336" r="9"/><circle cx="118" cy="360" r="13"/><circle cx="170" cy="334" r="8"/><circle cx="214" cy="366" r="11"/><circle cx="248" cy="336" r="10"/><circle cx="88" cy="392" r="8"/><circle cx="158" cy="396" r="12"/><circle cx="240" cy="398" r="8"/><circle cx="200" cy="318" r="5"/><circle cx="96" cy="320" r="5"/><circle cx="60" cy="440" r="12"/><circle cx="130" cy="446" r="9"/><circle cx="190" cy="440" r="14"/><circle cx="246" cy="452" r="10"/></g></g></g>
+      <path d="M52 92H268Q282 112 282 136V366Q282 400 248 400H72Q38 400 38 366V136Q38 112 52 92Z" fill="none" stroke="#2c4212" stroke-width="7"/><path d="M62 150V340" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+      <rect x="36" y="286" width="248" height="13" rx="4" fill="#a2432f"/>
+      <g id="st-lid"><path d="M40 66H280V94H40Z" fill="#2c4212"/><path d="M58 66Q90 34 160 38T262 66Z" fill="#fff"/><path d="M58 66Q90 34 160 38T262 66" fill="none" stroke="#2c4212" stroke-width="6"/><path d="M96 58l12-9M140 56l12-12M186 56l12-10M226 62l8-8" stroke="#a2432f" stroke-width="5" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+  <script>
+  (function(){
+    var B=[['A loaf of bread','<path d="M6 46Q4 14 50 12T94 46Q92 58 50 58T6 46Z" fill="#b8702c"/><path d="M26 44Q34 24 52 18M48 48Q56 30 72 24" stroke="#f8e3b8" stroke-width="6" fill="none" stroke-linecap="round"/>'],['Cinnamon rolls','<circle cx="50" cy="36" r="27" fill="#d99a55"/><path d="M50 36q5-5 9 1t-7 11t-16-7t7-20t24 6t-5 26" stroke="#8a4a1e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M28 26Q40 12 58 16T74 30" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>'],['Cookies','<circle cx="38" cy="38" r="21" fill="#d69a58"/><circle cx="64" cy="32" r="21" fill="#e5b173"/><g fill="#53291a"><circle cx="58" cy="26" r="4"/><circle cx="70" cy="36" r="4"/><circle cx="60" cy="42" r="3.5"/><circle cx="30" cy="40" r="4"/></g>'],['Pancakes','<path d="M12 48H88Q88 58 50 58T12 48Z" fill="#c98540"/><path d="M12 38H88V48H12Z" fill="#edc283"/><path d="M12 30Q12 20 50 20T88 30T50 40T12 30Z" fill="#c98540"/><path d="M42 22h16v9H42Z" fill="#ffe27a"/>']];
+    var $=function(i){return document.getElementById(i);},j=$('st-jar'),go=$('st-go'),say=$('st-say'),st=0,n=0,t;
+    var li=B.map(function(x){var e=document.createElement('li');e.innerHTML='<svg viewBox="0 0 100 64" aria-hidden="true">'+x[1]+'</svg><span>'+x[0]+'</span>';$('st-shelf').appendChild(e);return e;});
+    var slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+    go.addEventListener('click',function(){
+      if(st===0){st=1;j.setAttribute('class','st-jar up');go.disabled=true;say.textContent='Bubbles already. In real life this takes hours, and nobody rushes it.';
+        t=setTimeout(function(){st=2;go.disabled=false;go.textContent='Bake with it';say.textContent='Doubled, right past the red band. It is ready.';},slow?2600:0);}
+      else if(st===2){j.setAttribute('class','st-jar');st=0;
+        if(n===B.length){n=0;li.forEach(function(e){e.className='';});}
+        li[n].className='on';n++;go.textContent='Feed it again';
+        say.textContent=n===B.length?'That is the whole stand, from one jar. Save a scoop for tomorrow.':B[n-1][0]+', done. A scoop stays in the jar, so it can go again.';}
+    });
+  })();
+  </script>
+</section>

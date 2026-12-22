@@ -1,0 +1,29 @@
+.display{font-size:clamp(3.2rem,15.5vw,7rem);line-height:.98;letter-spacing:-.01em;text-transform:none;max-width:7ch}
+h2{line-height:1.12}
+.brand{font-size:1.25rem}
+.sc-sec{background:#ffc02b;color:#15193a}
+.sc-sec h2,.sc-sec .section-note{color:#15193a}
+.sc-grid{display:grid;gap:1.5rem}
+.sc-machine{text-align:center}
+.sc-machine svg{width:min(78vw,380px);height:auto;overflow:visible}
+#sc-needle{transform-origin:210px 160px;transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+#sc-pan{transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.sc-lb{margin:1.2rem 0 0;font-weight:700;font-size:1.2rem}
+.sc-lb b{font:400 2.2rem/1 var(--display)}
+.sc-rows{margin-top:1rem;border-top:3px solid #15193a}
+.sc-row{display:grid;grid-template-columns:58px 1fr 48px 2rem 48px;align-items:center;gap:.4rem;border-bottom:2px solid #15193a;padding:.35rem 0}
+.sc-row svg{width:58px}
+.sc-row span{font-weight:700;font-size:1.1rem;line-height:1.15}
+.sc-row output{text-align:center;font:400 1.4rem/1 var(--display)}
+.sc-row button{width:48px;height:48px;border-radius:50%;border:0;background:#1b2258;color:#fff;font:700 1.6rem/1 var(--body);cursor:pointer}
+.sc-foot{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.2rem}
+.sc-sec .btn{background:#b3202c;border-color:#b3202c;color:#fff}
+.sc-foot button{background:none;border:0;color:#15193a;font:700 1.05rem var(--body);text-decoration:underline;min-height:48px;cursor:pointer;padding:0 .2rem}
+.sc-say{font-weight:600;font-size:1.12rem;min-height:3.4rem;margin:.8rem 0 0;white-space:pre-line}
+.sc-sec button:focus-visible,.sc-sec .btn:focus-visible{outline:4px solid #15193a;outline-offset:3px}
+@media (max-width:350px){.sc-row{grid-template-columns:44px 1fr 44px 1.6rem 44px;gap:.25rem}.sc-row svg{width:44px}.sc-row button{width:44px;height:44px}}
+@media (min-width:900px){.sc-grid{grid-template-columns:1fr 1.15fr;gap:4rem;align-items:center}}
+@media (prefers-reduced-motion:reduce){#sc-needle,#sc-pan{transition:none}}
+.hero{background:#11163c}
+@media (max-width:899px){.hero-media{bottom:auto;height:54%}.hero-copy{padding-top:15rem}.hero::before{background:linear-gradient(to top,#11163c 48%,transparent 78%)}}
+@media (min-width:900px){.hero-media{left:36%}.hero::before{background:linear-gradient(90deg,#11163c 36%,transparent 62%)}}

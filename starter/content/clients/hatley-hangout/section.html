@@ -1,0 +1,27 @@
+<section class="pool-sec" id="nights">
+  <div class="wrap">
+    <h2>Call your night</h2>
+    <p class="section-note">Seven balls, seven nights. Tap one to sink it and see what is on.</p>
+    <div class="pt" id="pt"><div class="pt-balls" id="pt-balls"></div>
+      <div class="pt-low"><i class="pocket" id="pt-pocket" aria-hidden="true"></i><div class="pt-card" aria-live="polite"><p class="pt-day" id="pt-day"></p><h3 id="pt-name"></h3><p id="pt-text"></p></div></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var N=[['Monday','All you can eat wings','Boneless for $9.99 or traditional for $11.99.','#f4c20d'],['Tuesday','Tacos and smash burgers','Pick a side, or do not.','#1f4fc4'],['Wednesday','Half-price pizza','When you eat it here.','#d7201f'],['Thursday','Whole wings and chicken chunks','Order both and share.','#5b2a91'],['Friday','Fish fry, all day long',"Haddock, perch, walleye or poor man's.",'#ee7414'],['Saturday','Pizza, darts and a full table','Watch for live music. Saturday could use its own special here.','#157a41'],['Sunday','Chicken dinners and Hangout bowls','And the Packers, when they play.','#7a1626']];
+    var $=function(i){return document.getElementById(i);},cur=-1,box=$('pt-balls');
+    var b=N.map(function(n,i){var e=document.createElement('button');e.type='button';e.innerHTML='<span class="ball" style="--c:'+n[3]+'"><i>'+(i+1)+'</i></span><b>'+n[0].slice(0,3)+'</b>';e.setAttribute('aria-label',n[0]);e.addEventListener('click',function(){sink(i);});box.appendChild(e);return e;});
+    function sink(i){
+      if(cur>-1){var o=b[cur];o.firstChild.style.transform='';o.setAttribute('aria-pressed','false');}
+      cur=i;var s=b[i].firstChild,p=$('pt-pocket').getBoundingClientRect(),r=b[i].getBoundingClientRect();
+      var x=p.left+p.width/2-(r.left+r.width/2),y=p.top+p.height/2-(r.top+s.offsetHeight/2+8);
+      s.style.transform='translate('+x+'px,'+y+'px) rotate('+(x<0?-540:540)+'deg) scale(.72)';
+      b.forEach(function(e,k){e.setAttribute('aria-pressed',k===i);});
+      $('pt-day').textContent=N[i][0];$('pt-name').textContent=N[i][1];$('pt-text').textContent=N[i][2];
+    }
+    var d;try{d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})).getDay();}catch(e){d=new Date().getDay();}
+    d=(d+6)%7;sink(d);addEventListener('resize',function(){sink(cur);});addEventListener('load',function(){sink(cur);});
+    if(document.fonts)document.fonts.ready.then(function(){sink(cur);});
+  })();
+  </script>
+</section>

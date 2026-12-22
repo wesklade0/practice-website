@@ -19,7 +19,7 @@ everything the research said the best local sites have, so we never forget it an
 | --- | --- |
 | Sticky Call / Directions / Menu (or Free quote) bar on phones | Most visits to a local site are on a phone and end in a call or directions. |
 | "Bar & Grill in Merrill, WI" line above the big name | That small line is the page's H1, which is what Google ranks. The big name is just for looks. |
-| Live "Open now until 2 AM" badge, today's hours bolded, holiday closures | The most-asked question, answered before they scroll. Handles bars open past midnight. On a holiday the owner entered, it says "Closed for Christmas" instead. |
+| Live "Open now until 2 AM" badge, today's hours bolded, holiday closures | The most-asked question, answered before they scroll. Handles bars open past midnight. Handles a midday break (`"break": ["10 AM", "2 PM"]` on a day). On a holiday the owner entered, it says "Closed for Christmas" instead. |
 | Menu as real text with dotted price leaders, badges, optional dish photos | PDFs and photos of menus can't be read by Google or zoomed on a phone. |
 | Banner with an optional end date, events that hide themselves after the date | Stale specials make a site look abandoned. |
 | Photos resized into 480/960/1600 px WebP copies automatically | An owner's 6 MB phone photo becomes ~60 KB on a phone. |

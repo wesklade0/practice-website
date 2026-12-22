@@ -314,7 +314,7 @@ function quote() {
 }
 
 function visit() {
-  const rows = (site.hours || []).map((h) => `<tr data-day="${esc(h.day)}"><th scope="row">${esc(h.day)}</th><td>${h.closed ? "Closed" : `${esc(h.open)} to ${esc(h.close)}`}${h.note ? `<small>${esc(h.note)}</small>` : ""}</td></tr>`).join("");
+  const rows = (site.hours || []).map((h) => `<tr data-day="${esc(h.day)}"><th scope="row">${esc(h.day)}</th><td>${h.closed ? "Closed" : h.break ? `${esc(h.open)} to ${esc(h.break[0])}, ${esc(h.break[1])} to ${esc(h.close)}` : `${esc(h.open)} to ${esc(h.close)}`}${h.note ? `<small>${esc(h.note)}</small>` : ""}</td></tr>`).join("");
   const area = has(site.service_area) ? `<p class="area"><b>We work in:</b> ${site.service_area.map((a) => esc(a.town || a)).join(", ")}${b.radius ? `, and anywhere within ${esc(b.radius)}` : ""}.</p>` : "";
   if (!rows && !address) return "";
   return `<section class="visit" id="visit"><div class="wrap visit-grid">
@@ -346,7 +346,8 @@ function actionBar() {
 function schema() {
   const days = { monday: "Monday", tuesday: "Tuesday", wednesday: "Wednesday", thursday: "Thursday", friday: "Friday", saturday: "Saturday", sunday: "Sunday" };
   const hours = (site.hours || []).filter((h) => !h.closed && toMinutes(h.open) != null && toMinutes(h.close) != null)
-    .map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: days[String(h.day).toLowerCase()] || h.day, opens: hhmm(toMinutes(h.open)), closes: hhmm(toMinutes(h.close)) }));
+    .flatMap((h) => (h.break ? [[h.open, h.break[0]], [h.break[1], h.close]] : [[h.open, h.close]]) // "break": closed for part of the day
+      .map(([o, x]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: days[String(h.day).toLowerCase()] || h.day, opens: hhmm(toMinutes(o)), closes: hhmm(toMinutes(x)) })));
   const data = {
     "@context": "https://schema.org",
     "@type": b.schema_type || (isTrades ? "HomeAndConstructionBusiness" : "Restaurant"),
@@ -432,7 +433,7 @@ async function main() {
   const ogImage = b.hero_image && imageMeta.size ? `images/_r/${path.basename(local(b.hero_image)).replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]/gi, "-")}-960.webp` : "";
   const title = `${b.name} | ${b.kind} in ${where}`;
   const desc = b.intro || b.tagline || "";
-  const hoursJson = JSON.stringify((site.hours || []).map((h) => ({ d: String(h.day).slice(0, 3).toLowerCase(), c: !!h.closed, o: toMinutes(h.open), x: toMinutes(h.close), n: h.note || "" })));
+  const hoursJson = JSON.stringify((site.hours || []).map((h) => ({ d: String(h.day).slice(0, 3).toLowerCase(), c: !!h.closed, o: toMinutes(h.open), x: toMinutes(h.close), n: h.note || "", b: h.break ? h.break.map(toMinutes) : undefined })));
 
   const page = ({ title, desc, body, self = "", image = ogImage }) => `<!doctype html>
 <html lang="en">

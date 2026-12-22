@@ -1,0 +1,39 @@
+<section class="sc-sec" id="scale">
+  <div class="wrap sc-grid">
+    <div class="sc-machine">
+      <svg viewBox="0 0 420 470" role="img" aria-label="A hanging butcher scale">
+        <path d="M210 0V40" stroke="#15193a" stroke-width="14"/><circle cx="210" cy="160" r="128" fill="#1b2258"/><circle cx="210" cy="160" r="110" fill="#fff"/>
+        <g id="sc-ticks"></g><g id="sc-needle"><path d="M204 176L210 68L216 176Z" fill="#b3202c"/></g><circle cx="210" cy="160" r="13" fill="#15193a"/>
+        <g id="sc-pan"><path d="M210 286V318M210 318L70 384M210 318L350 384" stroke="#15193a" stroke-width="7" fill="none"/><g id="sc-stuff"></g><path d="M50 382H370Q352 446 290 446H130Q68 446 50 382Z" fill="#dfe4ee"/><path d="M50 382H370L366 396H54Z" fill="#fff"/></g>
+      </svg>
+      <p class="sc-lb"><b id="sc-lb">0</b> pounds</p>
+    </div>
+    <div>
+      <h2>Weigh it out</h2>
+      <p class="section-note">Tap to add a pound. When it looks right, call it in or copy the list.</p>
+      <div class="sc-rows" id="sc-rows"></div>
+      <div class="sc-foot"><a class="btn" href="tel:7156931342">Call the counter</a><button type="button" id="sc-copy">Copy my list</button><button type="button" id="sc-clear">Clear the scale</button></div>
+      <p class="sc-say" id="sc-say" aria-live="polite">Nothing on the scale yet.</p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var P=[['Pork chops','<path d="M-34 0Q-36-34 0-36T36-4Q34 10 14 8T-10 14T-34 0Z" fill="#e88a8d"/><path d="M-34 0Q-36-34 0-36T36-4" fill="none" stroke="#fff0ea" stroke-width="7"/><path d="M-18-6Q0-18 16-10" stroke="#f7c3c0" stroke-width="5" fill="none"/>'],['Pork belly','<path d="M-38-26H38V8H-38Z" fill="#e58a86"/><path d="M-38-26H38V-17H-38ZM-38-8H38V0H-38Z" fill="#fff0ea"/>'],['Hmong sausage','<path d="M-38-4Q0-34 38-4" fill="none" stroke="#b5452f" stroke-width="22" stroke-linecap="round"/><path d="M-30-10Q0-30 28-12" fill="none" stroke="#dd7a55" stroke-width="5" stroke-linecap="round"/>'],['Bean thread sausage','<path d="M-38-4Q0-30 38-4" fill="none" stroke="#d9a07a" stroke-width="22" stroke-linecap="round"/><path d="M-24-14l8 8M-6-20l6 10M14-18l-2 10M28-10l-6 6" stroke="#fff3df" stroke-width="4" stroke-linecap="round"/>'],['Fresh chicken','<path d="M-36-2Q-34-34 0-32T32-6Q24 12-4 10T-36-2Z" fill="#f6d9a8"/><path d="M26-14L48-26" stroke="#f6d9a8" stroke-width="12" stroke-linecap="round"/><circle cx="51" cy="-29" r="6" fill="#fff"/><path d="M-20-10Q-6-24 12-16" stroke="#e4b878" stroke-width="5" fill="none"/>'],['Stuffed wings','<path d="M-34 4Q-40-22-12-26T12-10L36-24Q46-18 38-8L10 10Q-16 18-34 4Z" fill="#cf8436"/><path d="M-24-8Q-10-18 2-10" stroke="#f0b566" stroke-width="5" fill="none"/>']];
+    var $=function(i){return document.getElementById(i);},q=P.map(function(){return 0;}),MAX=20,t='';
+    for(var i=0;i<20;i++){var big=i%5===0;t+='<path d="M210 '+(big?58:58)+'V'+(big?78:68)+'" stroke="#15193a" stroke-width="'+(big?6:3)+'" transform="rotate('+i*18+' 210 160)"/>';if(big){var a=(i*18-90)*Math.PI/180;t+='<text x="'+(210+Math.cos(a)*66)+'" y="'+(170+Math.sin(a)*66)+'" text-anchor="middle" font-size="28" font-weight="700" fill="#15193a">'+i+'</text>';}}
+    $('sc-ticks').innerHTML=t;
+    var rows=P.map(function(p,i){var d=document.createElement('div');d.className='sc-row';d.innerHTML='<svg viewBox="-52 -42 108 62" aria-hidden="true">'+p[1]+'</svg><span>'+p[0]+'</span><button type="button" aria-label="One pound less '+p[0].toLowerCase()+'">−</button><output>0</output><button type="button" aria-label="One pound more '+p[0].toLowerCase()+'">+</button>';
+      var b=d.querySelectorAll('button');b[0].addEventListener('click',function(){if(q[i]){q[i]--;draw();}});b[1].addEventListener('click',function(){if(sum()<MAX){q[i]++;draw();}else $('sc-say').textContent='That is all this scale holds. Call us, we have a bigger one.';});$('sc-rows').appendChild(d);return d;});
+    function sum(){return q.reduce(function(a,b){return a+b;},0);}
+    function list(){return q.map(function(n,i){return n?n+(n>1?' pounds ':' pound ')+P[i][0].toLowerCase().replace('hmong','Hmong'):'';}).filter(Boolean);}
+    function draw(){
+      var s=sum(),h='',n=0;$('sc-lb').textContent=s;$('sc-needle').style.transform='rotate('+s*18+'deg)';$('sc-pan').style.transform='translateY('+s*1.1+'px)';
+      q.forEach(function(c,i){rows[i].querySelector('output').textContent=c;for(var k=0;k<Math.min(c,3);k++){var r=n/6|0;if(n<14)h+='<g transform="translate('+(104+(n%6)*42+r*20)+' '+(376-r*28)+')">'+P[i][1]+'</g>';n++;}});
+      $('sc-stuff').innerHTML=h;$('sc-say').textContent=s?list().join(', ')+'.':'Nothing on the scale yet.';
+    }
+    $('sc-clear').addEventListener('click',function(){q=q.map(function(){return 0;});draw();});
+    $('sc-copy').addEventListener('click',function(){var m=list();if(!m.length){$('sc-say').textContent='Put something on the scale first.';return;}var x='Hi! I would like to order:\n- '+m.join('\n- ')+'\nWhen can I pick it up?';function ok(){$('sc-say').textContent='Copied. Paste it in a message or an email to us.';}function no(){$('sc-say').textContent=x;}if(navigator.clipboard)navigator.clipboard.writeText(x).then(ok,no);else no();});
+    draw();
+  })();
+  </script>
+</section>

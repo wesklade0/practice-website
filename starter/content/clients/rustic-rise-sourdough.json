@@ -1,0 +1,177 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "",
+  "closures": [],
+  "menu_note": "From your Facebook posts. This list can change every bake day, with prices.",
+  "menu": [
+    {
+      "category": "Bread",
+      "items": [
+        {
+          "name": "Sourdough loaves",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/rise-boule.jpg"
+        },
+        {
+          "name": "Sliced for sandwiches",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/rise-crumb.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Cinnamon rolls",
+      "items": [
+        {
+          "name": "Cinnamon rolls",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/rise-rolls.jpg"
+        },
+        {
+          "name": "Pumpkin or maple pecan",
+          "price": "",
+          "description": "With maple buttercream icing.",
+          "tag": "Fall",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Cookies",
+      "items": [
+        {
+          "name": "Cinnamon-stuffed snickerdoodles",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Browned butter chocolate chip",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "For the pantry",
+      "items": [
+        {
+          "name": "Sourdough pancake mix",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/rise-pancakes.jpg"
+        },
+        {
+          "name": "Maple syrup",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [
+    {
+      "image": "/images/clients/rise-loaf.jpg",
+      "caption": "Crackly on the outside"
+    },
+    {
+      "image": "/images/clients/rise-round.jpg",
+      "caption": "Rolls by the panful"
+    },
+    {
+      "image": "/images/clients/rise-crumb.jpg",
+      "caption": "Soft in the middle"
+    }
+  ],
+  "projects": [],
+  "reviews": [],
+  "faq": [
+    {
+      "q": "How do I know if there is anything left?",
+      "a": "We post on Facebook when the stand is stocked. It could show up right here too."
+    },
+    {
+      "q": "How do I pay?",
+      "a": "Cash or Venmo, right at the stand."
+    },
+    {
+      "q": "What makes it wild sourdough?",
+      "a": "The rise comes from our own starter, not from store-bought yeast."
+    }
+  ],
+  "menu_title": "From the oven",
+  "business": {
+    "type": "restaurant",
+    "schema_type": "Bakery",
+    "name": "Rustic Rise Sourdough",
+    "kind": "Farm stand bakery",
+    "town": "Wittenberg",
+    "state": "WI",
+    "tagline": "True wild sourdough, baked with love on a rustic road.",
+    "intro": "Everything here is 100 percent naturally leavened. No packets of yeast, just flour, water and a starter that gets fed every day. Help yourself at the stand until it sells out.",
+    "founded": "",
+    "price_range": "$",
+    "cuisine": "Sourdough bread, cinnamon rolls, cookies",
+    "hero_image": "/images/clients/rise-hero.jpg",
+    "hero_alt": "A basket of crusty sourdough loaves",
+    "primary_action": "directions"
+  },
+  "contact": {
+    "phone": "",
+    "text_ok": false,
+    "email": "",
+    "street": "N5629 County Road M",
+    "city_state_zip": "Wittenberg, WI 54499",
+    "map_link": "",
+    "parking": "Self-serve stand. Bring cash or use Venmo. Bake days and the menu are posted on Facebook, and it goes until it is gone.",
+    "facebook": "https://www.facebook.com/people/Rustic-Rise-Sourdough/61556179194543/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#22300f",
+    "paper": "#fdf8f7",
+    "brand": "#2c4212",
+    "accent": "#f6c6bb",
+    "accent_ink": "#22300f",
+    "second": "#a2432f",
+    "display_font": "Berkshire Swash",
+    "display_weight": "400",
+    "body_font": "Karla",
+    "radius": "18px"
+  },
+  "gallery_title": "Out of the oven",
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "rustic-rise-sourdough/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "rustic-rise-sourdough/section.html",
+        "nav": "Feed the starter"
+      }
+    ]
+  }
+}
