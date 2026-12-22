@@ -1,0 +1,20 @@
+.display{font-size:clamp(5rem,24vw,13rem);line-height:.8;letter-spacing:-.01em;max-width:7ch}
+.hill{background:#17130d;color:#fff;padding-bottom:3rem}
+.hill h2,.hill h3{color:#fff}
+.hill .section-note{color:#e6dcc6}
+.slope{overflow:hidden;margin-top:1rem}
+.slope svg{display:block;width:100%;overflow:visible;max-height:420px;margin-top:3rem}
+.hl-days{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin:1.25rem 0}
+.hl-days button{font:700 1rem var(--body);min-height:52px;padding:0;background:#2e261a;color:#fff;border:2px solid #2e261a;border-radius:var(--radius);cursor:pointer;min-width:0}
+.hl-days .now{border-color:#f5b52e}
+.hl-days [aria-pressed=true]{background:#f5b52e;color:#231700;border-color:#f5b52e}
+.hl-card{min-height:12.5rem;font-size:1.15rem}
+.hl-card h3{font:900 clamp(2.6rem,10vw,4.6rem)/.95 var(--display);margin:0 0 .6rem}
+.hl-card p{margin:0 0 .5rem}
+.hl-time{color:#f5b52e;font-weight:700}
+@media (min-width:1000px){.slope svg{max-width:1200px;margin-inline:auto}}
+
+/* photo sits beside the name on wide screens and above it on phones */
+.hero{background:#000}
+@media (max-width:899px){.hero-media{bottom:auto;height:62%}.hero-img{object-position:55% 0}.hero-copy{padding-top:15rem}.hero::before{background:linear-gradient(to top,#000 40%,transparent 88%)}}
+@media (min-width:900px){.hero-media{left:36%}.hero::before{background:linear-gradient(90deg,#000 36%,transparent 72%)}}

@@ -1,0 +1,36 @@
+<section class="dozen" id="dozen">
+  <div class="wrap">
+    <h2>Fill a dozen</h2>
+    <p class="section-note">Tap a treat to drop it in the box. Tap it in the box to take it back out.</p>
+    <div class="dz-grid">
+      <div class="dz-tray" id="dz-tray"></div>
+      <div><div class="dz-box" id="dz-box"></div>
+        <div class="dz-call"><p id="dz-say" aria-live="polite"></p><div class="dz-btns"><a class="btn" href="tel:+17154493065">Call it in</a><button class="btn ghost-dark" type="button" id="dz-mix">Surprise me</button><button class="btn ghost-dark" type="button" id="dz-clear">Empty the box</button></div></div></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var ring=function(c,x){return '<circle cx="50" cy="50" r="42" fill="#d99a4e"/><circle cx="50" cy="50" r="37" fill="'+c+'"/>'+x;},bun='<circle cx="50" cy="50" r="42" fill="#dca055"/><path d="M18 36Q50 8 82 36" fill="none" stroke="#f0c98a" stroke-width="7" stroke-linecap="round"/>';
+    var K=[['Raspberry filled','raspberry filled',bun+'<circle cx="50" cy="56" r="13" fill="#c2185b"/><circle cx="46" cy="52" r="4" fill="#f48fb1"/>'],
+     ['Custard filled','custard filled',bun+'<circle cx="50" cy="56" r="13" fill="#ffe08a"/><circle cx="46" cy="52" r="4" fill="#fff6d6"/>'],
+     ['PB&J','PB&J',ring('#c98b4a','<path d="M22 52Q36 40 50 52T78 50" fill="none" stroke="#7b1fa2" stroke-width="9" stroke-linecap="round"/><path d="M28 34h6M58 30h6M40 72h6M64 68h6" stroke="#f7dcae" stroke-width="6" stroke-linecap="round"/>')],
+     ['Fritter','fritters','<path d="M14 46Q10 22 36 20Q54 4 72 20Q94 26 88 50Q96 74 70 82Q48 98 30 82Q6 76 14 46Z" fill="#a8652a"/><path d="M30 40q10-10 18 0M54 34q12-4 16 8M34 64q8 8 18 0M60 60q10-6 14 4" fill="none" stroke="#f3dcb4" stroke-width="6" stroke-linecap="round"/>'],
+     ['Maple bacon long john','maple bacon long johns','<rect x="8" y="26" width="84" height="48" rx="24" fill="#d99a4e"/><rect x="14" y="30" width="72" height="37" rx="18" fill="#b8702e"/><path d="M22 52q8-12 16 0t16 0t16 0t10-4" fill="none" stroke="#8d1f1f" stroke-width="9"/><path d="M22 52q8-12 16 0t16 0t16 0t10-4" fill="none" stroke="#f6c1ad" stroke-width="3"/>'],
+     ['Cinnamon roll','cinnamon rolls','<circle cx="50" cy="50" r="42" fill="#dca055"/><path d="M50 50q6-8 12 0t-12 14q-20 0-18-18t24-16q24 4 20 28t-30 22" fill="none" stroke="#8a4a1c" stroke-width="6" stroke-linecap="round"/><path d="M20 40q14 8 28-6t32 4" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>'],
+     ['Frosted cookie','frosted sugar cookies','<path d="M50 88Q4 56 14 30Q30 6 50 28Q70 6 86 30Q96 56 50 88Z" fill="#e5b56d"/><path d="M50 78Q14 54 21 33Q33 16 50 38Q67 16 79 33Q86 54 50 78Z" fill="#f48fb1"/><path d="M36 42h1M62 40h1M50 56h1M42 52h1M60 56h1" stroke="#fff" stroke-width="6" stroke-linecap="round"/>']];
+    var $=function(i){return document.getElementById(i);},box=[],svg=function(k){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+K[k][2]+'</svg>';};
+    K.forEach(function(k,i){var b=document.createElement('button');b.type='button';b.innerHTML=svg(i)+'<span></span>';b.lastChild.textContent=k[0];b.addEventListener('click',function(){if(box.length<12){box.push(i);draw(true);}});$('dz-tray').appendChild(b);});
+    function draw(added){
+      var o=$('dz-box');o.textContent='';
+      for(var i=0;i<12;i++)(function(i){var full=i<box.length,e=document.createElement(full?'button':'i');if(full){e.type='button';e.innerHTML=svg(box[i]);e.setAttribute('aria-label','Take out: '+K[box[i]][0]);if(added&&i===box.length-1)e.className='drop';e.addEventListener('click',function(){box.splice(i,1);draw();});}o.appendChild(e);})(i);
+      var c=K.map(function(k,j){var n=box.filter(function(x){return x===j;}).length;return n?n+' '+(n===1?k[1].replace(/s$/,''):k[1]):'';}).filter(Boolean),left=12-box.length;
+      var list=c.length>1?c.slice(0,-1).join(', ')+' and '+c[c.length-1]:c[0];
+      $('dz-say').textContent=!box.length?'Your box is empty. Twelve to go.':(left?left+' to go. ':'That\'s a dozen! ')+'When you call, say: “Could you set aside '+list+'?”';
+      [].forEach.call($('dz-tray').children,function(b){b.disabled=!left;});
+    }
+    $('dz-clear').addEventListener('click',function(){box=[];draw();});
+    $('dz-mix').addEventListener('click',function(){while(box.length<12)box.push(Math.floor(Math.random()*K.length));box.sort();draw();});
+    box=[3,0,6];draw();
+  })();
+  </script>
+</section>

@@ -1,0 +1,248 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Holiday orders and days off can go right here.",
+  "closures": [],
+  "menu_note": "A sample of what you post and what guests mention. Send your list with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Donuts",
+      "items": [
+        {
+          "name": "Raised and cake donuts",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/grandma-glazed.jpg"
+        },
+        {
+          "name": "Fritters",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Raspberry filled",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Custard filled",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "PB&J donut",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Maple long john with bacon",
+          "price": "",
+          "description": "Saturdays until they are gone.",
+          "tag": "Saturday",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Cookies and cakes",
+      "items": [
+        {
+          "name": "Frosted sugar cookies",
+          "price": "",
+          "description": "With an almond-tasting frosting.",
+          "tag": "Guest favorite",
+          "photo": "/images/clients/grandma-cookies.jpg"
+        },
+        {
+          "name": "Cakes",
+          "price": "",
+          "description": "Call and tell us about the day.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Bread and rolls",
+      "items": [
+        {
+          "name": "Breads and buns",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Cinnamon rolls",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Muffins",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Lunch",
+      "items": [
+        {
+          "name": "Subs",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/grandma-sub.jpg"
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Awesome staff and delicious old school bakery!!!",
+      "name": "A guest",
+      "source": "Google"
+    },
+    {
+      "quote": "best subs in the world !!!!",
+      "name": "A guest",
+      "source": "Restaurantji"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I order ahead?",
+      "a": "Give us a call. For cakes and big orders, more notice is better."
+    },
+    {
+      "q": "When do the maple bacon long johns come out?",
+      "a": "Saturday mornings, until they are gone."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "Bakery",
+    "name": "Grandma's Bakery",
+    "kind": "Bakery",
+    "town": "Birnamwood",
+    "state": "WI",
+    "tagline": "Time to make the donuts. Doors open at 6 on Main Street.",
+    "intro": "Donuts, fritters, breads, buns, cakes and cookies, plus subs for lunch. If you knew us as Linda's Town and Country Bakery, you know the building with the green door.",
+    "founded": "",
+    "price_range": "$",
+    "cuisine": "Donuts, bread, cakes, subs",
+    "hero_image": "/images/clients/grandma-box.jpg",
+    "hero_alt": "A box of assorted donuts with chocolate and nuts",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 449-3065",
+    "text_ok": false,
+    "email": "",
+    "street": "404 Main St",
+    "city_state_zip": "Birnamwood, WI 54414",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/p/Grandmas-Bakery-100083232017347/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#35122a",
+    "paper": "#fff8fb",
+    "brand": "#a11650",
+    "accent": "#a8ecd0",
+    "accent_ink": "#0b3325",
+    "second": "#a11650",
+    "display_font": "Sniglet",
+    "display_weight": "800",
+    "body_font": "Nunito",
+    "radius": "18px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "1 PM",
+      "note": "Maple bacon long johns"
+    },
+    {
+      "day": "Sunday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "grandmas-bakery/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "grandmas-bakery/section.html",
+        "nav": "Fill a dozen"
+      }
+    ]
+  }
+}

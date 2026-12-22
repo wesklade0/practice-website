@@ -1,0 +1,266 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "These are the hours listed online today. Holiday hours can go right here.",
+  "closures": [],
+  "menu_note": "Favorites your guests mention most. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Breakfast, all day",
+      "items": [
+        {
+          "name": "Bear skillet",
+          "price": "",
+          "description": "",
+          "tag": "House favorite",
+          "photo": "/images/clients/bear-eggs.jpg"
+        },
+        {
+          "name": "Meat lovers skillet",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Stuffed French toast",
+          "price": "",
+          "description": "With strawberries.",
+          "tag": "",
+          "photo": "/images/clients/bear-toast.jpg"
+        },
+        {
+          "name": "Corned beef hash",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Red, white and blue pancakes",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Lunch and dinner",
+      "items": [
+        {
+          "name": "Hungry Bear burger",
+          "price": "",
+          "description": "Bacon, hash browns and an egg on top.",
+          "tag": "House favorite",
+          "photo": "/images/clients/bear-burger.jpg"
+        },
+        {
+          "name": "Chicken fried steak",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Deep fried pickles",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Sweet potato fries",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Weekly",
+      "items": [
+        {
+          "name": "Friday fish fry",
+          "price": "",
+          "description": "",
+          "tag": "Friday",
+          "photo": ""
+        },
+        {
+          "name": "Broasted chicken",
+          "price": "",
+          "description": "",
+          "tag": "Sunday",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "From our ovens",
+      "items": [
+        {
+          "name": "Homemade pie",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/bear-pie.jpg"
+        },
+        {
+          "name": "Fresh bread",
+          "price": "",
+          "description": "Baked daily.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Catering",
+      "items": [
+        {
+          "name": "We bring the food to you",
+          "price": "",
+          "description": "Call with your date and head count.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Amazing food and amazing service every single time! For an awesome price to boot",
+      "name": "A guest",
+      "source": "Restaurantji"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it good for kids?",
+      "a": "Yes. There is a treasure chest of toys for them to dig through."
+    },
+    {
+      "q": "Do you cater?",
+      "a": "Yes. Call with your date and head count and we will talk food."
+    },
+    {
+      "q": "Do you serve beer and wine?",
+      "a": "Yes, and there is a patio."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "Restaurant",
+    "name": "Hungry Bear",
+    "kind": "Family cafe and catering",
+    "town": "Bonduel",
+    "state": "WI",
+    "tagline": "Breakfast all day, bread baked every day, and pie for after.",
+    "intro": "A family cafe on Green Bay Street. Come in for a skillet at sunup or broasted chicken on Sunday. The kids can dig through the treasure chest of toys while you finish your coffee.",
+    "founded": "",
+    "price_range": "$",
+    "cuisine": "Breakfast, burgers, fish fry, pie",
+    "hero_image": "/images/clients/bear-skillet.jpg",
+    "hero_alt": "A cast iron skillet with eggs and hash on a wooden table",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 758-2727",
+    "text_ok": false,
+    "email": "",
+    "street": "120 W Green Bay St",
+    "city_state_zip": "Bonduel, WI 54107",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/p/The-Hungry-BEAR-family-cafe-catering-100063582522086/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#2b1b12",
+    "paper": "#f8f9fb",
+    "brand": "#4a2c1a",
+    "accent": "#d7263d",
+    "accent_ink": "#ffffff",
+    "second": "#b01e32",
+    "display_font": "Bree Serif",
+    "display_weight": "400",
+    "body_font": "Cabin",
+    "radius": "16px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "6:30 AM",
+      "close": "7 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "6:30 AM",
+      "close": "7 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "6:30 AM",
+      "close": "7 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "6:30 AM",
+      "close": "8 PM",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "6:30 AM",
+      "close": "4 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "6:30 AM",
+      "close": "2 PM",
+      "note": "Broasted chicken"
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "hungry-bear/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "hungry-bear/section.html",
+        "nav": "How hungry?"
+      }
+    ]
+  }
+}
