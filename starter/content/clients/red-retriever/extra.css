@@ -1,0 +1,17 @@
+.display{font-size:clamp(2.75rem,12.6vw,7.4rem);line-height:.98;text-transform:none;letter-spacing:-.02em;max-width:9ch}
+.fetch{background:#dff2fa}
+.fetch h2{color:var(--brand)}
+.yard{border-radius:var(--radius);overflow:hidden;margin:1.25rem 0;background:#5f9a4a}
+.yard svg{display:block;width:100%;height:auto}
+.ft-row{display:grid;gap:1rem;justify-items:start;min-height:9rem;align-content:start}
+.ft-row .btn{background:var(--brand);border-color:var(--brand);color:#fff}
+.ft-row .btn:disabled{opacity:1;cursor:wait}
+.ft-say{margin:0;font-size:1.15rem}
+.ft-say b{display:block;font:400 clamp(1.5rem,5.5vw,2.3rem)/1.15 var(--display);color:var(--brand)}
+@media (max-width:599px){.yard{border-radius:0;margin-inline:calc(50% - 50vw)}.yard svg{width:118%;margin-left:-3%}}
+@media (min-width:700px){.ft-row{grid-template-columns:auto 1fr;gap:2rem;align-items:center;min-height:6rem}}
+
+/* photo sits beside the name on wide screens and above it on phones */
+.hero{background:#000}
+@media (max-width:899px){.hero-media{bottom:auto;height:60%}.hero-img{object-position:50% 20%}.hero-copy{padding-top:16.5rem}.hero::before{background:linear-gradient(to top,#000 42%,transparent 88%)}}
+@media (min-width:900px){.hero-media{left:34%}.hero::before{background:linear-gradient(90deg,#000 34%,transparent 72%)}}

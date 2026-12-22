@@ -1,0 +1,27 @@
+.display{font-size:clamp(2.8rem,14.4vw,8rem);line-height:.92;text-transform:none;letter-spacing:-.02em;max-width:8ch}
+h2,h3{letter-spacing:-.01em}
+.dozen{background:#d8f6ea}
+.dozen h2{color:var(--brand)}
+.dz-grid{display:grid;gap:1.5rem;margin-top:1.25rem}
+.dz-tray{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;align-content:start}
+.dz-tray button{background:none;border:0;padding:.3rem 0;font:700 .9rem/1.15 var(--body);color:var(--ink);cursor:pointer;min-width:0}
+.dz-tray svg{display:block;width:min(100%,92px);margin:0 auto .3rem;transition:transform .15s}
+.dz-tray button:hover svg{transform:translateY(-4px)}
+.dz-tray button:disabled{cursor:not-allowed}
+.dz-tray button:disabled svg{filter:grayscale(.8)}
+.dz-box{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;background:#fff;border:12px solid #a11650;border-radius:14px;padding:.6rem;box-shadow:inset 0 0 0 3px #f7c9da}
+.dz-box>*{aspect-ratio:1;border:0;background:#fdeaf1;border-radius:12px;padding:6%;cursor:pointer;min-width:0}
+.dz-box i{cursor:default}
+.dz-box svg{display:block;width:100%;height:100%}
+.dz-box .drop svg{animation:drop .3s ease-out}
+@keyframes drop{from{transform:translateY(-34px) rotate(-20deg)}}
+.dz-call p{font-size:1.1rem;min-height:9.5rem;margin:1rem 0 .5rem}
+.dz-btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.dz-btns .btn:first-child{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (min-width:900px){.dz-grid{grid-template-columns:1fr 1.15fr;gap:4rem}.dz-tray{grid-template-columns:repeat(3,1fr);gap:1rem}.dz-tray svg{width:min(100%,112px)}.dz-call p{min-height:6rem}}
+@media (prefers-reduced-motion:reduce){.dz-box .drop svg{animation:none}.dz-tray svg{transition:none}}
+
+/* photo sits beside the name on wide screens and above it on phones */
+.hero{background:#8d124a}
+@media (max-width:899px){.hero-media{bottom:auto;height:66%}.hero-img{object-position:50% 40%}.hero-copy{padding-top:13rem}.hero::before{background:linear-gradient(to top,#8d124a 42%,transparent 88%)}}
+@media (min-width:900px){.hero-media{left:42%}.hero::before{background:linear-gradient(90deg,#8d124a 42%,transparent 72%)}}

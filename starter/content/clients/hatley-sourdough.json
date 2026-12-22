@@ -1,0 +1,236 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Baking an extra day, or taking a week off? It can say so right here.",
+  "closures": [],
+  "menu_note": "Flavors and prices from recent Facebook posts. The lineup changes from bake to bake.",
+  "menu": [
+    {
+      "category": "On the shelf lately",
+      "items": [
+        {
+          "name": "Original",
+          "price": "10",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/sourdough-board.jpg"
+        },
+        {
+          "name": "Jalapeño cheddar",
+          "price": "12",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Herb, garlic and cheese",
+          "price": "12",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Sundried tomato and feta",
+          "price": "12",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Savory bakes that come and go",
+      "items": [
+        {
+          "name": "Rosemary and garlic",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/sourdough-slices.jpg"
+        },
+        {
+          "name": "Everything seasoning",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Pizza",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Sweet bakes that come and go",
+      "items": [
+        {
+          "name": "Cinnamon",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/sourdough-leaf.jpg"
+        },
+        {
+          "name": "Apple cinnamon",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Strawberry chocolate chip",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Brown butter cookie",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Chocolate toffee",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [],
+  "faq": [
+    {
+      "q": "How do I find out what is baking?",
+      "a": "Check the stand at the top of this page, or follow along on Facebook."
+    },
+    {
+      "q": "Can I ask for a loaf?",
+      "a": "Send Laura an email or a Facebook message and ask what is possible that week."
+    },
+    {
+      "q": "How do I store it?",
+      "a": "Cut side down on the counter for a day or two. After that, slice it and freeze it."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "Bakery",
+    "name": "Hatley Sourdough",
+    "kind": "Roadside bread stand",
+    "town": "Hatley",
+    "state": "WI",
+    "tagline": "Small-batch sourdough. The stand is stocked at 7:30 on Sunday morning.",
+    "intro": "Laura started baking in November 2024. Now the loaves go out to a little white stand on County Road Y, and Sunday mornings in Hatley smell better for it.",
+    "founded": "",
+    "price_range": "$",
+    "cuisine": "Sourdough bread",
+    "hero_image": "/images/clients/sourdough-hero.jpg",
+    "hero_alt": "Dark-crusted sourdough loaves in warm light",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "",
+    "text_ok": false,
+    "email": "laura.veroeven@gmail.com",
+    "street": "224410 County Rd Y",
+    "city_state_zip": "Hatley, WI 54440",
+    "map_link": "",
+    "parking": "Look for the little white stand by the road.",
+    "facebook": "https://www.facebook.com/hatleysourdough/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#1d2a24",
+    "paper": "#f7faf8",
+    "brand": "#24513f",
+    "accent": "#ffd76b",
+    "accent_ink": "#2a1e00",
+    "second": "#2b6a8a",
+    "display_font": "Young Serif",
+    "display_weight": "400",
+    "body_font": "Hanken Grotesk",
+    "radius": "8px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "7:30 AM",
+      "close": "whenever it sells out",
+      "note": "Sourdough Sunday"
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "hatley-sourdough/extra.css",
+    "sections": [
+      {
+        "after": "hero",
+        "file": "hatley-sourdough/section.html",
+        "nav": "In the stand"
+      }
+    ]
+  }
+}

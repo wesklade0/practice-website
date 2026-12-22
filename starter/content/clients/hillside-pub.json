@@ -1,0 +1,245 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "The kitchen closes at 8:30 PM. Sunday hours are our best guess from your listings, so please confirm them.",
+  "closures": [],
+  "menu_note": "A short sample from what you post. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Friday fish fry",
+      "items": [
+        {
+          "name": "Beer-battered fish",
+          "price": "",
+          "description": "",
+          "tag": "Friday",
+          "photo": "/images/clients/hillside-fish.jpg"
+        },
+        {
+          "name": "Panko fish",
+          "price": "",
+          "description": "",
+          "tag": "Friday",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Tuesday",
+      "items": [
+        {
+          "name": "Tacos",
+          "price": "",
+          "description": "Beef or chicken.",
+          "tag": "Tuesday",
+          "photo": "/images/clients/hillside-tacos.jpg"
+        },
+        {
+          "name": "Chimichangas",
+          "price": "",
+          "description": "Beef or chicken.",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Nachos",
+          "price": "",
+          "description": "Beef or chicken.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Wings",
+      "items": [
+        {
+          "name": "Smoked wings",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/hillside-wings.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Pub favorites",
+      "items": [
+        {
+          "name": "Burgers",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/hillside-burgers.jpg"
+        },
+        {
+          "name": "Cheese curds",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/hillside-curds.jpg"
+        },
+        {
+          "name": "Pizza fries",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Sunday",
+      "items": [
+        {
+          "name": "Lunch buffet",
+          "price": "",
+          "description": "Served until 5 PM.",
+          "tag": "Sunday",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [
+    {
+      "title": "Official Beatercross After Party",
+      "date": "2027-03-06",
+      "time": "4 PM",
+      "text": "Come warm up after the races."
+    }
+  ],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Food was amazing prices reasonable and staff was great.",
+      "name": "A guest",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you take reservations?",
+      "a": "No, just come on in."
+    },
+    {
+      "q": "Can we sit outside?",
+      "a": "Yes, there is outdoor seating."
+    },
+    {
+      "q": "How late can I order food?",
+      "a": "The kitchen closes at 8:30 PM."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "BarOrPub",
+    "name": "Hillside Pub",
+    "kind": "Pub and grill",
+    "town": "Ringle",
+    "state": "WI",
+    "tagline": "Friday fish, Sunday buffet and smoked wings, up on County Road N.",
+    "intro": "New in 2025 and already part of Ringle. Grab a stool, sit outside when the weather is good, and see what is on tonight.",
+    "founded": "",
+    "price_range": "$",
+    "cuisine": "Fish fry, wings, tacos, burgers",
+    "hero_image": "/images/clients/hillside-mug.jpg",
+    "hero_alt": "A frosty mug of beer with a tall head of foam",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 842-1913",
+    "text_ok": false,
+    "email": "Pubhillside@gmail.com",
+    "street": "167585 County Rd N",
+    "city_state_zip": "Ringle, WI 54471",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/p/Hillside-Pub-61582593147874/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#211a10",
+    "paper": "#fbf8ef",
+    "brand": "#17130d",
+    "accent": "#f5b52e",
+    "accent_ink": "#231700",
+    "second": "#8a4b08",
+    "display_font": "Big Shoulders Display",
+    "display_weight": "900",
+    "body_font": "Work Sans",
+    "radius": "4px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "11:30 AM",
+      "close": "11 PM",
+      "note": "Tacos"
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "11:30 AM",
+      "close": "11 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "11:30 AM",
+      "close": "11 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "11:30 AM",
+      "close": "midnight",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "11:30 AM",
+      "close": "midnight",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "11:30 AM",
+      "close": "6 PM",
+      "note": "Lunch buffet"
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "hillside-pub/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "hillside-pub/section.html",
+        "nav": "This week"
+      }
+    ]
+  }
+}
