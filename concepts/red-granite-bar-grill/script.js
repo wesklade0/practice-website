@@ -1,15 +1,15 @@
 // Red Granite Bar & Grill concept: specials board, scroll reveals, count-up numbers.
 
-// 1) Specials board. Opens on today's day. These are SAMPLE specials for the concept;
-//    the owner would replace them with the real weekly lineup.
+// 1) Specials board. Opens on today's day. From the bar's public Facebook posts,
+//    December 2026. Edit the text here when the lineup changes.
 const specials = {
-  1: { title: "Burger night", desc: "Sample special: the Red Granite Burger with fries.", price: "Price TBD" },
-  2: { title: "Wing Tuesday", desc: "Sample special: wings by the pound, pick your sauce.", price: "Price TBD" },
-  3: { title: "Broasted chicken", desc: "Sample special: 3-piece broasted chicken with the salad bar.", price: "Price TBD" },
-  4: { title: "Poppers & pints", desc: "Sample special: poblano poppers and a domestic tap.", price: "Price TBD" },
-  5: { title: "Friday fish fry", desc: "Sample special: a Wisconsin Friday classic with coleslaw, rye and fries.", price: "Price TBD" },
-  6: { title: "Steak & salad bar", desc: "Sample special: a Saturday night plate with the salad bar.", price: "Price TBD" },
-  0: { title: "Sunday chicken dinner", desc: "Sample special: broasted chicken, potatoes and the game on.", price: "Price TBD" },
+  1: { title: "$5 burger & fries", desc: "Local Burger Monday: beef from Granite Ridge Farm, Schroeder Bros potatoes, buns from County Market.", price: "$5" },
+  2: { title: "Broasted chicken buckets", desc: "8 to 28 pieces, served 11 AM to 9 PM.", price: "8 piece $17 / 28 piece $50" },
+  3: { title: "Panini, soup & salad bar", desc: "Chicken Parm, Italian Club, The Frisco, Turkey Bacon or Wagyu Philly. Runs all week.", price: "$14" },
+  4: { title: "The Italian", desc: "Thin sliced Italian beef dipped in gravy, smoked gouda and giardiniera. Runs all week.", price: "$15" },
+  5: { title: "Friday fish fry", desc: "Haddock, walleye, blue gill, perch, halibut, shrimp and fish tacos, 11 AM to 9 PM. Potato, slaw and rye included.", price: "From $10" },
+  6: { title: "Slow roasted prime rib", desc: "4 to 9 PM, with soup and salad bar, potato and garlic bread. Breakfast 8 to 11 AM.", price: "Queen $28 / King $30" },
+  0: { title: "Breakfast, then chicken", desc: "Breakfast 8 to 11 AM, then broasted chicken dinners and buckets until 9 PM.", price: "Buckets from $17" },
 };
 const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const today = new Date().getDay();
@@ -37,7 +37,7 @@ function showDay(d, animate) {
   els.desc.textContent = s.desc;
   els.price.textContent = s.price;
   els.flag.hidden = d !== today;
-  els.word.textContent = d === today ? "tonight" : "on " + dayNames[d];
+  els.word.textContent = d === today ? "today" : "on " + dayNames[d];
   if (animate) {
     chalk.classList.remove("swap");
     void chalk.offsetWidth; // restart the animation
@@ -95,3 +95,17 @@ if (!reduce && "IntersectionObserver" in window) {
   }, { threshold: 0.6 });
   counters.forEach((el) => co.observe(el));
 }
+
+// 4) Phone menu: opens from the header button, closes on tap, Escape or outside click.
+const header = document.getElementById("top");
+const menuBtn = document.getElementById("menu-btn");
+function setMenu(open) {
+  header.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+}
+menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+header.querySelectorAll("nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+document.addEventListener("click", (e) => { if (!header.contains(e.target)) setMenu(false); });
+window.addEventListener("resize", () => { if (window.innerWidth > 760) setMenu(false); });
