@@ -196,8 +196,6 @@ address { font-style: normal; font-size: 1.3rem; margin: 1.4rem 0 .6rem; line-he
 /* Phone */
 @media (max-width: 680px) {
   body { padding-bottom: 64px; }
-  .top nav a:not(.btn) { display: none; }
-  .top .btn { display: none; }
   .brand-sub { white-space: nowrap; }
   .demo-ribbon { font-size: .74rem; padding: .4rem .8rem; }
   .brand-mark { width: 38px; height: 38px; font-size: 1.15rem; }
@@ -226,5 +224,42 @@ address { font-style: normal; font-size: 1.3rem; margin: 1.4rem 0 .6rem; line-he
   .callbar .callbar-call { background: var(--red); color: #fff; border-left: 0; font-size: 1.05rem; }
 }
 
+/* Friday fish fry list */
+.fish { padding: 5.5rem 0; background: var(--bone); color: #241c1a; }
+.fish .eyebrow { color: var(--red); }
+.fish-lead { margin: .9rem 0 0; max-width: 38rem; font-size: 1.1rem; }
+.fish-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
+.fish-list li { padding: .85rem 0; border-bottom: 1px solid rgba(36,28,26,.16); }
+.fish-top { display: flex; align-items: baseline; gap: .8rem; }
+.fish-top i { flex: 1; }
+.fish-top b { font: 900 1.6rem/1 var(--display); text-transform: uppercase; }
+.fish-top em { font: 700 1.05rem var(--body); color: var(--red); white-space: nowrap; }
+.fish-list small { font-size: .92rem; color: #5b4d48; }
+@media (max-width: 680px) {
+  .fish { padding: 4rem 0; }
+  .fish-list { grid-template-columns: 1fr; }
+}
+
+/* Phone menu */
+.menu-btn { display: none; }
+@media (max-width: 760px) {
+  .menu-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .5rem .95rem; border: 1px solid rgba(242,235,228,.35); border-radius: 4px; background: transparent; color: var(--bone); font: 700 .95rem var(--body); cursor: pointer; }
+  .bars { position: relative; width: 18px; height: 12px; }
+  .bars::before, .bars::after, .bars span { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: var(--red-hot); transition: transform .25s, opacity .2s; }
+  .bars::before { top: 0; }
+  .bars span { top: 5px; }
+  .bars::after { bottom: 0; }
+  .menu-open .bars::before { transform: translateY(5px) rotate(45deg); }
+  .menu-open .bars span { opacity: 0; }
+  .menu-open .bars::after { transform: translateY(-5px) rotate(-45deg); }
+  .top nav { display: none; }
+  .top.menu-open nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; left: 0; right: 0; top: 100%; padding: .5rem max(4vw, 1rem) 1rem; background: #181616; border-bottom: 3px solid var(--red); box-shadow: 0 22px 50px rgba(0,0,0,.6); }
+  .top.menu-open nav a:not(.btn) { padding: .85rem .2rem; font-size: 1.1rem; color: var(--bone); border-bottom: 1px solid rgba(217,179,166,.14); }
+  .top.menu-open nav .btn { margin-top: .9rem; min-height: 48px; }
+}
+
 /* Readability fixes (text contrast 4.5:1, WCAG AA) */
 #menu .eyebrow { color: #db5547; }
+
+/* Very small phones */
+@media (max-width: 350px) { .brand-sub { letter-spacing: .06em; } .top { gap: .5rem; } .menu-btn { padding: .5rem .7rem; } }
