@@ -98,3 +98,20 @@ people.addEventListener("input", update);
 last.addEventListener("change", update);
 document.querySelectorAll('input[name="tank"]').forEach((r) => r.addEventListener("change", update));
 update();
+
+// 3) Phone menu: opens the section links, closes on tap, Escape, outside tap or resize.
+(function () {
+  const nav = document.querySelector(".nav");
+  const btn = document.getElementById("menu-btn");
+  if (!nav || !btn) return;
+  const setMenu = (open) => {
+    nav.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+  };
+  btn.addEventListener("click", () => setMenu(!nav.classList.contains("menu-open")));
+  nav.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setMenu(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 720) setMenu(false); });
+})();
