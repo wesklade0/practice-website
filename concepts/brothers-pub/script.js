@@ -36,6 +36,20 @@
       : 'Next fish fry: ' + days + ' days out.';
   }
 
+  // Phone menu
+  const hdr = document.querySelector('.top');
+  const menuBtn = document.getElementById('menu-btn');
+  function setMenu(open) {
+    hdr.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
+  }
+  menuBtn.addEventListener('click', () => setMenu(!hdr.classList.contains('menu-open')));
+  hdr.querySelectorAll('.links a').forEach((l) => l.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', (e) => { if (!hdr.contains(e.target)) setMenu(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 860) setMenu(false); });
+
   // Reveal on scroll
   const els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
