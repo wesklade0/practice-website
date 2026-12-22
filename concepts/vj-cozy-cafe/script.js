@@ -1,8 +1,15 @@
 // V & J's Cozy Cafe concept: live "is the coffee on?" status, menu tabs, scroll reveal.
 
-// SAMPLE HOURS: only the 5:30 AM opening comes from public listings.
-// Closing time (2 PM) and Sunday are placeholders until the owners confirm.
-const HOURS = { open: 5 * 60 + 30, close: 14 * 60, days: [1, 2, 3, 4, 5, 6, 0] };
+// HOURS from public listings (Restaurantji, Dec 2026). Owners can correct any day here.
+// Sunday 0 ... Saturday 6. Minutes after midnight. Set a day to null to mark it closed.
+const OPEN = 5 * 60 + 30;
+const CLOSE = { 0: 14 * 60, 1: 14 * 60, 2: 14 * 60, 3: 19 * 60, 4: 19 * 60, 5: 20 * 60, 6: 19 * 60 };
+const HOURS = { open: OPEN, days: [0, 1, 2, 3, 4, 5, 6] };
+
+function clock(mins) {
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return ((h + 11) % 12 + 1) + (m ? ":" + String(m).padStart(2, "0") : "") + (h < 12 ? " AM" : " PM");
+}
 
 function fmt(mins) {
   const h = Math.floor(mins / 60), m = mins % 60;
@@ -18,12 +25,13 @@ function updateStatus() {
   const dot = document.getElementById("statusDot");
   const main = document.getElementById("statusMain");
   const sub = document.getElementById("statusSub");
-  const openToday = HOURS.days.includes(day);
+  const closeToday = CLOSE[day];
+  const openToday = HOURS.days.includes(day) && closeToday != null;
 
   dot.className = "status-dot";
-  if (openToday && mins >= HOURS.open && mins < HOURS.close) {
+  if (openToday && mins >= HOURS.open && mins < closeToday) {
     dot.classList.add("open");
-    main.textContent = "Open now. The coffee's been on for " + fmt(mins - HOURS.open) + ".";
+    main.textContent = "Open now until " + clock(closeToday) + ". The coffee's been on for " + fmt(mins - HOURS.open) + ".";
   } else if (openToday && mins < HOURS.open) {
     dot.classList.add("soon");
     main.textContent = "Doors open in " + fmt(HOURS.open - mins) + ". Coffee's on at 5:30 AM.";
@@ -31,7 +39,9 @@ function updateStatus() {
     dot.classList.add("closed");
     main.textContent = "Closed for the day. See you at 5:30 AM.";
   }
-  sub.textContent = "Wisconsin time. Uses sample closing hours. Call to confirm.";
+  sub.textContent = day === 5 && mins < 20 * 60
+    ? "It's Friday: fish fry tonight until 8 PM. Wisconsin time, hours from public listings."
+    : "Wisconsin time. Hours from public listings. Call to confirm.";
 
   document.querySelectorAll("#hoursTable tr").forEach(function (tr) {
     tr.classList.toggle("today", Number(tr.dataset.day) === day);
