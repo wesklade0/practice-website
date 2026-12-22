@@ -1,5 +1,21 @@
 // Auto Diels concept: scroll reveals + "What's that noise?" symptom checker.
 (function () {
+  // Phone menu
+  var hdr = document.querySelector(".top");
+  var menuBtn = document.getElementById("menu-btn");
+  function setMenu(open) {
+    hdr.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!hdr.classList.contains("menu-open")); });
+  hdr.querySelectorAll(".links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && hdr.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); }
+  });
+  document.addEventListener("click", function (e) { if (!hdr.contains(e.target)) setMenu(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 720) setMenu(false); });
+
   // Reveal sections as they scroll into view
   var items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
