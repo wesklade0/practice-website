@@ -71,7 +71,20 @@ document.querySelectorAll(".reveal").forEach((el, i) => {
 const header = document.querySelector(".top");
 addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 10), { passive: true });
 
-// 4) Concept form: build a text message with what the visitor typed.
+// 4) Phone menu: opens under the header, closes on link tap, Escape, outside tap or resize.
+const menuBtn = document.getElementById("menu-btn");
+function setMenu(open) {
+  header.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+}
+menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+header.querySelectorAll(".links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+document.addEventListener("click", (e) => { if (!header.contains(e.target)) setMenu(false); });
+addEventListener("resize", () => { if (innerWidth > 900) setMenu(false); });
+
+// 5) Concept form: build a text message with what the visitor typed.
 document.getElementById("quote-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
