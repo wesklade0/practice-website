@@ -6,7 +6,7 @@
   <!-- CONCEPT ONLY: keep search engines from listing this page -->
   <meta name="robots" content="noindex, nofollow">
   <title>Concept: Harmony Hills Pet Resort | Wausau, WI</title>
-  <meta name="description" content="Country pet boarding and doggy daycare just outside Wausau, Wisconsin. Rated 4.9 stars by local pet owners.">
+  <meta name="description" content="Overnight boarding, doggie daycare and dog and cat grooming in Wausau, Wisconsin. Rated 4.9 stars by local pet owners.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,10 +27,17 @@
         <span>Harmony Hills<small>Pet Resort</small></span>
       </a>
       <nav aria-label="Main">
-        <a href="#stay">Boarding</a>
-        <a href="#daycare">Daycare</a>
-        <a href="#pack">What to bring</a>
-        <a href="#visit">Visit</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-controls="main-links" aria-expanded="false">
+          <span class="bars" aria-hidden="true"><span></span></span>
+          <span class="menu-label">Menu</span>
+        </button>
+        <div class="links" id="main-links">
+          <a href="#stay">Boarding</a>
+          <a href="#daycare">Daycare</a>
+          <a href="#grooming">Grooming</a>
+          <a href="#pack">What to bring</a>
+          <a href="#visit">Hours &amp; visit</a>
+        </div>
         <a class="nav-call" href="tel:+17156753141">(715) 675-3141</a>
       </nav>
     </div>
@@ -41,7 +48,7 @@
       <img class="hero-img" src="img/hero.webp" alt="A happy yellow Labrador lying in the grass beside a wooden fence" width="2000" height="1333">
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap hero-copy">
-        <p class="eyebrow">Country boarding &amp; daycare &middot; Wausau, WI</p>
+        <p class="eyebrow">Boarding, daycare &amp; grooming &middot; Wausau, WI</p>
         <h1>A little vacation for them.<br><em>Peace of mind for you.</em></h1>
         <p class="lede">Open fields, quiet nights and people who treat every guest like family, just off 60th Avenue on Wausau's north side.</p>
         <div class="hero-actions">
@@ -56,6 +63,16 @@
         <path class="h2" data-depth="0.06" d="M0 160c200-50 380-40 560 0s360 50 560 0 240-30 320-10V220H0z" />
         <path class="h3" d="M0 190c240-30 480-30 720 0s480 30 720 0V220H0z" />
       </svg>
+    </section>
+
+    <!-- Drop-off status and holiday hours. Edit both in hours.js. The holiday card hides itself once the dates pass. -->
+    <section class="today wrap" aria-label="Drop-off and pickup hours">
+      <p class="status" id="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="status-text">Drop-off and pickup: Mon to Fri 8 to 10 AM and 4 to 6 PM</span></p>
+      <div class="holiday" id="holiday" hidden>
+        <h2 id="holiday-title"></h2>
+        <ul id="holiday-list"></ul>
+        <p class="holiday-note" id="holiday-note"></p>
+      </div>
     </section>
 
     <section class="promise wrap" aria-label="Why owners choose us">
@@ -96,9 +113,9 @@
           <div class="rate-card">
             <div><span>Nightly rate</span><strong class="ph-val">$__</strong></div>
             <div><span>Holiday stays</span><strong class="ph-val">Book early</strong></div>
-            <div><span>Check-in / out</span><strong class="ph-val">__ to __</strong></div>
+            <div><span>Check-in / out</span><strong>8&ndash;10 AM, 4&ndash;6 PM</strong></div>
           </div>
-          <p class="note">Rates and hours are placeholders. Harmony Hills fills in the real numbers.</p>
+          <p class="note">Weekday times shown. Rates are placeholders, so Harmony Hills fills in the real numbers.</p>
         </div>
       </div>
     </section>
@@ -139,6 +156,23 @@
       </div>
     </section>
 
+    <section class="groom" id="grooming">
+      <div class="wrap groom-grid">
+        <div>
+          <p class="eyebrow dark">Dog &amp; cat grooming</p>
+          <h2>Send them home fresh, fluffy and feeling good.</h2>
+          <p>Already staying the night or here for daycare? Add a groom and pick up a clean, happy pet.</p>
+          <ul class="ticks">
+            <li>Dogs and cats both welcome</li>
+            <li>Pair it with a boarding stay or a daycare day</li>
+            <li>Baths, brush-outs, haircuts and nails <span class="ph">(placeholder: confirm services and prices)</span></li>
+          </ul>
+          <a class="btn btn-sage" href="tel:+17156753141">Call to book a groom</a>
+        </div>
+        <img class="groom-img reveal" src="img/grooming.webp" alt="A golden retriever smiling in the tub during a bath" width="1000" height="667" loading="lazy">
+      </div>
+    </section>
+
     <section class="pack" id="pack">
       <div class="wrap pack-inner">
         <div class="pack-intro">
@@ -161,9 +195,11 @@
       <div class="wrap">
         <p class="big-stars" aria-label="4.9 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></p>
         <h2>4.9 stars from 70 local pet owners</h2>
+        <p class="fb-rec">Plus 100% recommended on Facebook by 34 reviewers</p>
         <div class="quotes">
-          <blockquote class="reveal">&ldquo;Sample review: our dog jumps out of the car every time we pull in. We never worry when we travel.&rdquo;<footer>Placeholder, real Google review goes here</footer></blockquote>
-          <blockquote class="reveal">&ldquo;Sample review: they sent us photos while we were away and he came home happy and tired.&rdquo;<footer>Placeholder, real Google review goes here</footer></blockquote>
+          <blockquote class="reveal">&ldquo;I love the amount of space they get to run and play with other dogs.&rdquo;<footer>Google review</footer></blockquote>
+          <blockquote class="reveal">&ldquo;I'm relieved to know there is a safe and loving place for my dog.&rdquo;<footer>Google review</footer></blockquote>
+          <blockquote class="reveal">&ldquo;Excellent experience with staff and the facilities are very nice!&rdquo;<footer>Google review</footer></blockquote>
         </div>
       </div>
     </section>
@@ -179,10 +215,13 @@
             Wausau, WI 54401
           </address>
           <p><a class="phone-big" href="tel:+17156753141">(715) 675-3141</a></p>
+          <h3 class="hours-title">Drop-off &amp; pickup</h3>
           <dl class="hours">
-            <div><dt>Drop-off &amp; pickup</dt><dd class="ph">Hours placeholder</dd></div>
-            <div><dt>Tours</dt><dd class="ph">By appointment (placeholder)</dd></div>
+            <div><dt>Mon to Fri</dt><dd>8&ndash;10 AM &amp; 4&ndash;6 PM</dd></div>
+            <div><dt>Saturday</dt><dd>8&ndash;10 AM &amp; 4&ndash;5 PM</dd></div>
+            <div><dt>Sunday</dt><dd>4&ndash;6 PM</dd></div>
           </dl>
+          <p class="mail"><a href="mailto:harmonyhillspetresort@gmail.com">harmonyhillspetresort@gmail.com</a></p>
           <div class="hero-actions">
             <a class="btn btn-sage" href="tel:+17156753141">Call to book</a>
             <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=2990+N+60th+Ave+Wausau+WI+54401" target="_blank" rel="noopener">Get directions</a>
@@ -210,7 +249,7 @@
   <footer class="foot">
     <div class="wrap foot-inner">
       <p><strong>Harmony Hills Pet Resort LLC</strong> &middot; 2990 N 60th Ave, Wausau, WI 54401 &middot; <a href="tel:+17156753141">(715) 675-3141</a></p>
-      <p class="fine">This is a concept design made as a sample, not the official Harmony Hills Pet Resort website. Hours, rates, services and review quotes marked as placeholders are not real. Stock photos from Pexels (free license): Labrador in grass, shiba on rug, orange cat, border collie, dog walker, golden puppies.</p>
+      <p class="fine">This is a concept design made as a sample, not the official Harmony Hills Pet Resort website. Hours, holiday dates and reviews come from their public Facebook and Google pages. Anything marked as a placeholder is not real. Free-license stock photos: golden retriever bath, Labrador in grass, shiba on rug, orange cat, border collie, dog walker, golden puppies.</p>
     </div>
   </footer>
 
@@ -219,6 +258,7 @@
     <a href="https://www.google.com/maps/search/?api=1&amp;query=2990+N+60th+Ave+Wausau+WI+54401" target="_blank" rel="noopener">Directions</a>
   </div>
 
+  <script src="hours.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

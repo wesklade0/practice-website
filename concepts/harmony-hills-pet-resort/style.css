@@ -46,6 +46,9 @@ h3 { font-size: 1.3rem; font-weight: 600; }
 nav { display: flex; align-items: center; gap: 1.6rem; font-weight: 600; font-size: .95rem; }
 nav a { text-decoration: none; color: var(--sage-deep); }
 nav a:hover { color: var(--sun-deep); }
+.links { display: contents; }
+.menu-btn { display: none; }
+main section[id] { scroll-margin-top: 72px; }
 .nav-call { background: var(--sage-deep); color: var(--cream) !important; padding: .55rem 1.1rem; border-radius: 999px; }
 .nav-call:hover { background: var(--forest); }
 
@@ -75,6 +78,19 @@ nav a:hover { color: var(--sun-deep); }
 .h1 { fill: #a9bb94; }
 .h2 { fill: #d7dfc5; }
 .h3 { fill: var(--cream); }
+
+/* Drop-off status + holiday hours */
+.today { padding: 1.5rem 0 0; }
+.status { display: flex; align-items: center; justify-content: center; gap: .7rem; margin: 0; font-weight: 700; color: var(--sage-deep); text-align: center; }
+.dot { flex: none; width: .8rem; height: .8rem; border-radius: 50%; background: var(--sun-deep); }
+.status.is-open .dot { background: #4f9a3d; box-shadow: 0 0 0 5px rgba(79, 154, 61, .2); }
+.holiday { margin-top: 1.5rem; background: var(--oat); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem 2rem; }
+.holiday[hidden] { display: none; }
+.holiday h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .8rem; }
+.holiday ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+.holiday li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px dashed #cbbfa4; }
+.holiday li strong { text-align: right; }
+.holiday-note { margin: 1rem 0 0; color: var(--muted); font-size: .95rem; }
 
 /* Promise strip */
 .promise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; padding: 3.5rem 0 5rem; }
@@ -108,13 +124,19 @@ nav a:hover { color: var(--sun-deep); }
 .day-card p { color: #d6dfcc; margin: 0; }
 .time { display: inline-block; background: var(--sun); color: var(--forest); font-weight: 700; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .7rem; border-radius: 999px; margin-bottom: .8rem; }
 
+/* Grooming */
+.groom { padding: 6rem 0 3rem; }
+.groom-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 5rem; align-items: center; }
+.groom-grid p:not(.eyebrow) { color: var(--muted); font-size: 1.08rem; }
+.groom-img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius) var(--radius) 200px 200px; box-shadow: 0 30px 60px -30px rgba(43, 58, 39, .5); }
+
 /* Packing checklist */
 .pack { padding: 6rem 0; background: radial-gradient(circle at 15% 20%, #f6ecd5 0, transparent 50%), var(--cream); }
 .pack-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 4rem; align-items: start; }
 .pack-intro { position: sticky; top: 6rem; }
 .pack-intro > p { color: var(--muted); }
 .pet-switch { display: inline-flex; background: var(--oat); border-radius: 999px; padding: .3rem; margin: 1rem 0 1.5rem; }
-.pet-switch button { border: 0; background: none; font: 700 1rem var(--body); color: var(--sage-deep); padding: .6rem 1.5rem; border-radius: 999px; cursor: pointer; }
+.pet-switch button { min-height: 44px; border: 0; background: none; font: 700 1rem var(--body); color: var(--sage-deep); padding: .6rem 1.5rem; border-radius: 999px; cursor: pointer; }
 .pet-switch button[aria-selected="true"] { background: var(--sage-deep); color: var(--cream); }
 .meter { height: 12px; background: var(--oat); border-radius: 999px; overflow: hidden; }
 .meter span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--sage), var(--sun)); border-radius: 999px; transition: width .5s cubic-bezier(.2, .9, .3, 1.2); }
@@ -136,16 +158,19 @@ nav a:hover { color: var(--sun-deep); }
 /* Reviews */
 .reviews { background: var(--oat); padding: 5.5rem 0; text-align: center; }
 .big-stars { color: var(--sun); font-size: 2rem; letter-spacing: .2em; margin: 0 0 .5rem; }
-.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2.5rem; text-align: left; }
+.fb-rec { margin: 0; color: var(--muted); font-weight: 600; }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-top: 2.5rem; text-align: left; }
 .quotes blockquote { margin: 0; background: var(--cream); border-radius: var(--radius); padding: 2rem; font-family: var(--display); font-size: 1.25rem; line-height: 1.45; }
-.quotes footer { font-family: var(--body); font-size: .85rem; color: #885f31; font-style: italic; margin-top: 1rem; }
+.quotes footer { font-family: var(--body); font-size: .85rem; color: var(--muted); margin-top: 1rem; }
 
 /* Visit */
+.hours-title { margin: 1.5rem 0 0; }
+.mail a { display: inline-block; padding: .6rem 0; font-weight: 600; color: var(--sage-deep); overflow-wrap: anywhere; }
 .visit { padding: 6rem 0; }
 .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
 address { font-style: normal; font-size: 1.15rem; line-height: 1.7; }
-.phone-big { font-family: var(--display); font-size: 2rem; font-weight: 700; color: var(--sage-deep); text-decoration: none; }
-.hours { margin: 1rem 0 2rem; }
+.phone-big { display: inline-block; padding: .2rem 0; font-family: var(--display); font-size: 2rem; font-weight: 700; color: var(--sage-deep); text-decoration: none; }
+.hours { margin: .5rem 0 1rem; }
 .hours div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--line); padding: .5rem 0; }
 .hours dt { font-weight: 600; }
 .hours dd { margin: 0; }
@@ -168,7 +193,22 @@ address { font-style: normal; font-size: 1.15rem; line-height: 1.7; }
 .reveal.in { opacity: 1; transform: none; }
 
 @media (max-width: 900px) {
-  nav a:not(.nav-call) { display: none; }
+  nav { gap: .6rem; }
+  .menu-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .45rem 1rem; border: 2px solid var(--sage-deep); border-radius: 999px; background: transparent; color: var(--sage-deep); font: 700 .95rem var(--body); cursor: pointer; }
+  .bars { position: relative; width: 16px; height: 12px; }
+  .bars::before, .bars::after, .bars span { content: ""; position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s, opacity .2s; }
+  .bars::before { top: 0; }
+  .bars span { top: 5px; }
+  .bars::after { bottom: 0; }
+  .menu-open .bars::before { transform: translateY(5px) rotate(45deg); }
+  .menu-open .bars span { opacity: 0; }
+  .menu-open .bars::after { transform: translateY(-5px) rotate(-45deg); }
+  .links { display: none; position: absolute; left: 5%; right: 5%; top: calc(100% + .4rem); flex-direction: column; padding: .6rem; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 50px -15px rgba(43, 58, 39, .55); }
+  .menu-open .links { display: flex; }
+  .links a { padding: .85rem 1rem; border-radius: 14px; font-size: 1.1rem; }
+  .links a:hover, .links a:focus-visible { background: var(--oat); }
+  .groom-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .groom-img { aspect-ratio: 4 / 3; border-radius: var(--radius); }
   .split, .pack-inner, .visit-grid { grid-template-columns: 1fr; gap: 3rem; }
   .pack-intro { position: static; }
   .day-grid, .promise, .quotes { grid-template-columns: 1fr; }
@@ -191,7 +231,13 @@ address { font-style: normal; font-size: 1.15rem; line-height: 1.7; }
   .btn { padding: .85rem 1.3rem; }
   .hills { height: 100px; }
   .rate-card { grid-template-columns: 1fr; }
+  .holiday { padding: 1.4rem 1.2rem; }
+  .holiday ul { grid-template-columns: 1fr; }
+  .groom { padding: 4rem 0 2rem; }
+  .reset { min-height: 44px; }
+  .foot a { display: inline-block; padding: .5rem 0; }
   .stay, .daycare, .pack, .visit { padding: 4rem 0; }
+  .daycare { padding-top: 6.5rem; }
   .callbar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; box-shadow: 0 -8px 24px rgba(0, 0, 0, .15); }
   .callbar a { text-align: center; padding: 1.05rem .5rem; font-weight: 700; text-decoration: none; background: var(--sage-deep); color: var(--cream); }
   .callbar a:first-child { background: var(--sun); color: var(--forest); }
