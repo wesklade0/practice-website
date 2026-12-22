@@ -1,0 +1,34 @@
+<section class="cutter" id="sign">
+  <div class="wrap cut-grid">
+    <div>
+      <h2>Cut a sign</h2>
+      <p class="section-note">Type a name, pick a shape and run the torch. Like it? Send it to us and we will talk size and price.</p>
+      <label class="cut-name">Your wording<input id="ct-name" maxlength="14" value="Dad's Garage"></label>
+      <fieldset><legend>Shape</legend><div class="cut-opts" id="ct-shapes"></div></fieldset>
+      <p class="actions"><button class="btn" id="ct-go" type="button">Cut it</button><a class="btn ghost" id="ct-send" href="mailto:benrotter37@yahoo.com">Email us this one</a></p>
+    </div>
+    <div class="sheet"><svg viewBox="0 0 400 300" role="img" aria-label="Preview of your metal sign" id="ct-svg">
+      <defs><linearGradient id="ct-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4d7da"/><stop offset=".45" stop-color="#9aa0a6"/><stop offset=".6" stop-color="#c3c7cb"/><stop offset="1" stop-color="#858b91"/></linearGradient></defs>
+      <path id="ct-shape" fill="url(#ct-steel)"/><text id="ct-text" x="200" text-anchor="middle" fill="#1c1d1f"></text>
+      <path id="ct-line" fill="none" stroke="#ff7a1f" stroke-width="5" stroke-linecap="round"/>
+      <g id="ct-spark" visibility="hidden"><circle r="7" fill="#fff"/><path d="M0 0L-16 22M0 0L4 28M0 0L18 20M0 0L-26 8M0 0L27 6" stroke="#ffc266" stroke-width="3" stroke-linecap="round"/></g></svg></div>
+  </div>
+  <script>
+  (function(){
+    function gear(){var p='',n=14;for(var i=0;i<n;i++){[[-.32,112],[-.2,138],[.2,138],[.32,112]].forEach(function(k){var a=(i+k[0])/n*2*Math.PI;p+=(p?'L':'M')+(200+Math.sin(a)*k[1]*1.32).toFixed(1)+' '+(150-Math.cos(a)*k[1]).toFixed(1);});}return p+'Z';}
+    var S=[['Shield','M200 16C240 40 300 44 352 34C376 96 370 176 318 226C282 260 236 274 200 288C164 274 118 260 82 226C30 176 24 96 48 34C100 44 160 40 200 16Z',142],['Gear',gear(),152],['Arrow','M14 92H270V40L388 150L270 260V208H14L56 150Z',152],['Plate','M34 76H366Q388 76 388 98V202Q388 224 366 224H34Q12 224 12 202V98Q12 76 34 76Z',152]];
+    var s=0,$=function(i){return document.getElementById(i);},line=$('ct-line'),spark=$('ct-spark'),raf,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    S.forEach(function(o,i){var l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='ct-shape';r.checked=!i;r.addEventListener('change',function(){s=i;draw();});l.appendChild(r);l.appendChild(document.createTextNode(o[0]));$('ct-shapes').appendChild(l);});
+    function draw(){cancelAnimationFrame(raf);spark.setAttribute('visibility','hidden');line.setAttribute('stroke-opacity','0');
+      var t=$('ct-name').value.trim()||'Your name';
+      $('ct-shape').setAttribute('d',S[s][1]);line.setAttribute('d',S[s][1]);$('ct-shape').setAttribute('fill-opacity','1');
+      var x=$('ct-text');x.textContent=t;x.setAttribute('y',S[s][2]+12);x.setAttribute('font-size',Math.min(58,Math.floor(420/Math.max(t.length,6))));x.setAttribute('fill-opacity','1');
+      $('ct-send').href='mailto:benrotter37@yahoo.com?subject='+encodeURIComponent('Metal sign: '+t)+'&body='+encodeURIComponent('Hi, I would like a metal sign.\n\nWording: '+t+'\nShape: '+S[s][0]+'\nSize: \nHow many: \nNeeded by: \n');}
+    $('ct-name').addEventListener('input',draw);
+    $('ct-go').addEventListener('click',function(){draw();if(calm)return;
+      var L=line.getTotalLength(),t0=performance.now();line.setAttribute('stroke-opacity','1');line.setAttribute('stroke-dasharray',L);$('ct-shape').setAttribute('fill-opacity','.18');$('ct-text').setAttribute('fill-opacity','0');spark.setAttribute('visibility','visible');
+      (function step(n){var k=Math.min(1,Math.max(0,(n-t0)/2400)),p=line.getPointAtLength(L*k);line.setAttribute('stroke-dashoffset',L*(1-k));spark.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+(n*.7%60-30)+')');if(k<1)raf=requestAnimationFrame(step);else draw();})(t0);});
+    draw();
+  })();
+  </script>
+</section>

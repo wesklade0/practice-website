@@ -1,0 +1,26 @@
+<section class="mill" id="mill">
+  <div class="wrap mill-grid">
+    <div>
+      <h2>Can't decide? Spin the mill</h2>
+      <p class="section-note">Eight dishes ride the wheel. Whatever stops at the top is dinner.</p>
+      <div class="mill-say" aria-live="polite"><b id="ml-dish">Broasted chicken</b><span id="ml-text">Mashed potatoes, dressing, gravy, cranberries, coleslaw and a roll.</span></div>
+      <button class="btn" id="ml-go" type="button">Spin the mill</button>
+    </div>
+    <div class="wheel-box"><svg viewBox="-170 -186 340 356" role="img" aria-label="A mill wheel with eight dishes on it">
+      <path d="M-13-184H13L0-160Z" fill="#a3361f"/>
+      <g id="ml-wheel"></g><circle r="17" fill="#10231f"/><circle r="6" fill="#ffd15c"/></svg></div>
+  </div>
+  <script>
+  (function(){
+    var D=[['Broasted chicken','Mashed potatoes, dressing, gravy, cranberries, coleslaw and a roll.','Chicken'],['Shrimp scampi','Over garlic fettuccine, with soup or salad.','Scampi'],['BBQ ribs','Slow roasted, with your choice of potato.','Ribs'],['Walleye','The Wisconsin answer.','Walleye'],['Western burger','Bacon, onion strings, American cheese and BBQ sauce.','Burger'],['Taco pizza','For when the table cannot agree.','Pizza'],['Broasted pork chop','Twelve ounces of it.','Chop'],['Lake perch','Get there early on Friday.','Perch']];
+    var w=document.getElementById('ml-wheel'),go=document.getElementById('ml-go'),h='',a=0,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    D.forEach(function(d,i){h+='<g transform="rotate('+i*45+')"><path d="M0-14V-104" stroke="#7b5634" stroke-width="10"/><path d="M-50-146H50L42-104H-42Z" fill="'+(i%2?'#ffd15c':'#f5f8f4')+'" stroke="#7b5634" stroke-width="5"/><text y="-118" text-anchor="middle" font-size="19" font-weight="700" fill="#10231f">'+d[2]+'</text></g>';});
+    w.innerHTML='<circle r="100" fill="none" stroke="#7b5634" stroke-width="12"/><circle r="50" fill="none" stroke="#7b5634" stroke-width="7"/>'+h;
+    go.addEventListener('click',function(){
+      var cur=((-a/45)%8+8)%8,n=(cur+1+Math.floor(Math.random()*7))%8;
+      a-=720+((n-cur+8)%8)*45;w.style.transform='rotate('+a+'deg)';go.disabled=true;
+      setTimeout(function(){document.getElementById('ml-dish').textContent=D[n][0];document.getElementById('ml-text').textContent=D[n][1];go.disabled=false;},calm?0:2300);
+    });
+  })();
+  </script>
+</section>

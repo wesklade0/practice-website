@@ -1,0 +1,17 @@
+.display{font-size:clamp(4rem,18.5vw,9.5rem);line-height:.88;max-width:7ch}
+.cutter{background:var(--brand);color:#fff}
+.cutter h2{color:#fff}
+.cutter .section-note{color:#d0d2d5}
+.cut-grid{display:grid;gap:2rem}
+.cut-name{display:grid;gap:.4rem;font-weight:700;margin:1.25rem 0}
+.cut-name input{font:600 1.2rem var(--body);padding:.75rem;border:0;border-radius:var(--radius);background:#fff;color:var(--ink);width:100%;min-width:0}
+.cutter fieldset{border:0;padding:0;margin:0 0 1.5rem;min-width:0}
+.cutter legend{font-weight:700;margin-bottom:.5rem}
+.cut-opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.cut-opts label{display:flex;align-items:center;gap:.5rem;min-height:46px;padding:0 1rem;border:1.5px solid #8d9298;border-radius:var(--radius);font-weight:600;cursor:pointer}
+.cut-opts label:has(:checked){background:#fff;color:var(--ink);border-color:#fff}
+.cut-opts input{accent-color:#8a2a1a}
+.sheet{background:#17181a;padding:1rem;border-radius:var(--radius)}
+.sheet svg{display:block;width:100%}
+#ct-text{font-family:var(--display)}
+@media (min-width:900px){.cut-grid{grid-template-columns:1fr 1.15fr;align-items:center;gap:4rem}}

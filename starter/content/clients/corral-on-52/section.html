@@ -1,0 +1,31 @@
+<section class="darts" id="darts">
+  <div class="wrap dart-grid">
+    <div>
+      <h2>Three darts. Beat 52.</h2>
+      <p class="section-note">Tap the board where you are aiming. Like the real thing, the dart does not always listen.</p>
+      <p class="dt-score"><b id="dt-total">0</b><span id="dt-say" aria-live="polite">Three darts left.</span></p>
+      <p class="actions"><button class="btn" id="dt-throw" type="button">Throw at the bullseye</button><button class="btn ghost" id="dt-new" type="button">Start over</button></p>
+    </div>
+    <div class="dt-box"><svg viewBox="-115 -115 230 230" id="dt-svg" role="img" aria-label="Dartboard"><g id="dt-board"></g><g id="dt-hits"></g></svg></div>
+  </div>
+  <script>
+  (function(){
+    var N=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5],K='#1b1a17',W='#f3e6c4',G='#1b7a50',R='#c2341f',svg=document.getElementById('dt-svg'),hits=document.getElementById('dt-hits'),say=document.getElementById('dt-say'),tot=document.getElementById('dt-total'),left=3,sum=0;
+    function pt(r,a){a=a*Math.PI/180;return (Math.sin(a)*r).toFixed(2)+' '+(-Math.cos(a)*r).toFixed(2);}
+    function ring(a,b,c,i){var s=i*18-9,e=s+18;return '<path d="M'+pt(a,s)+'L'+pt(b,s)+'A'+b+' '+b+' 0 0 1 '+pt(b,e)+'L'+pt(a,e)+'A'+a+' '+a+' 0 0 0 '+pt(a,s)+'Z" fill="'+c+'"/>';}
+    var h='<circle r="113" fill="#0d0c0a"/>';
+    N.forEach(function(n,i){var d=i%2;h+=ring(8,52,d?W:K,i)+ring(52,58,d?G:R,i)+ring(58,88,d?W:K,i)+ring(88,95,d?G:R,i)+'<text transform="translate('+pt(104,i*18)+')" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#f6f3ea">'+n+'</text>';});
+    document.getElementById('dt-board').innerHTML=h+'<circle r="8" fill="'+G+'"/><circle r="3.6" fill="'+R+'"/>';
+    function score(x,y){var r=Math.hypot(x,y),n=N[Math.floor(((Math.atan2(x,-y)*180/Math.PI+369)%360)/18)];
+      if(r<=3.6)return[50,'Bullseye'];if(r<=8)return[25,'Outer bull'];if(r>95)return[0,'Off the board'];if(r>=88)return[2*n,'Double '+n];if(r>=52&&r<=58)return[3*n,'Triple '+n];return[n,String(n)];}
+    function go(x,y){if(!left)reset();
+      var a=Math.random()*7,m=Math.random()*15;x+=Math.cos(a)*m;y+=Math.sin(a)*m;var s=score(x,y);left--;sum+=s[0];tot.textContent=sum;
+      hits.insertAdjacentHTML('beforeend','<g class="dart" style="--x:'+x+'px;--y:'+y+'px"><path d="M0 0L9-13" stroke="#e9e9e9" stroke-width="2"/><path d="M8-11L13-26L22-19Z" fill="#ffb01f" stroke="#17150f" stroke-width=".8"/><circle r="1.6" fill="#fff"/></g>');
+      say.textContent=s[1]+'. '+(left?left+(left===1?' dart':' darts')+' left.':sum>52?'You beat 52. Bring that arm in.':sum===52?'Exactly 52. Somebody owes you a drink.':'Not quite 52. Throw again.');}
+    function reset(){left=3;sum=0;hits.textContent='';tot.textContent='0';say.textContent='Three darts left.';}
+    svg.addEventListener('click',function(e){var b=svg.getBoundingClientRect();go((e.clientX-b.left)/b.width*230-115,(e.clientY-b.top)/b.height*230-115);});
+    document.getElementById('dt-throw').addEventListener('click',function(){go(0,0);});
+    document.getElementById('dt-new').addEventListener('click',reset);
+  })();
+  </script>
+</section>

@@ -1,0 +1,15 @@
+.display{font-size:clamp(3.9rem,18vw,9rem);line-height:.86;letter-spacing:-.05em;max-width:7ch}
+h2{letter-spacing:-.03em}
+.darts{background:#14613f;color:#fff}
+.darts h2{color:#fff}
+.darts .section-note{color:#d5eadf}
+.dart-grid{display:grid;gap:2rem}
+.dt-score{display:flex;align-items:center;gap:1rem;min-height:6.5rem;margin:1rem 0}
+.dt-score b{font:900 5rem/1 var(--display);letter-spacing:-.05em;min-width:1.9ch}
+.dt-score span{font-size:1.2rem}
+.dt-box svg{display:block;width:min(100%,540px);margin:auto;cursor:crosshair;touch-action:manipulation}
+.dart{transform:translate(var(--x),var(--y));animation:stick .16s ease-in}
+@keyframes stick{from{transform:translate(calc(var(--x) + 40px),calc(var(--y) - 60px)) scale(2.4)}}
+@media (prefers-reduced-motion:reduce){.dart{animation:none}}
+@media (min-width:900px){.dart-grid{grid-template-columns:1fr 1.1fr;align-items:center;gap:4rem}}
+.dt-box svg{overflow:visible}

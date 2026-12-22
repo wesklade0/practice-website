@@ -1,0 +1,11 @@
+.display{font-size:clamp(4rem,19vw,10rem);line-height:.92;max-width:6ch}
+.mill{background:#d5e8e2;overflow:hidden}
+.mill-grid{display:grid;gap:2rem}
+.mill-say{min-height:9.5rem;margin:1.25rem 0}
+.mill-say b{display:block;font:400 clamp(2rem,8vw,3.2rem)/1.05 var(--display);color:var(--second);margin-bottom:.5rem}
+.mill-say span{font-size:1.15rem}
+.wheel-box svg{display:block;width:min(100%,520px);margin:auto}
+#ml-wheel{transition:transform 2.2s cubic-bezier(.2,.7,.15,1);transform-origin:0 0}
+.mill .btn:disabled{opacity:1;cursor:wait}
+@media (prefers-reduced-motion:reduce){#ml-wheel{transition:none}}
+@media (min-width:900px){.mill-grid{grid-template-columns:1fr 1.1fr;align-items:center;gap:4rem}}

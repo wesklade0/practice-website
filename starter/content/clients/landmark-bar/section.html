@@ -1,0 +1,22 @@
+<section class="board-sec" id="board">
+  <div class="wrap">
+    <h2>On the board today</h2>
+    <div class="felt" id="lb-felt" aria-live="polite"></div>
+    <details class="owner"><summary>Own the place? Try changing the board</summary>
+      <p>Type today's soup and watch the board change. On the real site you would do this from your phone and everyone sees it right away. Changes here are only on your screen.</p>
+      <div class="lb-form">
+        <label>Soup one<input data-l="0" maxlength="22"></label>
+        <label>Soup two<input data-l="1" maxlength="22"></label>
+        <label>Pizza<input data-l="2" maxlength="22"></label>
+        <label>Good to know<input data-l="3" maxlength="30"></label>
+      </div>
+    </details>
+  </div>
+  <script>
+  (function(){
+    var v=['Broccoli cheddar','Chili','Chicken bacon ranch','Specialty pizza until 5 PM'],heads=['Soup','','Pizza',''],felt=document.getElementById('lb-felt');
+    function draw(){felt.textContent='';v.forEach(function(t,i){if(heads[i]&&(t||(i===0&&v[1]))){var h=document.createElement('p');h.className='lb-h';h.textContent=heads[i];felt.appendChild(h);}if(t){var p=document.createElement('p');p.className=i===3?'lb-note':'lb-l';p.textContent=t;felt.appendChild(p);}});}
+    [].forEach.call(document.querySelectorAll('.lb-form input'),function(n){var i=+n.getAttribute('data-l');n.value=v[i];n.addEventListener('input',function(){v[i]=n.value.trim();draw();});});draw();
+  })();
+  </script>
+</section>

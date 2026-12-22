@@ -1,0 +1,185 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Bring your sample piece along. Even a broken corner helps.",
+  "closures": [],
+  "menu_note": "",
+  "menu": [],
+  "services": [
+    {
+      "name": "Custom mouldings",
+      "description": "Crown, casing, base and chair rail, run to a stock profile or matched to yours.",
+      "price_from": "",
+      "photo": "/images/clients/rosin-bench.jpg",
+      "details": "Old houses have trim nobody stocks anymore. Bring a piece in and we can match the profile, so the new run lines up with the old.\n\nDoing a whole house? Pick a profile and a wood, give us your measurements, and we will run it all at once."
+    },
+    {
+      "name": "Interior doors",
+      "description": "Doors made to fit the opening you actually have.",
+      "price_from": "",
+      "photo": "/images/clients/rosin-planing.jpg",
+      "details": "Not every doorway is a standard size, especially in an older home. Tell us the opening and the style, and we will talk through wood, panels and finish."
+    },
+    {
+      "name": "Stair parts",
+      "description": "Treads, risers, rails and balusters, new or to match.",
+      "price_from": "",
+      "photo": "/images/clients/rosin-saw.jpg",
+      "details": "Replacing one broken baluster or building a full staircase, we can make the parts to match what is there."
+    },
+    {
+      "name": "Flooring and planking",
+      "description": "Solid flooring, tongue and groove, and shiplap.",
+      "price_from": "",
+      "photo": "/images/clients/rosin-shavings.jpg",
+      "details": "Tongue and groove for a ceiling, shiplap for a wall, or solid flooring for the whole room. Ask what species we have on hand."
+    }
+  ],
+  "process": [
+    {
+      "step": "Show us the piece",
+      "text": "Bring in a sample or email a photo with a ruler next to it."
+    },
+    {
+      "step": "Pick the wood",
+      "text": "Match what you have or choose something new."
+    },
+    {
+      "step": "We run it",
+      "text": "Milled here in the Bonduel shop."
+    },
+    {
+      "step": "You put it up",
+      "text": "Pick it up ready to finish."
+    }
+  ],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "My small project was treated like I was a lifelong customer!!",
+      "name": "A customer",
+      "source": "Google, March 2025"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is my job too small?",
+      "a": "No. One door, one stick of trim or one stair part is fine."
+    },
+    {
+      "q": "Can you match trim from an old house?",
+      "a": "Yes. Bring a piece if you can. If not, a straight-on photo of the cut end with a ruler is a good start."
+    }
+  ],
+  "business": {
+    "type": "trades",
+    "schema_type": "HomeAndConstructionBusiness",
+    "name": "Rosin Woodwork",
+    "kind": "Custom mouldings and millwork",
+    "town": "Bonduel",
+    "state": "WI",
+    "tagline": "Bring us a scrap of your old trim. We will make you more of it.",
+    "intro": "Emil Rosin started this shop in 1928. Nearly a century later his family still runs it, matching trim, building doors and milling flooring for homes around Shawano County.",
+    "founded": "1928",
+    "licensed": false,
+    "warranty": "",
+    "radius": "",
+    "hero_image": "/images/clients/rosin-plane.jpg",
+    "hero_alt": "Hands guiding a wood plane over a board with curled shavings",
+    "primary_action": "quote"
+  },
+  "contact": {
+    "phone": "(715) 758-2745",
+    "text_ok": false,
+    "email": "inforosinwoodcorp@gmail.com",
+    "street": "408 Mueller Dr",
+    "city_state_zip": "Bonduel, WI 54107",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/RosinWoodwork/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#1f1813",
+    "paper": "#f3f2ed",
+    "brand": "#2c211a",
+    "accent": "#d2a63f",
+    "accent_ink": "#221703",
+    "second": "#6b1f2d",
+    "display_font": "Sofia Sans Extra Condensed",
+    "display_weight": "800",
+    "body_font": "Sofia Sans",
+    "radius": "2px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "8 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "8 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "8 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "8 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "8 AM",
+      "close": "3:30 PM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. Shop history is from public listings.",
+  "extras": {
+    "css": "rosin-woodwork/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "rosin-woodwork/section.html",
+        "nav": "Profiles"
+      }
+    ]
+  }
+}

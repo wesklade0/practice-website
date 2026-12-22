@@ -140,12 +140,19 @@ function get(url, headers = {}) {
 async function fonts(out) {
   const fams = [[t.display_font, "400;600;700;800;900"], [t.body_font, "400;600;700"]].filter(([f]) => f);
   if (!fams.length) return { css: "", head: "" };
-  const q = fams.map(([f, w]) => `family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@${w}`).join("&");
-  const url = `https://fonts.googleapis.com/css2?${q}&display=swap`;
+  const cssUrl = (list) => `https://fonts.googleapis.com/css2?${list.map(([f, w]) => `family=${encodeURIComponent(f).replace(/%20/g, "+")}${w ? ":wght@" + w : ""}`).join("&")}&display=swap`;
+  const url = cssUrl(fams.map(([f]) => [f, ""]));
   const cacheDir = path.join(ROOT, ".cache", "fonts");
   try {
     const ua = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36" };
-    let css = (await get(url, ua)).toString();
+    // Google answers with an error when a font doesn't come in every weight we ask for,
+    // so ask for fewer weights until it says yes.
+    let css = "";
+    for (const [f, w] of fams) {
+      for (const weights of [w, "400;700", ""]) {
+        try { css += (await get(cssUrl([[f, weights]]), ua)).toString(); break; } catch (e) { if (!weights) throw e; }
+      }
+    }
     // keep latin + latin-ext only
     css = css.replace(/\/\*\s*([a-z-]+)\s*\*\/\s*@font-face\s*{[^}]*}/g, (blk, sub) => (["latin", "latin-ext"].includes(sub) ? blk : ""));
     fs.mkdirSync(path.join(out, "fonts"), { recursive: true });
@@ -206,7 +213,7 @@ function notice() {
 function intro() {
   if (!b.intro) return "";
   const facts = [
-    b.founded ? `<li><b>Since ${esc(b.founded)}</b><span>${isTrades ? "family-owned, local crew" : "a " + esc(b.town) + " regular"}</span></li>` : "",
+    b.founded ? `<li><b>Since ${esc(b.founded)}</b><span>${isTrades ? "family-owned, local crew" : "in " + esc(b.town)}</span></li>` : "",
     isTrades && b.licensed ? `<li><b>Licensed</b><span>and fully insured</span></li>` : "",
     isTrades && b.warranty ? `<li><b>${esc(b.warranty)}</b><span>workmanship warranty</span></li>` : "",
   ].join("");
@@ -220,7 +227,7 @@ function menu() {
       <h3>${esc(g.category)}</h3>
       ${(g.items || []).map((it) => `<div class="dish${it.photo ? " has-photo" : ""}">
         ${it.photo ? img(it.photo, it.name, { sizes: "(min-width: 800px) 160px, 96px", cls: "dish-photo" }) : ""}
-        <div class="dish-text"><p class="dish-line"><span class="dish-name">${esc(it.name)}</span>${it.tag ? ` <em class="tag">${esc(it.tag)}</em>` : ""}<span class="dots"></span><span class="price">${it.price ? "$" + esc(String(it.price).replace(/^\$/, "")) : ""}</span></p>
+        <div class="dish-text"><p class="dish-line"><span class="dish-name">${esc(it.name)}</span>${it.tag ? ` <em class="tag">${esc(it.tag)}</em>` : ""}${it.price ? `<span class="dots"></span><span class="price">$${esc(String(it.price).replace(/^\$/, ""))}</span>` : ""}</p>
         ${it.description ? `<p class="dish-desc">${esc(it.description)}</p>` : ""}</div>
       </div>`).join("")}
     </div>`).join("");
@@ -269,7 +276,7 @@ function events() {
 
 function gallery() {
   if (!has(site.gallery)) return "";
-  return `<section class="gallery" id="photos"><div class="wrap"><h2>${isTrades ? "Job photos" : "Inside"}</h2></div>
+  return `<section class="gallery" id="photos"><div class="wrap"><h2>${esc(site.gallery_title || (isTrades ? "Job photos" : "Inside"))}</h2></div>
     <div class="strip">${site.gallery.map((g, i) => `<figure><button class="zoom" data-full="${i}" aria-label="Open photo: ${esc(g.caption || "photo " + (i + 1))}">${img(g.image, g.caption || "", { sizes: "(min-width: 900px) 30vw, 80vw" })}</button>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("")}</div>
     <dialog class="lightbox"><form method="dialog"><button class="close" aria-label="Close photo">Close</button></form><img alt=""><p></p></dialog>
   </section>`;
@@ -288,16 +295,17 @@ function faq() {
 
 function quote() {
   if (!isTrades) return "";
+  const byText = c.text_ok !== false || !c.email; // text_ok: false = landline, so offer email only
   const services = (site.services || []).map((s) => `<option>${esc(s.name)}</option>`).join("");
   return `<section class="quote" id="quote"><div class="wrap">
     <h2>Get a free quote</h2>
-    <p class="section-note">Fill this in and your phone opens a text to us with it already written. Add photos of the job in that text if you can.</p>
+    <p class="section-note">Fill this in and ${byText ? "your phone opens a text" : "it opens an email"} to us with it already written. Add photos of the job if you can.</p>
     <form class="quote-form" data-phone="${esc(digits(c.phone))}" data-email="${esc(c.email)}">
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Town<input name="town" autocomplete="address-level2"></label>
       ${services ? `<label>What do you need?<select name="service">${services}<option>Something else</option></select></label>` : ""}
       <label class="wide">Tell us about the job<textarea name="details" rows="3"></textarea></label>
-      <div class="wide actions"><button class="btn" type="submit" name="via" value="sms">Text it to us</button>${c.email ? `<button class="btn ghost-dark" type="submit" name="via" value="email">Email it instead</button>` : ""}</div>
+      <div class="wide actions">${byText ? `<button class="btn" type="submit" name="via" value="sms">Text it to us</button>` : ""}${c.email ? `<button class="btn${byText ? " ghost-dark" : ""}" type="submit" name="via" value="email">${byText ? "Email it instead" : "Email it to us"}</button>` : ""}</div>
     </form>
   </div></section>`;
 }
@@ -448,8 +456,9 @@ ${self ? "" : schema()}
 ${CONCEPT ? `<div class="demo-ribbon">Sample website made for ${esc(b.name)}. Not their official site yet.</div>` : ""}
 <div class="topbar"><div class="wrap topbar-inner">
   <a class="brand" href="${self ? "./" : "#top"}">${esc(b.name)}</a>
-  <nav class="nav" aria-label="Sections">${nav}</nav>
+  <nav class="nav" id="site-nav" aria-label="Sections">${nav}</nav>
   ${telHref ? `<a class="top-call" href="${telHref}">${esc(c.phone)}</a>` : ""}
+  ${nav ? `<button class="nav-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>` : ""}
 </div></div>
 <div id="main-content"></div>
 ${body}

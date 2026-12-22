@@ -1,0 +1,193 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Big builds are booked well ahead. Ask early and we will tell you where you would land.",
+  "closures": [],
+  "menu_note": "",
+  "menu": [],
+  "services": [
+    {
+      "name": "Restoration",
+      "description": "Bringing old cars back, from the frame up or one panel at a time.",
+      "price_from": "",
+      "photo": "/images/clients/rotters-wheel.jpg",
+      "details": "Tell us the year, the make and how far along it is. A few photos of the rough spots help more than a long description."
+    },
+    {
+      "name": "Hot rod builds",
+      "description": "Custom work for something nobody else at the show will have.",
+      "price_from": "",
+      "photo": "/images/clients/rotters-engine.jpg",
+      "details": "Start with a sketch, a photo or just an idea. We will talk through the frame, the engine and the look before anything gets cut."
+    },
+    {
+      "name": "Welding and fabrication",
+      "description": "Repairs, brackets and one-off parts.",
+      "price_from": "",
+      "photo": "/images/clients/rotters-weld.jpg",
+      "details": "Broken part nobody sells anymore? Bring it in and we will see about fixing it or making a new one."
+    },
+    {
+      "name": "Trophies and metal signs",
+      "description": "Cut from steel for car shows, shops and garages.",
+      "price_from": "",
+      "photo": "/images/clients/rotters-plasma.jpg",
+      "details": "Send us the wording, the size and how many you need. For a car show, get in touch well before the date."
+    }
+  ],
+  "process": [
+    {
+      "step": "Tell us about it",
+      "text": "Year, make and what you want done, with photos."
+    },
+    {
+      "step": "We talk it over",
+      "text": "What it needs and roughly what it takes."
+    },
+    {
+      "step": "You get a spot",
+      "text": "We are honest about how far out we are booked."
+    },
+    {
+      "step": "We build it",
+      "text": "Stop by and see it come together."
+    }
+  ],
+  "service_area": [],
+  "events": [],
+  "gallery": [
+    {
+      "image": "/images/clients/rotters-coupe.jpg",
+      "caption": "Made to be driven"
+    },
+    {
+      "image": "/images/clients/rotters-engine.jpg",
+      "caption": "Nothing to hide"
+    },
+    {
+      "image": "/images/clients/rotters-weld.jpg",
+      "caption": "Where it starts"
+    }
+  ],
+  "projects": [],
+  "reviews": [],
+  "faq": [
+    {
+      "q": "How long is the wait?",
+      "a": "Full builds are scheduled far ahead. Smaller jobs can be different, so ask."
+    },
+    {
+      "q": "Can you make trophies for our show?",
+      "a": "Yes. Send the wording, the count and the date."
+    }
+  ],
+  "business": {
+    "type": "trades",
+    "schema_type": "AutoRepair",
+    "name": "Rotter's Hot Rods",
+    "kind": "Hot rods, restoration and fabrication",
+    "town": "Bonduel",
+    "state": "WI",
+    "tagline": "Old iron, new welds. Built right on Green Bay Street.",
+    "intro": "Restoration, hot rods, welding and fabrication out of a shop in downtown Bonduel. We also cut trophies and signs, including the Suring Car Show trophies three years running.",
+    "founded": "",
+    "licensed": false,
+    "warranty": "",
+    "radius": "",
+    "hero_image": "/images/clients/rotters-rod.jpg",
+    "hero_alt": "Front end of a black hot rod in low light",
+    "primary_action": "quote"
+  },
+  "contact": {
+    "phone": "(920) 883-8544",
+    "text_ok": false,
+    "email": "benrotter37@yahoo.com",
+    "street": "116 W Green Bay St",
+    "city_state_zip": "Bonduel, WI 54107",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/RottersHotRods",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#1c1d1f",
+    "paper": "#eeeeec",
+    "brand": "#2b2d30",
+    "accent": "#ff7a1f",
+    "accent_ink": "#211000",
+    "second": "#8a2a1a",
+    "display_font": "Racing Sans One",
+    "display_weight": "400",
+    "body_font": "Barlow",
+    "radius": "3px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "6 PM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    }
+  ],
+  "gallery_title": "The good stuff",
+  "credits": "Sample site. Photos are stock images and do not show this business. Cars shown are not builds by this shop.",
+  "extras": {
+    "css": "rotters-hot-rods/extra.css",
+    "sections": [
+      {
+        "after": "services",
+        "file": "rotters-hot-rods/section.html",
+        "nav": "Cut a sign"
+      }
+    ]
+  }
+}

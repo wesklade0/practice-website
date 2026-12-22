@@ -1,0 +1,8 @@
+.display{text-transform:none;font-size:clamp(3.6rem,15vw,9rem);line-height:.86;max-width:8ch}
+.hero::before{background:linear-gradient(to top,#8c0b16 0%,rgba(168,16,28,.82) 38%,rgba(168,16,28,.12) 78%)}
+@media (min-width:900px){.hero::before{background:linear-gradient(100deg,#960d18 0%,rgba(168,16,28,.85) 38%,rgba(168,16,28,.05) 72%)}}
+.lang{display:inline-flex;border:2px solid var(--brand);border-radius:999px;padding:3px;margin-bottom:1.25rem}
+.lang button{font:700 1rem/1 var(--body);border:0;background:none;color:var(--brand);min-height:42px;padding:0 1.2rem;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--brand);color:#fff}
+.menu-group h3{color:var(--brand)}
+.dish-photo{border-radius:50%}

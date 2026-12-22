@@ -1,0 +1,37 @@
+<section class="profiles" id="profiles">
+  <div class="wrap">
+    <h2>Pick a profile, pick a wood</h2>
+    <p class="section-note">These are the shapes people ask for most, seen from the cut end. If yours isn't here, bring it in.</p>
+    <div class="bench">
+      <div class="shape-box"><svg viewBox="-8 -8 176 176" role="img" aria-labelledby="pf-title"><title id="pf-title">Moulding profile, end view</title>
+        <defs><pattern id="grain" width="46" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path d="M0 3Q12 0 23 3T46 3M0 7Q12 5 23 7T46 7" fill="none" stroke="#000" stroke-opacity=".17" stroke-width="1"/></pattern></defs>
+        <path id="pf-fill"/><path id="pf-grain" fill="url(#grain)"/></svg></div>
+      <div class="picks">
+        <fieldset><legend>Profile</legend><div class="opts" id="pf-shapes"></div></fieldset>
+        <fieldset><legend>Wood</legend><div class="opts woods" id="pf-woods"></div></fieldset>
+        <p class="pf-say" id="pf-say" aria-live="polite"></p>
+        <a class="btn" id="pf-send" href="mailto:inforosinwoodcorp@gmail.com">Email us about this one</a>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var S=[['Crown','M8 0H150V16C128 18 120 30 116 46C108 84 84 108 46 116C30 120 18 128 16 150H0V120Z','Where the wall meets the ceiling.'],
+      ['Casing','M0 150V112C0 104 8 102 12 106C18 96 26 94 34 98C46 104 60 92 70 88C96 80 120 84 134 90C140 80 160 82 160 98V150Z','Around doors and windows.'],
+      ['Base','M40 160V44C40 34 48 32 54 28C66 22 60 12 70 6C78 0 92 0 96 8V160Z','Along the floor, tall like the old houses had.'],
+      ['Chair rail','M40 0H70C74 12 84 14 94 20C120 34 124 56 104 70C96 76 96 84 104 90C124 104 120 126 94 140C84 146 74 148 70 160H40Z','A break in the wall that saves the plaster.'],
+      ['Tongue and groove','M0 46H138V68H160V92H138V114H0V94H22V66H0Z','Ceilings, porches and floors.'],
+      ['Shiplap','M0 54H118V80H160V108H42V82H0Z','Flat boards that overlap at the edge.']];
+    var W=[['Red oak','#c58d5b'],['Hard maple','#e6c899'],['Cherry','#a85a35'],['Pine','#e9bf74'],['Walnut','#5d3c28'],['Hickory','#b98352']];
+    var s=0,w=0,$=function(i){return document.getElementById(i);};
+    function opts(box,list,name,cb){list.forEach(function(o,i){var l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name=name;r.checked=i===0;r.addEventListener('change',function(){cb(i);draw();});l.appendChild(r);if(name==='wood'){var d=document.createElement('i');d.style.background=o[1];l.appendChild(d);}l.appendChild(document.createTextNode(o[0]));box.appendChild(l);});}
+    function draw(){
+      ['pf-fill','pf-grain'].forEach(function(i){$(i).setAttribute('d',S[s][1]);});
+      $('pf-fill').setAttribute('fill',W[w][1]);
+      $('pf-say').textContent=S[s][0]+' in '+W[w][0].toLowerCase()+'. '+S[s][2];
+      $('pf-send').href='mailto:inforosinwoodcorp@gmail.com?subject='+encodeURIComponent(S[s][0]+' in '+W[w][0].toLowerCase())+'&body='+encodeURIComponent('Hi, I am looking for '+S[s][0].toLowerCase()+' in '+W[w][0].toLowerCase()+'.\n\nAbout how many feet: \nHeight or width: \nNew or matching old trim: \n');
+    }
+    opts($('pf-shapes'),S,'shape',function(i){s=i;});opts($('pf-woods'),W,'wood',function(i){w=i;});draw();
+  })();
+  </script>
+</section>
