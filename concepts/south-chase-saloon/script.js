@@ -2,7 +2,7 @@
 (function () {
   // Sample specials. Placeholders for the saloon to replace with the real lineup.
   var week = [
-    { d: "Sun", name: "Family Chicken Dinner", desc: "Last seen feeding a whole table. Call ahead for big orders.", reward: "$\u2013.\u2013\u2013", img: "img/chicken.webp" },
+    { d: "Sun", name: "Broasted Chicken Dinner", desc: "Last seen feeding a whole table. Call ahead for big orders.", reward: "$\u2013.\u2013\u2013", img: "img/chicken.webp" },
     { d: "Mon", name: "Burger & a Beer", desc: "Wanted for starting the week right.", reward: "$\u2013.\u2013\u2013", img: "img/burger.webp" },
     { d: "Tue", name: "BLT & Fries", desc: "Stacked high and known to run with a basket of fries.", reward: "$\u2013.\u2013\u2013", img: "img/spread.webp" },
     { d: "Wed", name: "Wing Night", desc: "Armed with sauce. Approach with napkins.", reward: "$\u2013.\u2013\u2013", img: "img/chicken.webp" },
@@ -10,10 +10,10 @@
     { d: "Fri", name: "Friday Bar Spread", desc: "Burgers, baskets and cold bottles. Bring the whole gang.", reward: "$\u2013.\u2013\u2013", img: "img/spread.webp" },
     { d: "Sat", name: "Whiskey Saturday", desc: "Seen pouring neat, on the rocks, or in an old fashioned.", reward: "$\u2013.\u2013\u2013", img: "img/whiskey.webp" }
   ];
-  // Sample hours. 24h clock; null = closed.
+  // Hours from public listings, for the saloon to confirm. 24h clock; null = closed.
   var hours = [
-    { open: 11, close: 24 }, { open: 15, close: 24 }, { open: 15, close: 24 }, { open: 15, close: 24 },
-    { open: 15, close: 25 }, { open: 11, close: 26 }, { open: 11, close: 26 }
+    { open: 11, close: 24 }, { open: 16, close: 21 }, { open: 11, close: 24 }, { open: 11, close: 24 },
+    { open: 11, close: 24 }, { open: 11, close: 26 }, { open: 11, close: 26 }
   ];
   var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -60,7 +60,7 @@
   }
   show(today);
 
-  // Hours table + open-now badge (sample hours).
+  // Hours table + open-now badge.
   function fmt(h) {
     h = h % 24;
     if (h === 0) return "Midnight";
@@ -83,8 +83,22 @@
   var isOpen = (hours[today] && hr >= hours[today].open && hr < hours[today].close) ||
                (hours[yest] && hours[yest].close > 24 && hr < hours[yest].close - 24);
   var badge = document.getElementById("open-badge");
-  badge.textContent = isOpen ? "\u2605 Open now (sample hours)" : "Closed right now (sample hours)";
+  badge.textContent = isOpen ? "\u2605 Open now" : "Closed right now";
   badge.classList.add(isOpen ? "open" : "closed");
+
+  // Phone menu.
+  var hdr = document.querySelector(".top");
+  var menuBtn = document.getElementById("menu-btn");
+  function setMenu(open) {
+    hdr.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!hdr.classList.contains("menu-open")); });
+  hdr.querySelectorAll(".links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("click", function (e) { if (!hdr.contains(e.target)) setMenu(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 720) setMenu(false); });
 
   // Reveal on scroll.
   var els = document.querySelectorAll(".reveal");
