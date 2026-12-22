@@ -22,9 +22,15 @@
       <span class="brand-text"><span class="brand-small">South Chase</span><span class="brand-big">Saloon</span></span>
     </a>
     <nav aria-label="Main">
-      <a href="#wanted">Most Wanted</a>
-      <a href="#grub">Grub</a>
-      <a href="#visit">Find us</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-controls="main-links" aria-expanded="false">
+        <span class="bars" aria-hidden="true"><span></span></span>
+        <span class="menu-label">Menu</span>
+      </button>
+      <div class="links" id="main-links">
+        <a href="#wanted">Most Wanted</a>
+        <a href="#grub">Grub</a>
+        <a href="#visit">Hours &amp; find us</a>
+      </div>
       <a class="btn btn-brass" href="tel:+19208223121">Call (920) 822-3121</a>
     </nav>
   </header>
@@ -113,8 +119,8 @@
             <img src="img/chicken.webp" alt="Trays of golden fried chicken" loading="lazy">
             <div class="card-body">
               <p class="tag">Feeds the family</p>
-              <h3>Family Chicken Dinner</h3>
-              <p>Golden chicken with all the fixings, sized for the whole table. Call ahead for big orders.</p>
+              <h3>Broasted Sunday Chicken</h3>
+              <p>Golden broasted chicken with all the fixings, sized for the whole table. Call ahead for big orders.</p>
             </div>
           </article>
           <article class="card reveal">
@@ -141,7 +147,8 @@
         <p class="kicker">Belly up to the bar</p>
         <h2>Cold beer. Good pours. No strangers.</h2>
         <p>Out on County Road C, the saloon is where the neighbors end up after work, after the game and after a long week. Pull up a stool and stay a while.</p>
-        <p class="placeholder">[Placeholder: taps, house drinks and events, like a meat raffle or live music, to be filled in.]</p>
+        <p>Live music, DJ bingo and theme parties keep the calendar busy.</p>
+        <p class="placeholder">[Placeholder: upcoming events, taps and house drinks to be filled in.]</p>
       </div>
     </section>
 
@@ -165,7 +172,7 @@
           <table>
             <tbody id="hours-body"></tbody>
           </table>
-          <p class="note">Sample hours. The saloon would confirm real ones.</p>
+          <p class="note">Hours come from public listings. The saloon would confirm them.</p>
         </div>
       </div>
     </section>
