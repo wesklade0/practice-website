@@ -1,0 +1,344 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "These are the hours listed online today. Changing them takes a minute.",
+  "closures": [],
+  "menu_note": "Prices come from a menu posted online, so they may be old. Send the current one and they get fixed.",
+  "menu": [
+    {
+      "category": "Breakfast, all day",
+      "items": [
+        {
+          "name": "Breakfast burrito",
+          "price": "10.99",
+          "description": "Burrito de desayuno",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Stuffed hashbrowns",
+          "price": "9.99",
+          "description": "Hashbrowns rellenas",
+          "tag": "Guest favorite",
+          "photo": ""
+        },
+        {
+          "name": "Eggs Benedict",
+          "price": "11.29",
+          "description": "Huevos benedictos",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Biscuits and gravy",
+          "price": "7.29",
+          "description": "Galletas y salsa",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Three-meat skillet",
+          "price": "10.79",
+          "description": "Cacerola de 3 carnes",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Breakfast tacos, three",
+          "price": "8.79",
+          "description": "Tacos de desayuno (3)",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Country fried steak and two eggs",
+          "price": "11.49",
+          "description": "Dos huevos y bistec frito campestre",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Friday fish fry",
+      "items": [
+        {
+          "name": "Beer-battered haddock",
+          "price": "14.50",
+          "description": "Eglefino rebozado en cerveza",
+          "tag": "Fridays",
+          "photo": ""
+        },
+        {
+          "name": "Walleye",
+          "price": "15.75",
+          "description": "Lucioperca",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Perch",
+          "price": "15.50",
+          "description": "Perca",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Smelt",
+          "price": "13.00",
+          "description": "Eperlano",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Jumbo shrimp",
+          "price": "14.50",
+          "description": "Camarón gigante",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Burgers",
+      "items": [
+        {
+          "name": "Bacon cheeseburger",
+          "price": "8.59",
+          "description": "Hamburguesa de tocino y queso",
+          "tag": "",
+          "photo": "/images/clients/rooster-burger.jpg"
+        },
+        {
+          "name": "Mushroom and Swiss",
+          "price": "7.50",
+          "description": "Champiñones y suizo",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Philly burger",
+          "price": "8.00",
+          "description": "Hamburguesa Philly",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Jumbo burger, 9 oz",
+          "price": "9.99",
+          "description": "Hamburguesa gigante (9 oz)",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Soups and salads",
+      "items": [
+        {
+          "name": "Bowl of soup",
+          "price": "3.75",
+          "description": "Tazón de sopa",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Taco salad",
+          "price": "8.95",
+          "description": "Ensalada de taco",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Chef's salad",
+          "price": "9.25",
+          "description": "Ensalada del chef",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "For the kids",
+      "items": [
+        {
+          "name": "Mickey Mouse pancakes",
+          "price": "5.99",
+          "description": "Pancakes Mickey Mouse",
+          "tag": "",
+          "photo": "/images/clients/rooster-pancakes.jpg"
+        },
+        {
+          "name": "Kids spaghetti",
+          "price": "5.99",
+          "description": "Spaghetti para niños",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Mac and cheese bites",
+          "price": "5.99",
+          "description": "Mordiscos de macarrones con queso",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [
+    {
+      "image": "/images/clients/rooster-omelette.jpg",
+      "caption": "Omelettes"
+    },
+    {
+      "image": "/images/clients/rooster-pie.jpg",
+      "caption": "Homemade pie"
+    },
+    {
+      "image": "/images/clients/rooster-coffee.jpg",
+      "caption": "Coffee with friends"
+    },
+    {
+      "image": "/images/clients/rooster-pancakes.jpg",
+      "caption": "Pancakes any time of day"
+    },
+    {
+      "image": "/images/clients/rooster-burger.jpg",
+      "caption": "Burger baskets"
+    }
+  ],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Excellent service, excellent food, excellent prices!!",
+      "name": "A guest",
+      "source": "Restaurantji"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you cater?",
+      "a": "Yes, for any event. Call with your date and headcount and we will put a menu together."
+    },
+    {
+      "q": "How late can I get breakfast?",
+      "a": "Any time we are open."
+    },
+    {
+      "q": "Is there a kids menu?",
+      "a": "Yes, and senior specials too."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "CafeOrCoffeeShop",
+    "name": "Red Rooster Cafe",
+    "kind": "Family cafe and catering",
+    "town": "Bonduel",
+    "state": "WI",
+    "tagline": "Breakfast all day, homemade pie, and a Friday fish fry.",
+    "intro": "The kind of cafe every small town deserves. Eggs any time you want them, soup and bakery made here, and generous plates at fair prices.",
+    "founded": "2012",
+    "price_range": "$",
+    "cuisine": "American, breakfast, fish fry",
+    "hero_image": "/images/clients/rooster-booths.jpg",
+    "hero_alt": "A row of red diner booths",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 758-6678",
+    "text_ok": false,
+    "email": "redroostercafeandcatering@gmail.com",
+    "street": "237 S Cecil St",
+    "city_state_zip": "Bonduel, WI 54107",
+    "map_link": "",
+    "parking": "Park right in front or along the side.",
+    "facebook": "https://www.facebook.com/people/Red-Rooster-Cafe-Catering/61578245379131/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#1c1715",
+    "paper": "#fdfcfa",
+    "brand": "#a8101c",
+    "accent": "#ffc93c",
+    "accent_ink": "#2a1500",
+    "second": "#2a2321",
+    "display_font": "Caprasimo",
+    "display_weight": "400",
+    "body_font": "Figtree",
+    "radius": "14px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "8 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "2 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "3 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "8 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "8 PM",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "8 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "7 AM",
+      "close": "8 PM",
+      "note": ""
+    }
+  ],
+  "gallery_title": "From the kitchen",
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "red-rooster-cafe/extra.css",
+    "sections": [
+      {
+        "after": "menu",
+        "file": "red-rooster-cafe/section.html",
+        "nav": ""
+      }
+    ]
+  }
+}

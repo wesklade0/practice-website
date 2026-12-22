@@ -1,0 +1,294 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Holiday hours and one-off specials can go right here.",
+  "closures": [],
+  "menu_note": "A sample from dishes your guests mention most. Send the full menu and prices and it all goes in.",
+  "menu": [
+    {
+      "category": "From the broiler",
+      "items": [
+        {
+          "name": "Prime rib",
+          "price": "",
+          "description": "The Saturday special.",
+          "tag": "Saturday",
+          "photo": ""
+        },
+        {
+          "name": "Ribeye",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/harlows-steak.jpg"
+        },
+        {
+          "name": "Tenderloin tips",
+          "price": "",
+          "description": "With a baked potato.",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Ribs and chicken combo",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "From the water",
+      "items": [
+        {
+          "name": "Friday fish fry",
+          "price": "",
+          "description": "Perch, walleye or haddock.",
+          "tag": "Friday",
+          "photo": "/images/clients/harlows-fish.jpg"
+        },
+        {
+          "name": "Pan-fried walleye",
+          "price": "",
+          "description": "",
+          "tag": "Guest favorite",
+          "photo": ""
+        },
+        {
+          "name": "Yellow perch",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Seafood platter",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Seafood Alfredo",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Mixed fish with frog legs",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "German night",
+      "items": [
+        {
+          "name": "Schnitzel",
+          "price": "",
+          "description": "Thursdays, alongside the regular menu.",
+          "tag": "Thursday",
+          "photo": "/images/clients/harlows-schnitzel.jpg"
+        },
+        {
+          "name": "Spaetzle",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "House favorites",
+      "items": [
+        {
+          "name": "Broasted chicken",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Potato and ham soup",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Ice cream drinks",
+          "price": "",
+          "description": "For after dinner.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Sunday breakfast",
+      "items": [
+        {
+          "name": "Pancakes",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/harlows-breakfast.jpg"
+        },
+        {
+          "name": "Country fried steak and eggs",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Chocolate chip cookies",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Great service and wonderful meal.",
+      "name": "A guest",
+      "source": "Google, November 2026"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can we have a party here?",
+      "a": "Yes. Call us and we will talk through the date, the size of your group and the menu."
+    },
+    {
+      "q": "What comes with dinner?",
+      "a": "Soup, salad, a relish tray and fresh bread, the way a supper club should do it."
+    },
+    {
+      "q": "Do you serve breakfast?",
+      "a": "On Sundays from 9 AM to 2 PM, made to order."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "Restaurant",
+    "name": "Harlow's Supper Club",
+    "kind": "Supper club",
+    "town": "Bonduel",
+    "state": "WI",
+    "tagline": "Where friends become family. Steaks, seafood, a relish tray and a warm loaf of bread.",
+    "intro": "A real Wisconsin supper club in downtown Bonduel. Settle in with an old fashioned, pass the relish tray, and let dinner take its time.",
+    "founded": "",
+    "price_range": "$$",
+    "cuisine": "Supper club, steaks, seafood, German",
+    "hero_image": "/images/clients/harlows-old-fashioned.jpg",
+    "hero_alt": "An old fashioned with cherry and orange on a wood bar",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 758-2190",
+    "text_ok": false,
+    "email": "harlowssupperclub@gmail.com",
+    "street": "120 E Green Bay St",
+    "city_state_zip": "Bonduel, WI 54107",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/people/Harlows-Supper-Club/61573747770948/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#1d191a",
+    "paper": "#f6f1f1",
+    "brand": "#262122",
+    "accent": "#c4283a",
+    "accent_ink": "#ffffff",
+    "second": "#8f1d2c",
+    "display_font": "Rokkitt",
+    "display_weight": "800",
+    "body_font": "Source Sans 3",
+    "radius": "3px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "4 PM",
+      "close": "8 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "4 PM",
+      "close": "8 PM",
+      "note": "German night"
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "4 PM",
+      "close": "9 PM",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "4 PM",
+      "close": "8 PM",
+      "note": "Prime rib"
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "2 PM",
+      "note": "Breakfast made to order"
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. Hours are from the restaurant's Facebook page.",
+  "extras": {
+    "css": "harlows-supper-club/extra.css",
+    "sections": [
+      {
+        "after": "hero",
+        "file": "harlows-supper-club/section.html",
+        "nav": "The week"
+      }
+    ]
+  }
+}

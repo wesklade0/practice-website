@@ -1,0 +1,212 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "These are the hours listed online today. The bar can stay open later than the kitchen.",
+  "closures": [],
+  "menu_note": "A short sample. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Burgers",
+      "items": [
+        {
+          "name": "The Brewers burger",
+          "price": "",
+          "description": "One reviewer calls it their new favorite.",
+          "tag": "Guest favorite",
+          "photo": "/images/clients/home-double.jpg"
+        },
+        {
+          "name": "Classic cheeseburger",
+          "price": "",
+          "description": "Hand-pattied and cooked to order.",
+          "tag": "",
+          "photo": "/images/clients/home-cheeseburger.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Friday fish fry",
+      "items": [
+        {
+          "name": "Fried fish",
+          "price": "",
+          "description": "With coleslaw and your potato.",
+          "tag": "Fridays",
+          "photo": "/images/clients/home-fish.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Homemade pizza",
+      "items": [
+        {
+          "name": "Build your own pizza",
+          "price": "",
+          "description": "Made here, by hand.",
+          "tag": "",
+          "photo": "/images/clients/home-pizza.jpg"
+        }
+      ]
+    },
+    {
+      "category": "On the side",
+      "items": [
+        {
+          "name": "Cube fries",
+          "price": "",
+          "description": "Little fried potato cubes with butter on top.",
+          "tag": "Try these",
+          "photo": ""
+        },
+        {
+          "name": "Coleslaw",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Side salad",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Best burgers ever!!",
+      "name": "Matea R.",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I get it to go?",
+      "a": "Yes. Call it in and pick it up inside or curbside."
+    },
+    {
+      "q": "Where exactly are you?",
+      "a": "On Highway 153 in Elderon. Your phone may say Eland, and that is the right place."
+    },
+    {
+      "q": "Are there stairs?",
+      "a": "Yes, we are in a basement. Call ahead if stairs are hard for someone in your group."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "BarOrPub",
+    "name": "Straight Home",
+    "kind": "Basement tavern and burgers",
+    "town": "Elderon",
+    "state": "WI",
+    "tagline": "Voted best burger 7 years in a row. Conveniently located in the middle of nowhere.",
+    "intro": "Welcome home. We are a small-town tavern down in the basement, making everything to order: hand-pattied burgers, homemade pizza, and a Friday fish fry worth the drive.",
+    "founded": "2017",
+    "price_range": "$",
+    "cuisine": "Burgers, fish fry, pizza",
+    "hero_image": "/images/clients/home-burger.jpg",
+    "hero_alt": "A tall bacon burger on a plate at the bar",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 454-6278",
+    "text_ok": false,
+    "email": "straighthomebar@yahoo.com",
+    "street": "184060 State Hwy 153",
+    "city_state_zip": "Eland, WI 54427",
+    "map_link": "",
+    "parking": "Look for the lot, then head downstairs.",
+    "facebook": "https://www.facebook.com/straighthomeelderon",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#14171f",
+    "paper": "#f2f4f7",
+    "brand": "#171b26",
+    "accent": "#ffcc57",
+    "accent_ink": "#221800",
+    "second": "#434a63",
+    "display_font": "Alumni Sans",
+    "display_weight": "800",
+    "body_font": "Karla",
+    "radius": "6px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "4 PM",
+      "close": "9:30 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "4 PM",
+      "close": "9:30 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "9:30 PM",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "12 PM",
+      "close": "9:30 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "9 AM",
+      "close": "2 PM",
+      "note": ""
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "straight-home/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "straight-home/section.html",
+        "nav": "Build a burger"
+      }
+    ]
+  }
+}

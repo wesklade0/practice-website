@@ -1,0 +1,38 @@
+<section class="stacker" id="build">
+  <div class="wrap stack-grid">
+    <div>
+      <h2>Build your burger, then call it in</h2>
+      <p class="section-note">Tap what you want. Toppings here are examples until we have the real list.</p>
+      <div class="tops" id="st-tops" role="group" aria-label="Toppings"></div>
+      <p class="order"><b>Say this when you call:</b> <span id="st-say" aria-live="polite"></span></p>
+      <a class="btn" href="tel:+17154546278">Call (715) 454-6278</a>
+    </div>
+    <div class="plate"><svg id="st-svg" viewBox="0 0 320 380" role="img" aria-label="Your burger, stacked"></svg></div>
+  </div>
+  <script>
+  (function(){
+    var T={
+      patty:['Second patty',34,'<rect x="38" y="0" width="244" height="32" rx="15" fill="#6b3a22"/><path d="M60 9h30M120 14h44M200 8h36" stroke="#4e2816" stroke-width="4" stroke-linecap="round"/>'],
+      cheese:['Cheddar',14,'<path d="M34 0H286L262 12L240 34L216 12H120L98 28L76 12Z" fill="#ffb52e"/>'],
+      bacon:['Bacon',16,'<path d="M36 8Q58-6 80 8T124 8T168 8T212 8T256 8T284 8" fill="none" stroke="#b03a2a" stroke-width="13" stroke-linecap="round"/><path d="M36 8Q58-6 80 8T124 8T168 8T212 8T256 8T284 8" fill="none" stroke="#f2b49a" stroke-width="3"/>'],
+      onion:['Fried onions',18,'<g fill="none" stroke="#e2a04a" stroke-width="7"><ellipse cx="80" cy="9" rx="30" ry="7"/><ellipse cx="160" cy="9" rx="34" ry="7"/><ellipse cx="240" cy="9" rx="30" ry="7"/></g>'],
+      pickle:['Pickles',11,'<g fill="#7f9a3a"><rect x="58" width="52" height="10" rx="5"/><rect x="134" width="52" height="10" rx="5"/><rect x="210" width="52" height="10" rx="5"/></g>'],
+      tomato:['Tomato',15,'<rect x="50" width="104" height="13" rx="6" fill="#d8412f"/><rect x="166" width="104" height="13" rx="6" fill="#d8412f"/>'],
+      lettuce:['Lettuce',16,'<path d="M30 6Q46-6 62 6T94 6T126 6T158 6T190 6T222 6T254 6T290 6V12Q274 24 258 12T226 12T194 12T162 12T130 12T98 12T66 12T30 12Z" fill="#7fb842"/>']};
+    var order=['patty','cheese','bacon','onion','pickle','tomato','lettuce'],on={cheese:1,bacon:1};
+    var tops=document.getElementById('st-tops'),svg=document.getElementById('st-svg'),say=document.getElementById('st-say');
+    order.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=T[k][0];b.setAttribute('aria-pressed',String(!!on[k]));b.addEventListener('click',function(){on[k]=!on[k];b.setAttribute('aria-pressed',String(on[k]));draw();});tops.appendChild(b);});
+    function draw(){
+      var y=322,out='<ellipse cx="160" cy="360" rx="150" ry="14" fill="#2c3346"/><path d="M34 322H286V338Q286 354 268 354H52Q34 354 34 338Z" fill="#d98f45"/>';
+      function put(k){y-=T[k][1]+2;out+='<g transform="translate(0 '+y+')">'+T[k][2]+'</g>';}
+      T.base=['',34,T.patty[2]];put('base');
+      order.forEach(function(k){if(on[k])put(k);});
+      out+='<g transform="translate(0 '+(y-82)+')"><path d="M30 80Q30 0 160 0T290 80Z" fill="#e39a4c"/><g fill="#fbe3b8"><ellipse cx="110" cy="28" rx="6" ry="3.5"/><ellipse cx="160" cy="16" rx="6" ry="3.5"/><ellipse cx="208" cy="30" rx="6" ry="3.5"/><ellipse cx="140" cy="46" rx="6" ry="3.5"/><ellipse cx="186" cy="50" rx="6" ry="3.5"/><ellipse cx="236" cy="54" rx="6" ry="3.5"/><ellipse cx="82" cy="52" rx="6" ry="3.5"/></g></g>';
+      svg.innerHTML=out;
+      var l=order.filter(function(k){return k!=='patty'&&on[k];}).map(function(k){return T[k][0].toLowerCase();});
+      say.textContent='“'+(on.patty?'A double burger':'A burger')+(l.length?' with '+(l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]):', plain')+', and an order of cube fries.”';
+    }
+    draw();
+  })();
+  </script>
+</section>

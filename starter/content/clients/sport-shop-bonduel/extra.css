@@ -1,0 +1,14 @@
+.display{font-style:normal;text-transform:none;letter-spacing:-.03em;font-size:clamp(3.4rem,14vw,8rem);max-width:8ch}
+.planner{background:#fff}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:1.5rem 0}
+.months button{font:700 1rem/1 var(--body);min-height:52px;border:0;cursor:pointer;border-radius:var(--radius);color:var(--ink)}
+.months .cold{background:#d3e4ee}.months .warm{background:#ffe0c4}
+.months button[aria-pressed=true]{background:var(--brand);color:#fff}
+.jobs{display:grid;gap:1rem;margin-bottom:1.75rem}
+.job{padding:1.5rem;border-radius:var(--radius);min-height:9.5rem}
+.job h3{font:800 1.6rem/1 var(--display);margin-bottom:.6rem}
+.job p{margin:0;font-size:1.12rem}
+.boat{background:#ffe9d6}.sled{background:#dcebf4}
+@media (min-width:900px){.months{grid-template-columns:repeat(12,1fr)}.jobs{grid-template-columns:1fr 1fr}.job{min-height:8.5rem}}
+/* the sunset sky is bright right behind the small line of text on phones */
+@media (max-width:899px){.hero::before{background:linear-gradient(to top,#0c2436 0%,rgba(20,54,80,.86) 45%,rgba(20,54,80,.6) 78%,rgba(20,54,80,.15))}}

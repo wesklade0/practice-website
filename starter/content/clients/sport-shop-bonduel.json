@@ -1,0 +1,199 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "Spring and first snow are our busiest weeks. Call ahead and we will get you on the list.",
+  "closures": [],
+  "menu_note": "",
+  "menu": [],
+  "services": [
+    {
+      "name": "Outboard and boat repair",
+      "description": "Outboards, inboards, wiring, rigging and controls.",
+      "price_from": "",
+      "photo": "/images/clients/sport-outboard.jpg",
+      "details": "Hard starting, no spark, water where it should not be. Tell us the make, the year and what it is doing, and we will take a look.\n\nWe work on outboard and inboard engines, electrical, rigging and controls."
+    },
+    {
+      "name": "Snowmobile repair",
+      "description": "Tune-ups, engine work and vintage sled parts.",
+      "price_from": "",
+      "photo": "/images/clients/sport-sled.jpg",
+      "details": "Get it running right before the trails open. We handle tune-ups, engine work, belts, skis and tracks.\n\nRunning an older sled? Ask about vintage parts. Customers say the selection is good."
+    },
+    {
+      "name": "Winter boat storage",
+      "description": "Drop off your boat or PWC for the season.",
+      "price_from": "",
+      "photo": "/images/clients/sport-ramp.jpg",
+      "details": "Leave it with us in fall and pick it up ready for the water. Ask about winterizing at the same time so it only gets moved once."
+    },
+    {
+      "name": "Docks, lifts and pontoons",
+      "description": "Parts and help for the rest of the shoreline.",
+      "price_from": "",
+      "photo": "/images/clients/sport-dock.jpg",
+      "details": "Ask us about docks, lifts and pontoons, along with boat and parts sales."
+    }
+  ],
+  "process": [
+    {
+      "step": "Call or email",
+      "text": "Make, year and what it is doing."
+    },
+    {
+      "step": "Bring it in",
+      "text": "Right on Cecil Street in Bonduel."
+    },
+    {
+      "step": "We write it up",
+      "text": "You get clear notes on what we found."
+    },
+    {
+      "step": "Back out there",
+      "text": "Pick it up and go."
+    }
+  ],
+  "service_area": [],
+  "events": [],
+  "gallery": [
+    {
+      "image": "/images/clients/sport-redboat.jpg",
+      "caption": "Ready for open water"
+    },
+    {
+      "image": "/images/clients/sport-ride.jpg",
+      "caption": "First good snow"
+    },
+    {
+      "image": "/images/clients/sport-dock.jpg",
+      "caption": "Summer on the lake"
+    }
+  ],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Best boat motor repair in the state of Wisconsin.",
+      "name": "Jeff M.",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you store boats over winter?",
+      "a": "Yes, boats and PWC. Call in early fall to reserve a spot."
+    },
+    {
+      "q": "Do you have parts for vintage sleds?",
+      "a": "Often, yes. Call with the make and year and we will check."
+    }
+  ],
+  "business": {
+    "type": "trades",
+    "schema_type": "AutoRepair",
+    "name": "Sport Shop & Repair",
+    "kind": "Boat and snowmobile repair",
+    "town": "Bonduel",
+    "state": "WI",
+    "tagline": "Boats when the lakes are open. Sleds when they are not.",
+    "intro": "We fix just about anything on a boat or a snowmobile, from outboards to old sleds that need hard-to-find parts. When the season ends, we can store your boat or PWC for the winter.",
+    "founded": "",
+    "licensed": false,
+    "warranty": "",
+    "radius": "",
+    "hero_image": "/images/clients/sport-sunset.jpg",
+    "hero_alt": "A snowmobile parked on a snowy hill at sunset",
+    "primary_action": "quote"
+  },
+  "contact": {
+    "phone": "(715) 758-2244",
+    "text_ok": false,
+    "email": "sportshop@athenet.net",
+    "street": "230 S Cecil St",
+    "city_state_zip": "Bonduel, WI 54107",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/sportshoprepair/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#10202c",
+    "paper": "#eef3f6",
+    "brand": "#143650",
+    "accent": "#ff7a2f",
+    "accent_ink": "#240e00",
+    "second": "#1f5674",
+    "display_font": "Kanit",
+    "display_weight": "800",
+    "body_font": "Mulish",
+    "radius": "8px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "8:30 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "8:30 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "8:30 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "8:30 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "8:30 AM",
+      "close": "5 PM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "8:30 AM",
+      "close": "12 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    }
+  ],
+  "gallery_title": "Why we fix them",
+  "credits": "Sample site. Photos are stock images and do not show this business. Motor brands shown in photos are only examples.",
+  "extras": {
+    "css": "sport-shop-bonduel/extra.css",
+    "sections": [
+      {
+        "after": "hero",
+        "file": "sport-shop-bonduel/section.html",
+        "nav": "Season planner"
+      }
+    ]
+  }
+}

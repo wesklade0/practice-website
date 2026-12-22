@@ -64,4 +64,14 @@
       else location.href = "sms:+1" + form.dataset.phone + "?&body=" + encodeURIComponent(msg);
     });
   }
+
+  // 5) Phone menu: open, close on a tap outside, on Escape and after picking a section.
+  var nb = document.querySelector(".nav-btn"), nv = document.getElementById("site-nav");
+  if (nb && nv) {
+    var setNav = function (on) { nv.classList.toggle("open", on); nb.setAttribute("aria-expanded", String(on)); };
+    nb.addEventListener("click", function () { setNav(!nv.classList.contains("open")); });
+    nv.addEventListener("click", function (e) { if (e.target.closest("a")) setNav(false); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".topbar")) setNav(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nv.classList.contains("open")) { setNav(false); nb.focus(); } });
+  }
 })();

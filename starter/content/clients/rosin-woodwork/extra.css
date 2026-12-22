@@ -1,0 +1,18 @@
+.display{text-transform:none;font-size:clamp(4.2rem,18vw,11rem);line-height:.8;max-width:7ch}
+.sub-hero h1{text-transform:none}
+.profiles{background:#fff}
+.bench{display:grid;gap:2rem;margin-top:2rem}
+.shape-box{background:var(--brand);padding:clamp(1.5rem,6vw,4rem);display:grid;place-items:center}
+.shape-box svg{width:min(100%,380px)}
+#pf-fill{transition:fill .25s}
+.picks{align-self:center}
+.picks fieldset{border:0;padding:0;margin:0 0 1.5rem}
+.picks legend{font:800 1.5rem/1 var(--display);color:var(--second);margin-bottom:.6rem;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opts label{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .9rem;border:1.5px solid #a89c92;cursor:pointer;font-weight:600}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label:has(:checked){background:var(--brand);color:#fff;border-color:var(--brand)}
+.opts label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opts i{width:1.2rem;height:1.2rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.7)}
+.pf-say{font-size:1.15rem;font-weight:600}
+@media (min-width:900px){.bench{grid-template-columns:1fr 1fr;gap:3.5rem}}

@@ -1,0 +1,21 @@
+<template id="lang-toggle"><div class="lang" role="group" aria-label="Menu language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="es" lang="es" aria-pressed="false">Español</button></div></template>
+<script>
+(function(){
+  // The cafe's menu lists every dish in English and Spanish. This swaps which one is big.
+  var menu=document.getElementById('menu'); if(!menu) return;
+  var note=menu.querySelector('.chips');
+  note.parentNode.insertBefore(document.getElementById('lang-toggle').content.cloneNode(true),note);
+  var es={'Menu':'Menú','Breakfast, all day':'Desayuno todo el día','Friday fish fry':'Pescado frito de viernes','Burgers':'Hamburguesas','Soups and salads':'Sopas y ensaladas','For the kids':'Para los niños'};
+  var heads=[].map.call(menu.querySelectorAll('h2,h3,.chips a'),function(e){return {e:e,en:e.textContent};});
+  var dishes=[].map.call(menu.querySelectorAll('.dish'),function(d){return {n:d.querySelector('.dish-name'),s:d.querySelector('.dish-desc')};});
+  dishes.forEach(function(d){d.en=d.n.textContent;d.es=d.s.textContent;});
+  function set(l){
+    var sp=l==='es';
+    heads.forEach(function(h){h.e.textContent=sp?es[h.en]||h.en:h.en;h.e.lang=l;});
+    dishes.forEach(function(d){d.n.textContent=sp?d.es:d.en;d.n.lang=l;d.s.textContent=sp?d.en:d.es;d.s.lang=sp?'en':'es';});
+    menu.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===l));});
+  }
+  set('en');
+  menu.addEventListener('click',function(e){var b=e.target.closest('.lang button');if(b)set(b.dataset.l);});
+})();
+</script>

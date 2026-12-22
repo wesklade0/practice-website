@@ -1,0 +1,22 @@
+<section class="planner" id="planner">
+  <div class="wrap">
+    <h2>What needs doing this month?</h2>
+    <div class="months" id="sp-months" role="group" aria-label="Pick a month"></div>
+    <div class="jobs" aria-live="polite">
+      <div class="job boat"><h3>Your boat</h3><p id="sp-boat"></p></div>
+      <div class="job sled"><h3>Your sled</h3><p id="sp-sled"></p></div>
+    </div>
+    <p class="actions"><a class="btn" href="tel:+17157582244">Get on the list: (715) 758-2244</a></p>
+  </div>
+  <script>
+  (function(){
+    var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var B=['Stored and waiting. Good time to plan bigger jobs before the spring line forms.','Book your spring tune-up now, while there is still room on the calendar.','Order parts and get motor work done before the ice goes out.','Ice is going out. Battery, plugs, water pump, then a test run.','Launch month. If it will not start, call before the holiday weekend.','Prop dings and hard starts. Bring it in midweek, ride the weekend.','Peak season. Watch the temperature gauge and the lower unit oil.','Still time to fix it and get a month on the water.','Reserve winter storage now.','Winterize before the first hard freeze: fuel, water, lower unit.','Last call to winterize and store it.','Tucked in for the winter.'];
+    var S=['Trail season. Check the belt, sliders and coolant between rides.','Keep a spare belt on board and bring in anything that is slipping.','Ride the last of it, then list what broke while you remember.','Fog the engine, treat the fuel and grease it before it sits.','Parked. A good time for engine work with no rush.','Hunting vintage parts? Summer is the time to look.','Send in the big repairs now and skip the fall line.','Order tracks, skis and carbides before the rush.','Book the preseason tune-up.','Pull it out and start it. Better to find out now.','Belts, plugs, carbides. Be ready for the first good snow.','Snow is here. If it will not start, call us first.'];
+    var box=document.getElementById('sp-months');
+    function set(i){[].forEach.call(box.children,function(b,n){b.setAttribute('aria-pressed',String(n===i));});document.getElementById('sp-boat').textContent=B[i];document.getElementById('sp-sled').textContent=S[i];}
+    M.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.className=i>3&&i<10?'warm':'cold';b.textContent=m.slice(0,3);b.setAttribute('aria-label',m);b.addEventListener('click',function(){set(i);});box.appendChild(b);});
+    set(new Date().getMonth());
+  })();
+  </script>
+</section>

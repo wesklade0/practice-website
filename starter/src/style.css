@@ -36,13 +36,28 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 .top-call{margin-left:auto;font-weight:700;text-decoration:none;white-space:nowrap}
 @media (min-width:900px){.nav{display:flex}.top-call{margin-left:0;background:var(--accent);color:var(--accent-ink);padding:.4rem .8rem;border-radius:var(--radius)}}
 
+/* phones: the section links open from a Menu button */
+.nav-btn{font:700 .95rem/1 var(--body);min-height:44px;padding:0 .9rem;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:var(--radius);cursor:pointer}
+.nav-btn::after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:.5em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.15em) rotate(45deg)}
+.nav-btn[aria-expanded=true]::after{transform:translateY(.1em) rotate(225deg)}
+main section[id]{scroll-margin-top:60px}
+@media (max-width:899px){
+  .topbar-inner{gap:.75rem;min-height:60px}
+  .brand{min-width:0}
+  .nav.open{display:grid;gap:0;position:absolute;inset:100% 0 auto 0;margin:0;padding:.25rem 1.25rem .75rem;background:var(--brand);box-shadow:0 14px 24px rgba(0,0,0,.3)}
+  .nav.open a{padding:.85rem 0;font-size:1.1rem;font-weight:600;opacity:1;border-bottom:1px solid rgba(255,255,255,.18)}
+  .nav.open a:last-child{border:0}
+}
+@media (max-width:599px){.top-call{display:none}.nav-btn{margin-left:auto}}
+@media (min-width:900px){.nav-btn{display:none}}
+
 /* notice (special / seasonal banner) */
 .notice{background:var(--accent);color:var(--accent-ink);padding:.7rem 0;font-size:.98rem}
 .notice strong{margin-right:.4rem}
 
 /* hero: the photo is a real <img> so the browser finds it right away (fast LCP) */
 .hero{position:relative;color:#fff;min-height:min(88vh,760px);display:grid;align-items:end;isolation:isolate;overflow:hidden}
-.hero-media{position:absolute;inset:0;z-index:-1}
+.hero-media{position:absolute;inset:0;z-index:-2}
 .hero-img{width:100%;height:100%;object-fit:cover}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,color-mix(in srgb,var(--brand) 94%,#000) 0%,color-mix(in srgb,var(--brand) 78%,transparent) 40%,color-mix(in srgb,var(--brand) 25%,transparent) 75%,transparent)}
 @media (min-width:900px){.hero::before{background:linear-gradient(100deg,color-mix(in srgb,var(--brand) 92%,#000) 0%,color-mix(in srgb,var(--brand) 70%,transparent) 45%,transparent 75%),linear-gradient(to top,rgba(0,0,0,.45),transparent 50%)}}
@@ -86,7 +101,8 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 
 /* services / projects (trades) */
 .service-list{display:grid;gap:2rem}
-@media (min-width:760px){.service-list{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media (min-width:640px){.service-list{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.service-list{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 .service img{border-radius:var(--radius);margin-bottom:1rem;width:100%;object-fit:cover}
 .service h3{font:var(--display-weight) 1.5rem/1.1 var(--display);color:var(--brand)}
 .from{font-weight:700;color:var(--second)}
@@ -110,8 +126,8 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 .events h3{margin:0 0 .15rem}.events .when{margin:0 0 .3rem;font-weight:600;color:var(--second)}.events p{margin:0}
 
 /* gallery: swipeable strip, tap to enlarge */
-.strip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.25rem 1rem;scrollbar-width:thin}
-@media (min-width:1160px){.strip{padding-inline:calc((100% - 1120px)/2)}}
+.strip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1.25rem;padding:0 1.25rem 1rem;scrollbar-width:thin}
+@media (min-width:1160px){.strip{padding-inline:calc((100% - 1120px)/2);scroll-padding-inline:calc((100% - 1120px)/2)}}
 .strip figure{flex:0 0 min(78vw,380px);margin:0;scroll-snap-align:start}
 .zoom{all:unset;cursor:zoom-in;display:block;border-radius:var(--radius);overflow:hidden}
 .zoom:focus-visible{outline:3px solid var(--accent)}
@@ -129,6 +145,8 @@ section{padding-block:clamp(3rem,8vw,6rem)}
 @media (min-width:900px){.quotes{grid-template-columns:repeat(3,1fr)}}
 .quotes blockquote{margin:0}
 .quotes p{font-size:1.2rem;line-height:1.45}
+.quotes:has(>:only-child){grid-template-columns:1fr}
+.quotes>:only-child p{font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.2;max-width:24ch}
 .quotes p::before{content:"\201C";display:block;font:var(--display-weight) 4rem/.6 var(--display);color:var(--accent)}
 .quotes footer{font-weight:600;opacity:.85}
 
