@@ -234,10 +234,10 @@ address { font-style: normal; font-size: 1.15rem; line-height: 1.7; }
   .holiday { padding: 1.4rem 1.2rem; }
   .holiday ul { grid-template-columns: 1fr; }
   .groom { padding: 4rem 0 2rem; }
-  .daycare { padding-top: 6.5rem; }
   .reset { min-height: 44px; }
   .foot a { display: inline-block; padding: .5rem 0; }
   .stay, .daycare, .pack, .visit { padding: 4rem 0; }
+  .daycare { padding-top: 6.5rem; }
   .callbar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; box-shadow: 0 -8px 24px rgba(0, 0, 0, .15); }
   .callbar a { text-align: center; padding: 1.05rem .5rem; font-weight: 700; text-decoration: none; background: var(--sage-deep); color: var(--cream); }
   .callbar a:first-child { background: var(--sun); color: var(--forest); }
