@@ -5,6 +5,19 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Phone menu
+  var menuBtn = document.getElementById('menu-btn');
+  function setMenu(open) {
+    bar.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!bar.classList.contains('menu-open')); });
+  bar.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 720) setMenu(false); });
+
   // Count-up numbers (4.7 rating)
   function countUp(el) {
     var end = parseFloat(el.dataset.count), dec = +el.dataset.decimals || 0, start = null;
