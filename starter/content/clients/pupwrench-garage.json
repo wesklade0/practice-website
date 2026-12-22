@@ -1,0 +1,177 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "These are the hours listed on Google. Visits are by appointment.",
+  "closures": [],
+  "menu_note": "",
+  "menu": [],
+  "services": [
+    {
+      "name": "Snowblowers",
+      "description": "Tune-ups, belts, pull cords and machines that just will not throw.",
+      "price_from": "Tune-ups $90 or $120",
+      "photo": "/images/clients/pup-blower.jpg",
+      "details": "Single-stage tune-ups are $90 and two-stage tune-ups are $120. Tell us the brand, the size and what it is doing, and we will take it from there."
+    },
+    {
+      "name": "Lawn mowers",
+      "description": "Push mowers, riders and the trimmer hanging next to them.",
+      "price_from": "",
+      "photo": "/images/clients/pup-rider.jpg",
+      "details": "Get it looked at before the grass gets going. Tell us the brand and whether it ran when you put it away."
+    },
+    {
+      "name": "Starting trouble",
+      "description": "Carburetors cleaned or replaced, cords fixed, generators woken up.",
+      "price_from": "",
+      "photo": "/images/clients/pup-fix.jpg",
+      "details": "We test first and replace second. Basic checks narrow down the real problem, so you are not paying for parts it did not need."
+    }
+  ],
+  "process": [
+    {
+      "step": "Send a message",
+      "text": "Tell us what it is and what it is doing."
+    },
+    {
+      "step": "We come get it",
+      "text": "Pickup is free in Wausau."
+    },
+    {
+      "step": "We find the real problem",
+      "text": "Testing first, not throwing parts at it."
+    },
+    {
+      "step": "It comes home running",
+      "text": "Delivery is free in Wausau too."
+    }
+  ],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [],
+  "faq": [
+    {
+      "q": "What does a snowblower tune-up cost?",
+      "a": "$90 for a single-stage and $120 for a two-stage."
+    },
+    {
+      "q": "Do you work outside Wausau?",
+      "a": "Yes, we serve the surrounding area too. Ask about pickup."
+    },
+    {
+      "q": "Can I just drop it off?",
+      "a": "Please set up a time first. We work by appointment."
+    }
+  ],
+  "business": {
+    "type": "trades",
+    "schema_type": "LocalBusiness",
+    "name": "PupWrench Garage",
+    "kind": "Small engine repair",
+    "town": "Wausau",
+    "state": "WI",
+    "tagline": "From snarls to starts, we fix it all.",
+    "intro": "Ranger here, proud owner. Snowblowers, mowers, generators and just about anything else with a pull cord. Over 400 customers served, and pickup and delivery are free in Wausau.",
+    "founded": "",
+    "licensed": false,
+    "warranty": "",
+    "radius": "",
+    "hero_image": "/images/clients/pup-hero.jpg",
+    "hero_alt": "A person clearing deep snow with a snowblower",
+    "primary_action": "quote"
+  },
+  "contact": {
+    "phone": "(715) 679-0027",
+    "text_ok": false,
+    "email": "",
+    "street": "",
+    "city_state_zip": "Wausau, WI 54403",
+    "map_link": "",
+    "parking": "By appointment only. Call or send a message and we will set up a time, or come and get it.",
+    "facebook": "https://www.facebook.com/p/PupWrench-Garage-61595266596481/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": "",
+    "no_map": true
+  },
+  "theme": {
+    "ink": "#191024",
+    "paper": "#f7f5fa",
+    "brand": "#1a1126",
+    "accent": "#a63df2",
+    "accent_ink": "#ffffff",
+    "second": "#6a1bab",
+    "display_font": "Bungee",
+    "display_weight": "400",
+    "body_font": "Barlow",
+    "radius": "6px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "8 AM",
+      "close": "4 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "8 AM",
+      "close": "4 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "8 AM",
+      "close": "4 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "8 AM",
+      "close": "4 PM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "8 AM",
+      "close": "4 PM",
+      "note": ""
+    },
+    {
+      "day": "Saturday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "pupwrench-garage/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "pupwrench-garage/section.html",
+        "nav": "Pull the cord"
+      }
+    ]
+  }
+}

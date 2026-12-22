@@ -1,0 +1,241 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "These are the hours listed online today. Kitchen hours can go right here too.",
+  "closures": [],
+  "menu_note": "A sample from your Facebook posts. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Wednesday wings",
+      "items": [
+        {
+          "name": "Jumbo wings",
+          "price": "",
+          "description": "Tossed in the sauce you like.",
+          "tag": "Wednesday",
+          "photo": "/images/clients/charlie-wings.jpg"
+        },
+        {
+          "name": "Boneless wings",
+          "price": "",
+          "description": "With bleu cheese or ranch and celery.",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Friday fish fry",
+      "items": [
+        {
+          "name": "Fish fry",
+          "price": "",
+          "description": "Panko, beer-battered, Cajun, baked or poor man's, with potato and soup or salad.",
+          "tag": "Friday",
+          "photo": "/images/clients/charlie-fish.jpg"
+        },
+        {
+          "name": "Fish and shrimp combo",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Sunday chicken",
+      "items": [
+        {
+          "name": "Broasted chicken",
+          "price": "",
+          "description": "",
+          "tag": "Sunday",
+          "photo": "/images/clients/charlie-chicken.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Any day we are open",
+      "items": [
+        {
+          "name": "Homemade pizza",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/charlie-pizza.jpg"
+        },
+        {
+          "name": "Charlie Burger",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/charlie-burger.jpg"
+        },
+        {
+          "name": "Mushroom Swiss burger",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Prime rib sandwich",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Wraps",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Bloody Marys",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [
+    {
+      "title": "New Year's party with the Jerry Schmitt Band",
+      "date": "2026-12-31",
+      "time": "8:30 PM",
+      "text": "Live music to ring in the new year."
+    }
+  ],
+  "gallery": [],
+  "projects": [],
+  "reviews": [],
+  "faq": [
+    {
+      "q": "When is bingo?",
+      "a": "Wednesdays from 6 to 8 PM, along with the wing specials."
+    },
+    {
+      "q": "Do you have prime rib?",
+      "a": "On Saturdays during hunting season, starting at 3 PM. Watch Facebook for the dates."
+    },
+    {
+      "q": "Can I get food delivered?",
+      "a": "We are on DoorDash, or call ahead and pick it up."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "BarOrPub",
+    "name": "Charlie's Bar",
+    "kind": "Country bar and grill",
+    "town": "Marathon",
+    "state": "WI",
+    "tagline": "Great food, great service, and a great place to meet new friends.",
+    "intro": "Pizza made here, long tables that turn strangers into regulars, and wings with bingo every Wednesday. We are out on County Road N.",
+    "founded": "",
+    "price_range": "$$",
+    "cuisine": "Burgers, pizza, wings, fish fry",
+    "hero_image": "/images/clients/charlie-hero.jpg",
+    "hero_alt": "A Bloody Mary with lemon, olive and pickle",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 443-0030",
+    "text_ok": false,
+    "email": "",
+    "street": "144746 County Rd N",
+    "city_state_zip": "Marathon, WI 54448",
+    "map_link": "",
+    "parking": "",
+    "facebook": "https://www.facebook.com/p/Charlies-Bar-100057508147207/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#0b2b30",
+    "paper": "#fbfdfd",
+    "brand": "#0c3a40",
+    "accent": "#ffdc3d",
+    "accent_ink": "#0b2b30",
+    "second": "#c22a1e",
+    "display_font": "Bowlby One",
+    "display_weight": "400",
+    "body_font": "Rubik",
+    "radius": "10px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": true,
+      "open": "",
+      "close": "",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": "Wings, and bingo 6 to 8"
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": ""
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2:30 AM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "11 AM",
+      "close": "2 AM",
+      "note": "Broasted chicken"
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "charlies-bar/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "charlies-bar/section.html",
+        "nav": "Play bingo"
+      }
+    ]
+  }
+}

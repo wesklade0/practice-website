@@ -1,0 +1,48 @@
+<section class="bingo-sec" id="bingo">
+  <div class="wrap bg-grid">
+    <div class="bg-call">
+      <h2>Warm up for Wednesday</h2>
+      <p class="section-note">Call a number. If it is on your card, tap it. Five in a row wins, and the middle one is free.</p>
+      <div class="bg-stage"><div class="bg-ball" id="bg-ball"><b>B</b><span>11</span></div><button class="btn" type="button" id="bg-next">Call a number</button></div>
+      <p class="bg-say" id="bg-say" aria-live="polite">Doors open at 11, and so does this card.</p>
+      <button class="bg-new" type="button" id="bg-new">Give me a new card</button>
+    </div>
+    <div class="bg-card"><div class="bg-head" aria-hidden="true"><i>B</i><i>I</i><i>N</i><i>G</i><i>O</i></div><div class="bg-cells" id="bg-cells" role="group" aria-label="Your bingo card"></div></div>
+  </div>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i);},L='BINGO',nums,called,marks,cells,over;
+    function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t;}return a;}
+    function letter(n){return L[(n-1)/15|0];}
+    function deal(){
+      nums=[];called=[];marks=[];over=false;var c,r,cols=[];
+      for(c=0;c<5;c++){var p=[];for(r=1;r<16;r++)p.push(c*15+r);cols.push(shuf(p).slice(0,5));}
+      $('bg-cells').innerHTML='';cells=[];
+      for(r=0;r<5;r++)for(c=0;c<5;c++)(function(i,n){
+        var b=document.createElement('button');b.type='button';nums[i]=n;marks[i]=!n;
+        if(n){b.textContent=n;b.setAttribute('aria-label',letter(n)+' '+n);}else{b.className='free';b.innerHTML='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 44Q4 30 18 20Q32 8 46 16Q56 24 46 34Q38 40 32 38L24 48Q18 52 14 44Z" fill="#c4511c"/><path d="M20 26Q30 16 42 20" stroke="#f29a4e" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Free';}
+        b.setAttribute('aria-pressed',!n);b.addEventListener('click',function(){tap(i);});$('bg-cells').appendChild(b);cells[i]=b;
+      })(r*5+c,r===2&&c===2?0:cols[c][r]);
+      $('bg-next').disabled=false;
+    }
+    function lines(){var a=[],i,j,d=[],e=[];for(i=0;i<5;i++){var x=[],y=[];for(j=0;j<5;j++){x.push(i*5+j);y.push(j*5+i);}a.push(x,y);d.push(i*6);e.push(i*4+4);}a.push(d,e);return a;}
+    function tap(i){
+      if(over||marks[i])return;
+      if(called.indexOf(nums[i])<0){$('bg-say').textContent=letter(nums[i])+' '+nums[i]+' has not been called yet. Nice try.';return;}
+      marks[i]=true;cells[i].setAttribute('aria-pressed',true);
+      var w=lines().filter(function(l){return l.every(function(k){return marks[k];});})[0];
+      if(w){over=true;w.forEach(function(k){cells[k].classList.add('win');});$('bg-next').disabled=true;$('bg-say').textContent='Bingo! Now come do it for real, Wednesdays from 6 to 8.';}
+      else $('bg-say').textContent='Got it. Keep going.';
+    }
+    $('bg-next').addEventListener('click',function(){
+      var on=[],off=[],n;for(n=1;n<76;n++)if(called.indexOf(n)<0)(nums.indexOf(n)>-1?on:off).push(n);
+      var from=on.length&&(Math.random()<.75||!off.length)?on:off;if(!from.length)return;
+      n=from[Math.random()*from.length|0];called.push(n);
+      var b=$('bg-ball');b.innerHTML='<b>'+letter(n)+'</b><span>'+n+'</span>';b.classList.remove('drop');void b.offsetWidth;b.classList.add('drop');
+      $('bg-say').textContent=letter(n)+' '+n+(nums.indexOf(n)>-1?'. That one is on your card.':'. Not on your card.');
+    });
+    $('bg-new').addEventListener('click',function(){deal();$('bg-say').textContent='Fresh card. Good luck.';});
+    deal();
+  })();
+  </script>
+</section>

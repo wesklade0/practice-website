@@ -1,0 +1,27 @@
+.display{font-size:clamp(3.4rem,16.5vw,7rem);line-height:1;letter-spacing:-.01em;text-transform:none;max-width:9ch}
+h2{line-height:1.12}
+.st-sec{background:#f6c6bb;color:#22300f}
+.st-sec h2,.st-sec .section-note{color:#22300f}
+.st-grid{display:grid;gap:2rem}
+.st-sec .btn{background:#2c4212;border-color:#2c4212;color:#fff;margin-top:.75rem;min-width:11rem}
+.st-sec .btn[disabled]{opacity:.75}
+.st-say{font-weight:700;font-size:1.2rem;min-height:5.2rem;margin:1rem 0 0}
+.st-jar{width:min(76vw,340px);margin-inline:auto;height:auto;overflow:visible}
+#st-dough{transition:transform .5s ease-in}
+.up #st-dough{transform:translateY(-150px);transition:transform 2.5s cubic-bezier(.3,.1,.3,1)}
+#st-bub circle{transform-box:fill-box;transform-origin:center;transform:scale(.35);transition:transform .5s}
+.up #st-bub circle{transform:scale(1.25);transition:transform 2.4s}
+#st-lid{transition:transform .6s .9s;transform-origin:280px 94px}
+.up #st-lid{transform:rotate(7deg) translateY(-6px)}
+.st-shelf{list-style:none;margin:1rem 0 0;padding:0 0 .5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-bottom:9px solid #2c4212}
+.st-shelf li{display:grid;justify-items:center;text-align:center;font-weight:700;font-size:1rem;line-height:1.15;align-content:end;gap:.3rem}
+.st-shelf svg{width:100%;max-width:104px;filter:brightness(0);opacity:.16;transition:.3s}
+.st-shelf .on svg{filter:none;opacity:1;animation:plop .4s}
+@keyframes plop{from{transform:translateY(-26px)}}
+@media (max-width:899px){.st-jar{order:-1}}
+@media (max-width:480px){.st-shelf{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.st-grid{grid-template-columns:1.2fr 1fr;gap:4rem;align-items:center}}
+@media (prefers-reduced-motion:reduce){.st-sec *{transition:none!important;animation:none!important}}
+.hero{background:#1c2b0a}
+@media (max-width:899px){.hero-media{bottom:auto;height:58%}.hero-copy{padding-top:17rem}.hero::before{background:linear-gradient(to top,#1c2b0a 44%,transparent 76%)}}
+@media (min-width:900px){.hero-media{left:44%}.hero::before{background:linear-gradient(90deg,#1c2b0a 44%,transparent 64%)}}

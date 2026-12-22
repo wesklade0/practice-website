@@ -1,0 +1,42 @@
+<section class="pl-sec" id="pull">
+  <div class="wrap pl-grid">
+    <div>
+      <h2>Pull the cord</h2>
+      <p class="section-note">What is yours doing? Pick one and give it a pull.</p>
+      <div class="pl-pick" id="pl-pick" role="group" aria-label="What is wrong"></div>
+      <button class="btn" type="button" id="pl-go">Pull the cord</button>
+      <div class="pl-say" aria-live="polite"><b id="pl-sound"></b><p id="pl-text"></p></div>
+    </div>
+    <svg class="pl-art" id="pl-art" viewBox="0 0 560 400" role="img" aria-label="A purple snowblower in the snow">
+      <g class="pl-snow" fill="#fff"><circle cx="122" cy="92" r="13"/><circle cx="96" cy="68" r="17"/><circle cx="64" cy="58" r="14"/><circle cx="36" cy="66" r="18"/><circle cx="14" cy="90" r="12"/><circle cx="80" cy="96" r="9"/><circle cx="48" cy="98" r="8"/><circle cx="112" cy="44" r="8"/><circle cx="22" cy="36" r="8"/><circle cx="2" cy="126" r="9"/><circle cx="72" cy="28" r="7"/></g>
+      <path d="M0 330Q40 270 100 318Q150 344 560 340V400H0Z" fill="#fff"/>
+      <g class="pl-body">
+        <path d="M352 262L470 128H520" fill="none" stroke="#5c5566" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M496 128H528" stroke="#191024" stroke-width="22" stroke-linecap="round"/>
+        <path d="M184 236L170 128L128 108L142 82L204 108L222 236Z" fill="#6a1bab"/><path d="M128 108L142 82L120 74L108 98Z" fill="#191024"/>
+        <path d="M116 226H262L278 330H108Q92 276 116 226Z" fill="#a63df2"/><path d="M108 330Q92 276 116 226L132 232Q114 278 126 330Z" fill="#6a1bab"/>
+        <g class="pl-auger" fill="none" stroke="#d9d4e3" stroke-width="11"><path d="M136 316L160 252M166 318L190 252M196 318L220 252M226 318L248 256"/></g>
+        <rect x="262" y="204" width="132" height="86" rx="12" fill="#2b2038"/><rect x="278" y="176" width="78" height="34" rx="8" fill="#a63df2"/><path d="M280 226h54M280 242h54M280 258h54" stroke="#8d82a0" stroke-width="6" stroke-linecap="round"/><circle cx="366" cy="242" r="17" fill="#d9d4e3"/>
+        <circle cx="332" cy="318" r="44" fill="#191024"/><circle cx="332" cy="318" r="19" fill="#d9d4e3"/><g stroke="#5c5566" stroke-width="7"><path d="M332 276v12M332 348v12M290 318h12M362 318h12"/></g>
+      </g>
+      <path class="pl-cord" d="M366 242L398 212" stroke="#fff" stroke-width="5"/><g class="pl-handle"><rect x="384" y="198" width="36" height="17" rx="8" fill="#ffd21f" transform="rotate(-40 402 206)"/></g>
+      <g class="pl-puff" fill="#8d82a0"><circle cx="300" cy="156" r="16"/><circle cx="324" cy="134" r="22"/><circle cx="296" cy="112" r="14"/></g>
+      <g class="pl-dog"><path d="M438 400V338Q438 316 470 316H512Q544 316 544 338V400Z" fill="#17131c"/><path d="M446 326Q490 356 536 326L530 350Q490 372 452 350Z" fill="#a63df2"/><path d="M444 258L430 212L470 232ZM538 258L552 212L512 232Z" fill="#17131c"/><path d="M440 262Q444 224 491 224T542 262Q544 300 520 318Q492 336 462 318Q438 300 440 262Z" fill="#17131c"/><path d="M470 290Q470 272 491 272T512 290Q514 314 491 316T470 290Z" fill="#4a4056"/><ellipse cx="491" cy="284" rx="11" ry="8" fill="#000"/><path d="M491 292v8M481 303q10 7 20 0" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="470" cy="262" r="6" fill="#ffd21f"/><circle cx="512" cy="262" r="6" fill="#ffd21f"/><path d="M412 326L444 350" stroke="#d9d4e3" stroke-width="13" stroke-linecap="round"/><path d="M414 340A17 17 0 1 1 424 312L412 322Z" fill="#d9d4e3"/></g>
+    </svg>
+  </div>
+  <script>
+  (function(){
+    var T=[["Won't start",'Click. Nothing.','Often it is last year\'s gas gumming up the carburetor. We test first, then clean or replace it.'],['Starts, then dies','Brrr... pfft.','It is getting some fuel but not enough. A carburetor cleaning usually comes up first.'],["Won't throw snow",'Whirr, and no snow.','The engine is fine. A worn or slipping belt is the first thing we would look at.'],['Cord is stuck','Clunk.','Could be a frayed cord or a tired spring. Stop pulling, and let us open it up.']];
+    var $=function(i){return document.getElementById(i);},a=$('pl-art'),go=$('pl-go'),k=0,st=0;
+    var b=T.map(function(x,i){var e=document.createElement('button');e.type='button';e.textContent=x[0];e.addEventListener('click',function(){k=i;set(0);});$('pl-pick').appendChild(e);return e;});
+    function cls(c){a.setAttribute('class','pl-art');void a.getBoundingClientRect();a.setAttribute('class','pl-art '+c);}
+    function set(s){
+      st=s;b.forEach(function(e,i){e.setAttribute('aria-pressed',i===k);});
+      cls(['','yank','fix','yank run'][s]);
+      go.textContent=['Pull the cord','Let Ranger at it','Pull it again','Start over'][s];
+      $('pl-sound').textContent=['Snarl.',T[k][1],'Woof.','Vroom!'][s];
+      $('pl-text').textContent=['Go ahead, give it a good one.',T[k][2]+' That is a guess until we see it.','Wrench down, tail up. Try it now.','From snarls to starts. Free pickup and delivery in Wausau.'][s];
+    }
+    go.addEventListener('click',function(){set((st+1)%4);});set(0);
+  })();
+  </script>
+</section>

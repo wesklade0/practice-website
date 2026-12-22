@@ -1,0 +1,280 @@
+{
+  "notice": {
+    "show": false,
+    "title": "",
+    "text": "",
+    "until": ""
+  },
+  "hours_note": "These are the hours listed on Google today. Holiday hours can go right here.",
+  "closures": [],
+  "menu_note": "A sample of what you serve. Send the full menu with prices and it all goes in.",
+  "menu": [
+    {
+      "category": "Breakfast, all day",
+      "items": [
+        {
+          "name": "Denver omelet",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Skillets",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/brianna-skillet.jpg"
+        },
+        {
+          "name": "Eggs Benedict",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Ribeye steak and eggs",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Pancakes",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/brianna-pancakes.jpg"
+        },
+        {
+          "name": "Crepes and waffles",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "French toast",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/brianna-toast.jpg"
+        }
+      ]
+    },
+    {
+      "category": "Lunch",
+      "items": [
+        {
+          "name": "Half-pound Angus burger",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/brianna-burger.jpg"
+        },
+        {
+          "name": "Chicken sandwich",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Homemade chicken soup",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Supper",
+      "items": [
+        {
+          "name": "Friday fish fry",
+          "price": "",
+          "description": "",
+          "tag": "Friday",
+          "photo": "/images/clients/brianna-fish.jpg"
+        },
+        {
+          "name": "Corned beef and cabbage",
+          "price": "",
+          "description": "",
+          "tag": "Thursday",
+          "photo": ""
+        },
+        {
+          "name": "Meatloaf",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        },
+        {
+          "name": "Senior specials",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "category": "Take some home",
+      "items": [
+        {
+          "name": "Pie",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": "/images/clients/brianna-pie.jpg"
+        },
+        {
+          "name": "Fresh bread",
+          "price": "",
+          "description": "",
+          "tag": "",
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "process": [],
+  "service_area": [],
+  "events": [],
+  "gallery": [],
+  "projects": [],
+  "reviews": [
+    {
+      "quote": "Great service, friendly staff, and delicious food!",
+      "name": "A guest",
+      "source": "Google"
+    },
+    {
+      "quote": "Wide selection of food, clean place that was recently remodeled.",
+      "name": "A guest",
+      "source": "Google"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How late do you serve breakfast?",
+      "a": "All day, right up to closing."
+    },
+    {
+      "q": "Do you take reservations?",
+      "a": "Yes. Give us a call."
+    },
+    {
+      "q": "Can I get it to go?",
+      "a": "Yes. Call ahead and it will be ready when you pull off the highway."
+    }
+  ],
+  "business": {
+    "type": "restaurant",
+    "schema_type": "CafeOrCoffeeShop",
+    "name": "Brianna's Cafe",
+    "kind": "Family cafe",
+    "town": "Wittenberg",
+    "state": "WI",
+    "tagline": "Breakfast all day, just off Highway 29.",
+    "intro": "Open every day from 6 AM to 8 PM. Omelets, skillets and Benedicts at any hour, then burgers, meatloaf and pie when you are ready for them.",
+    "founded": "",
+    "price_range": "$$",
+    "cuisine": "Breakfast, burgers, fish fry",
+    "hero_image": "/images/clients/brianna-hero.jpg",
+    "hero_alt": "A folded omelet with toast on a dark plate",
+    "primary_action": "call"
+  },
+  "contact": {
+    "phone": "(715) 253-3600",
+    "text_ok": false,
+    "email": "coffeebriannas@gmail.com",
+    "street": "W17256 Red Oak Ln",
+    "city_state_zip": "Wittenberg, WI 54499",
+    "map_link": "",
+    "parking": "Inside the Wilderness Crossing Travel Center, so there is plenty of room to park.",
+    "facebook": "https://www.facebook.com/people/Briannas-cafe/61551863363315/",
+    "instagram": "",
+    "order_link": "",
+    "gift_card_link": ""
+  },
+  "theme": {
+    "ink": "#1a1416",
+    "paper": "#fbf9fa",
+    "brand": "#171214",
+    "accent": "#dc1a34",
+    "accent_ink": "#ffffff",
+    "second": "#b51229",
+    "display_font": "Leckerli One",
+    "display_weight": "400",
+    "body_font": "Nunito Sans",
+    "radius": "16px"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "8 PM",
+      "note": ""
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "8 PM",
+      "note": ""
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "8 PM",
+      "note": ""
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "8 PM",
+      "note": "Corned beef and cabbage"
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "8 PM",
+      "note": "Fish fry"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "8 PM",
+      "note": ""
+    },
+    {
+      "day": "Sunday",
+      "closed": false,
+      "open": "6 AM",
+      "close": "8 PM",
+      "note": ""
+    }
+  ],
+  "credits": "Sample site. Photos are stock images and do not show this business. ",
+  "extras": {
+    "css": "briannas-cafe/extra.css",
+    "sections": [
+      {
+        "after": "intro",
+        "file": "briannas-cafe/section.html",
+        "nav": "Build an omelet"
+      }
+    ]
+  }
+}

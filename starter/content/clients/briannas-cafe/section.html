@@ -1,0 +1,34 @@
+<section class="om-sec" id="omelet">
+  <div class="wrap om-grid">
+    <div class="om-left">
+      <h2>Build your omelet</h2>
+      <p class="section-note">Tap what you want in it, then fold it over.</p>
+      <div class="om-picks" id="om-picks" role="group" aria-label="Omelet fillings"></div>
+      <div class="om-row"><button class="btn" type="button" id="om-fold">Fold it</button></div>
+      <p class="om-say" id="om-say" aria-live="polite"></p>
+    </div>
+    <svg class="om-pan" id="om-pan" viewBox="0 0 520 400" role="img" aria-label="An omelet cooking in a pan">
+      <rect x="370" y="180" width="150" height="38" rx="16" fill="#2b2527"/><circle cx="502" cy="199" r="7" fill="#ffd84a"/>
+      <circle cx="205" cy="200" r="192" fill="#171214"/><circle cx="205" cy="200" r="172" fill="#352e31"/>
+      <g id="om-open"><path d="M205 48Q292 40 340 116T350 256T232 350T88 312T50 188T108 78T205 48Z" fill="#fff3bd"/><path d="M205 60Q286 54 328 122T338 250T228 338T96 302T62 188T116 88T205 60Z" fill="#ffdf62"/><g id="om-in"></g></g>
+      <g id="om-shut"><path d="M44 208Q50 60 205 58T366 208Z" fill="#f0b92e" transform="translate(0 14)"/><g id="om-peek"></g><path d="M38 206Q46 48 205 46T372 206Q290 230 205 222T38 206Z" fill="#ffd84a"/><path d="M92 158Q120 92 188 82M236 84Q292 92 322 146" stroke="#e8a51f" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/><path d="M150 140Q200 118 262 142" stroke="#e8a51f" stroke-width="6" fill="none" stroke-linecap="round" opacity=".5"/></g>
+    </svg>
+  </div>
+  <script>
+  (function(){
+    var F=[['Ham','<path d="M-15-11H13L16 10H-13Z" fill="#f08d92"/><path d="M-8-4H5" stroke="#fbd0d0" stroke-width="4"/>'],['Cheese','<path d="M-20 5L12-14L18 6Z" fill="#ff9f1a"/><circle cx="4" cy="-1" r="4" fill="#e37f00"/>'],['Peppers','<path d="M-15 8Q-15-13 0-13T15 8" stroke="#2f9147" stroke-width="8" fill="none" stroke-linecap="round"/>'],['Onions','<path d="M-15 7Q0-15 15 7M-8 9Q0-2 8 9" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'],['Bacon','<path d="M-22 0Q-11-13 0 0T22 0" stroke="#9c2a22" stroke-width="13" fill="none"/><path d="M-22 0Q-11-13 0 0T22 0" stroke="#f3b9a2" stroke-width="4" fill="none"/>'],['Mushrooms','<path d="M-15 1Q-15-15 0-15T15 1Q6 5 5 3V13H-5V3Q-7 5-15 1Z" fill="#c9a27c"/><path d="M-8-4Q0-11 8-4" stroke="#8a6544" stroke-width="3" fill="none"/>'],['Tomatoes','<circle r="14" fill="#d92b26"/><path d="M-6-5L-1 0M6-5L1 0M0 8V2" stroke="#ffb3a0" stroke-width="4" stroke-linecap="round"/>'],['Spinach','<path d="M0 16Q-19 5-9-11Q0-20 9-11Q19 5 0 16Z" fill="#23703a"/><path d="M0 15V-10" stroke="#7cc08a" stroke-width="3"/>']];
+    var $=function(i){return document.getElementById(i);},on=[true,true,false,false,false,false,false,false],shut=false,pan=$('om-pan');
+    var b=F.map(function(f,i){var e=document.createElement('button');e.type='button';e.innerHTML='<svg viewBox="-24 -22 48 44" aria-hidden="true">'+f[1]+'</svg>'+f[0];e.addEventListener('click',function(){on[i]=!on[i];shut=false;draw();});$('om-picks').appendChild(e);return e;});
+    function bits(i,peek){var h='',n=peek?3:6;for(var k=0;k<n;k++){var a=(i*47+k*61)*Math.PI/180,r=k%2?112-i*3:38+i*8,x=205+Math.cos(a)*r,y=peek?216+((i+k)%3)*5:200+Math.sin(a)*r*.98;if(peek)x=66+((k*8+i*3)%24)*12;h+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+((i*50+k*77)%360)+')">'+F[i][1]+'</g>';}return h;}
+    function draw(){
+      var l=F.filter(function(f,i){return on[i];}).map(function(f){return f[0].toLowerCase();});
+      $('om-in').innerHTML=on.map(function(v,i){return v?bits(i):'';}).join('');$('om-peek').innerHTML=on.map(function(v,i){return v?bits(i,1):'';}).join('');
+      b.forEach(function(e,i){e.setAttribute('aria-pressed',on[i]);});
+      pan.setAttribute('class','om-pan'+(shut?' shut':''));$('om-fold').textContent=shut?'Open it back up':'Fold it';
+      var t=l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0],den=l.length>=3&&on[0]&&on[2]&&on[3]&&l.length-(on[1]?1:0)===3;
+      $('om-say').textContent=!shut?(l.length?'So far: '+t+'.':'Just eggs so far.'):!l.length?'Plain and simple. Toast with that?':den?'You just made a Denver. Order it by name.':l.length===8?'The whole kitchen. Bring a friend.':'One omelet with '+t+'. Say it just like that when you sit down.';
+    }
+    $('om-fold').addEventListener('click',function(){shut=!shut;draw();});draw();
+  })();
+  </script>
+</section>
