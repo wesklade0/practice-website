@@ -1,0 +1,53 @@
+{
+  "business": {
+    "name": "Crazy Coon Ladies",
+    "suffix": "Maine Coons",
+    "area": "central Wisconsin",
+    "home_town": "Wausau, WI",
+    "home_lat": 44.9591,
+    "home_lng": -89.6301,
+    "delivery_miles": 75,
+    "phone": "",
+    "email": "",
+    "facebook": "",
+    "updated": "December 24, 2026"
+  },
+  "hero": {
+    "h1": "Maine Coon kittens in central Wisconsin",
+    "line": "Big, tufty, loud little cats, raised underfoot in our house. When yours is ready, we drive it to your door.",
+    "photo": "img/peek.webp"
+  },
+  "litter": {
+    "name": "The cheese litter",
+    "born": "2026-10-18",
+    "ready": "2027-01-24",
+    "king": "Moose",
+    "queen": "Maple",
+    "note": "Five kittens, five collar colors. The collar is how we tell who is stealing whose dinner."
+  },
+  "kittens": [
+    { "name": "Colby", "sex": "Boy", "color": "Red classic tabby", "collar": "Tangerine", "hex": "#F58220", "status": "Available", "price": "$2,200", "photo": "img/colby.webp", "focus": 46, "line": "First to the food bowl, last to leave it.", "temper": "Follows you room to room and falls asleep on your feet. Fine with dogs.", "weights": [0.26, 0.5, 0.8, 1.1, 1.5, 1.9, 2.3, 2.8, 3.3, 3.8] },
+    { "name": "Gouda", "sex": "Boy", "color": "Brown classic tabby", "collar": "Teal", "hex": "#129C90", "status": "Available", "price": "$2,200", "photo": "img/gouda.webp", "focus": 62, "line": "Shakes hands. Nobody taught him.", "temper": "Uses his paws for everything, including your cereal. Loves kids who sit still.", "weights": [0.28, 0.5, 0.8, 1.2, 1.6, 2.0, 2.5, 3.0, 3.6, 4.1] },
+    { "name": "Brie", "sex": "Girl", "color": "Brown torbie", "collar": "Pink", "hex": "#F0508C", "status": "Reserved", "price": "$2,200", "photo": "img/brie.webp", "focus": 44, "line": "Soft on the outside. Also on the inside.", "temper": "The lap cat of the litter. Quiet, watchful, melts when you pick her up.", "weights": [0.23, 0.4, 0.7, 1.0, 1.3, 1.7, 2.1, 2.5, 2.9, 3.3] },
+    { "name": "Pepper Jack", "sex": "Boy", "color": "Black smoke", "collar": "Sky blue", "hex": "#4FB0E8", "status": "Available", "price": "$2,400", "photo": "img/pepper-jack.webp", "focus": 49, "line": "Looks angry. Is purring.", "temper": "Takes a day to decide about you, then he is yours for life. Best in a calmer house.", "weights": [0.27, 0.5, 0.8, 1.1, 1.5, 2.0, 2.4, 2.9, 3.4, 3.9] },
+    { "name": "Swiss", "sex": "Girl", "color": "Brown mackerel tabby", "collar": "Violet", "hex": "#8A5BD8", "status": "Available", "price": "$2,200", "photo": "img/swiss.webp", "focus": 22, "line": "Has something to say about everything.", "temper": "Chirps, trills and narrates. Climbs first, thinks second. Wants a tall cat tree.", "weights": [0.24, 0.4, 0.7, 1.0, 1.4, 1.8, 2.2, 2.6, 3.0, 3.4] }
+  ],
+  "next_litter": {
+    "name": "The pie litter",
+    "when": "Planned for spring 2027",
+    "king": "Rusty",
+    "queen": "Juniper",
+    "note": "A red dad and a silver mom have a fun rule: every girl will be a tortie or torbie, and no boy can be red."
+  },
+  "parents": [
+    { "name": "Moose", "role": "King", "color": "Black smoke", "coat": "black-smoke", "weight": "21 lb", "born": "2022", "photo": "img/moose.webp", "about": "Enormous, slow, polite. He waits for the kittens to finish eating before he starts.",
+      "tests": [ { "test": "Heart ultrasound", "result": "Normal", "when": "Sep 2026" }, { "test": "HCM gene (A31P)", "result": "N/N, no copies", "when": "2023" }, { "test": "SMA gene", "result": "N/N, no copies", "when": "2023" }, { "test": "PK deficiency gene", "result": "N/N, no copies", "when": "2023" }, { "test": "Hip x-ray", "result": "Normal", "when": "2024" }, { "test": "FeLV and FIV", "result": "Negative", "when": "2026" } ] },
+    { "name": "Maple", "role": "Queen", "color": "Brown torbie", "coat": "torbie", "weight": "14 lb", "born": "2023", "photo": "img/maple.webp", "about": "Runs the house. Answers when you talk to her, and usually gets the last word.",
+      "tests": [ { "test": "Heart ultrasound", "result": "Normal", "when": "Aug 2026" }, { "test": "HCM gene (A31P)", "result": "N/N, no copies", "when": "2024" }, { "test": "SMA gene", "result": "N/N, no copies", "when": "2024" }, { "test": "PK deficiency gene", "result": "N/N, no copies", "when": "2024" }, { "test": "Hip x-ray", "result": "Normal", "when": "2025" }, { "test": "FeLV and FIV", "result": "Negative", "when": "2026" } ] },
+    { "name": "Rusty", "role": "King", "color": "Red classic tabby", "coat": "red-tabby", "weight": "19 lb", "born": "2023", "photo": "img/rusty.webp", "about": "Greets the mail carrier. Drinks from the tap. Has opinions about closed doors.",
+      "tests": [ { "test": "Heart ultrasound", "result": "Normal", "when": "Oct 2026" }, { "test": "HCM gene (A31P)", "result": "N/N, no copies", "when": "2024" }, { "test": "SMA gene", "result": "N/N, no copies", "when": "2024" }, { "test": "PK deficiency gene", "result": "N/N, no copies", "when": "2024" }, { "test": "Hip x-ray", "result": "Normal", "when": "2025" }, { "test": "FeLV and FIV", "result": "Negative", "when": "2026" } ] },
+    { "name": "Juniper", "role": "Queen", "color": "Silver classic tabby", "coat": "silver-tabby", "weight": "13 lb", "born": "2024", "photo": "img/juniper.webp", "about": "Our quiet one. Sits on the highest thing in the room and supervises.",
+      "tests": [ { "test": "Heart ultrasound", "result": "Normal", "when": "Nov 2026" }, { "test": "HCM gene (A31P)", "result": "N/N, no copies", "when": "2025" }, { "test": "SMA gene", "result": "N/N, no copies", "when": "2025" }, { "test": "PK deficiency gene", "result": "N/N, no copies", "when": "2025" }, { "test": "Hip x-ray", "result": "Booked", "when": "2027" }, { "test": "FeLV and FIV", "result": "Negative", "when": "2026" } ] }
+  ],
+  "terms": { "price_from": "$2,200", "deposit": "$300", "ready_weeks": 14 }
+}

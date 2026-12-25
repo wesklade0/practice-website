@@ -7,6 +7,9 @@ media:
   - name: dugout
     input: concepts/the-dugout-merrill/img
     output: /concepts/the-dugout-merrill/img
+  - name: coons
+    input: concepts/crazy-coon-ladies/img
+    output: img
 
 content:
   - name: site
@@ -126,3 +129,96 @@ content:
           - { name: title, label: Event name, type: string }
           - { name: text, label: Details, type: string }
           - { name: sample, label: Show "(sample)" tag, type: boolean }
+
+  # ---- Crazy Coon Ladies (concept demo): kittens, parents and delivery area ----
+  - name: coons
+    label: Crazy Coon Ladies (demo site)
+    type: file
+    path: concepts/crazy-coon-ladies/content.json
+    fields:
+      - name: business
+        label: Business and delivery area
+        type: object
+        fields:
+          - { name: name, label: Business name, type: string }
+          - { name: suffix, label: Second line of the name, type: string }
+          - { name: area, label: Area (like central Wisconsin), type: string }
+          - { name: home_town, label: "Home town (like Wausau, WI)", type: string }
+          - { name: home_lat, label: Home latitude (moves the map marker), type: number }
+          - { name: home_lng, label: Home longitude (moves the map marker), type: number }
+          - { name: delivery_miles, label: How many miles you will drive, type: number }
+          - { name: phone, label: Phone, type: string }
+          - { name: email, label: Email (the ask form goes here), type: string }
+          - { name: facebook, label: Facebook link, type: string }
+          - { name: updated, label: Kitten list last updated on, type: string }
+      - name: hero
+        label: Top of the page
+        type: object
+        fields:
+          - { name: h1, label: Small heading, type: string }
+          - { name: line, label: Intro sentence, type: text }
+          - { name: photo, label: Cutout cat photo, type: string, hidden: true }
+      - name: litter
+        label: Current litter
+        type: object
+        fields:
+          - { name: name, label: Litter name, type: string }
+          - { name: born, label: Born (YYYY-MM-DD), type: string }
+          - { name: ready, label: Ready to go home (YYYY-MM-DD), type: string }
+          - { name: king, label: Dad (must match a parent's name), type: string }
+          - { name: queen, label: Mom (must match a parent's name), type: string }
+          - { name: note, label: Intro, type: text }
+      - name: kittens
+        label: Kittens
+        type: object
+        list: { min: 1, collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: sex, label: Sex, type: select, options: { values: [Boy, Girl] } }
+          - { name: color, label: Coat color, type: string }
+          - { name: collar, label: Collar color name, type: string }
+          - { name: hex, label: "Collar color code (like #F58220)", type: string }
+          - { name: status, label: Status, type: select, options: { values: [Available, Reserved] } }
+          - { name: price, label: "Price (like $2,200)", type: string }
+          - { name: photo, label: Photo, type: image, options: { media: coons, maxsize: 15728640, extensions: [jpg, jpeg, png, webp] } }
+          - { name: focus, label: "Face position in photo, 0 left to 100 right", type: number }
+          - { name: line, label: One funny true line, type: string }
+          - { name: temper, label: Personality, type: text }
+          - { name: weights, label: "Weekly weights in pounds, birth first", type: number, list: true }
+      - name: next_litter
+        label: Next litter
+        type: object
+        fields:
+          - { name: name, label: Litter name, type: string }
+          - { name: when, label: When, type: string }
+          - { name: king, label: Dad (must match a parent's name), type: string }
+          - { name: queen, label: Mom (must match a parent's name), type: string }
+          - { name: note, label: Note, type: text }
+      - name: parents
+        label: Parents
+        type: object
+        list: { min: 1, collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: role, label: King (dad) or Queen (mom), type: select, options: { values: [King, Queen] } }
+          - { name: color, label: Coat color, type: string }
+          - { name: coat, label: Coat code, type: string, hidden: true }
+          - { name: weight, label: Weight (like 21 lb), type: string }
+          - { name: born, label: Year born, type: string }
+          - { name: photo, label: Photo, type: image, options: { media: coons, maxsize: 15728640, extensions: [jpg, jpeg, png, webp] } }
+          - { name: about, label: About, type: text }
+          - name: tests
+            label: Health tests
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{test}" } }
+            fields:
+              - { name: test, label: Test, type: string }
+              - { name: result, label: Result, type: string }
+              - { name: when, label: When, type: string }
+      - name: terms
+        label: Price and deposit
+        type: object
+        fields:
+          - { name: price_from, label: Kittens start at, type: string }
+          - { name: deposit, label: Deposit, type: string }
+          - { name: ready_weeks, label: Go-home age in weeks, type: number }

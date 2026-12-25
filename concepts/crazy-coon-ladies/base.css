@@ -1,0 +1,43 @@
+/* Shared colors, type and small pieces. Section styles live next to their own JS file. */
+@font-face { font-family: "Sansita Swashed"; src: url(fonts/sansita.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root {
+  --plum: #2a1033;        /* dark sections, header, footer */
+  --plum-soft: #4a2857;   /* lines and panels on plum */
+  --ink: #241029;         /* text on light */
+  --ink-soft: #64506c;    /* secondary text on light (AA) */
+  --mist: #f1edf7;        /* light section */
+  --paper: #ffffff;
+  --lilac: #d9c9ea;       /* secondary text on plum, borders on light */
+  --marigold: #ffb627;    /* ONLY the main action button, always with --ink text */
+  --tangerine: #f58220; --teal: #129c90; --pink: #f0508c; --sky: #4fb0e8; --violet: #8a5bd8; /* the five collars */
+  --display: "Sansita Swashed", Georgia, serif;
+  --body: "Figtree", system-ui, sans-serif;
+  --wrap: min(1240px, 100% - clamp(2rem, 7vw, 6rem));
+  --gap-section: clamp(4.5rem, 10vw, 8.5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.6 var(--body); color: var(--ink); background: var(--paper); }
+img, svg, canvas { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.band { padding-block: var(--gap-section); }
+.band.mist { background: var(--mist); }
+.band.plum { background: var(--plum); color: #fff; }
+.title { font: 800 clamp(2.5rem, 6.4vw, 5rem)/.98 var(--display); letter-spacing: -.015em; text-wrap: balance; max-width: 15ch; }
+.lede { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; max-width: 54ch; margin-top: 1.1rem; color: var(--ink-soft); }
+.plum .lede { color: var(--lilac); }
+.h3 { font: 700 clamp(1.35rem, 2.2vw, 1.75rem)/1.15 var(--display); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: .7rem 1.5rem; border: 0; border-radius: 999px; background: var(--marigold); color: var(--ink); font-weight: 700; text-decoration: none; }
+.btn:hover { background: #ffc654; }
+.btn:active { transform: translateY(1px); }
+.link { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; background: none; border: 0; padding: .6rem 0; }
+.sample { font-size: .9rem; color: var(--ink-soft); }
+.plum .sample { color: var(--lilac); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
