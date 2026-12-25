@@ -1,0 +1,132 @@
+/* ---------- Questions: how to check on us ---------- */
+.ap-checks { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.ap-heads { display: none; }
+.ap-check { display: grid; gap: .75rem; }
+.ap-check + .ap-check { margin-top: 2.75rem; }
+.ap-check .h3 { text-wrap: balance; margin-bottom: .35rem; }
+.ap-say { position: relative; padding: 1.1rem 1.3rem 1.2rem; border-radius: 22px; }
+.ap-us { background: var(--paper); border-bottom-left-radius: 0; margin-right: 1.75rem; }
+.ap-them { background: var(--plum); color: #fff; border-bottom-right-radius: 0; margin-left: 1.75rem; }
+/* speech-bubble tails */
+.ap-say::after { content: ""; position: absolute; bottom: 0; width: 13px; height: 20px; background: inherit; }
+.ap-us::after { right: calc(100% - .5px); clip-path: path("M13 0V20H0C8 17 12 10 13 0Z"); }
+.ap-them::after { left: calc(100% - .5px); clip-path: path("M0 0V20H13C5 17 1 10 0 0Z"); }
+.ap-terms { margin-top: 1.5rem; }
+.ap-who { font-weight: 700; font-size: .95rem; margin-bottom: .2rem; }
+.ap-us .ap-who { color: #6b3fbb; }
+.ap-them .ap-who { color: #ff9fc2; }
+.ap-quote { font-size: 1.125rem; line-height: 1.45; font-weight: 500; }
+.ap-why { margin-top: .55rem; font-size: 1rem; line-height: 1.45; color: var(--lilac); }
+
+@media (min-width: 900px) {
+  .ap-heads, .ap-check { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(1.25rem, 2.4vw, 2.25rem); }
+  .ap-heads { padding-bottom: 1rem; font-weight: 700; }
+  .ap-heads p:nth-child(n+2) { padding-left: 1.5rem; }
+  .ap-heads p:nth-child(2) { color: #6b3fbb; }
+  .ap-check + .ap-check { margin-top: 1rem; }
+  .ap-check .h3 { align-self: center; margin: 0; padding-right: .5rem; font-size: clamp(1.25rem, 1.75vw, 1.5rem); }
+  .ap-say { margin: 0; padding: 1.35rem 1.5rem 1.45rem; display: flex; flex-direction: column; justify-content: center; }
+  .ap-us .ap-quote { font-size: 1.2rem; }
+  .ap-terms { margin-left: calc((100% - 2 * clamp(1.25rem, 2.4vw, 2.25rem)) * .85 / 2.85 + clamp(1.25rem, 2.4vw, 2.25rem) + 1.5rem); }
+  .ap-who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* ---------- Questions: FAQ ---------- */
+.ap-faq { margin-top: var(--gap-section); display: grid; gap: 2rem clamp(2rem, 6vw, 5.5rem); }
+.ap-faq .title { font-size: clamp(2.2rem, 4.6vw, 3.6rem); max-width: 9ch; }
+.ap-list { border-top: 2px solid var(--ink); }
+.ap-list details { border-bottom: 1px solid #c4b2d8; }
+.ap-list summary { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 64px; padding: 1rem 0; font-weight: 700; font-size: 1.15rem; line-height: 1.3; cursor: pointer; list-style: none; }
+.ap-list summary::-webkit-details-marker { display: none; }
+.ap-list summary::after { content: ""; flex: none; width: 18px; height: 18px; background: linear-gradient(currentColor, currentColor) center / 18px 2.5px no-repeat, linear-gradient(currentColor, currentColor) center / 2.5px 18px no-repeat; }
+.ap-list details[open] > summary::after { background-size: 18px 2.5px, 0 0; }
+.ap-list summary:hover { color: #6b3fbb; }
+.ap-answer { padding: 0 2.5rem 1.6rem 0; max-width: 64ch; }
+.ap-answer p + p { margin-top: .8rem; }
+.ap-answer a { color: #6b3fbb; font-weight: 700; text-underline-offset: .2em; }
+.ap-answer .ap-example { font-size: .95rem; color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .ap-faq { grid-template-columns: minmax(0, .85fr) minmax(0, 2fr); }
+  .ap-faq .title { position: sticky; top: 110px; align-self: start; }
+}
+
+/* ---------- Apply ---------- */
+.ap-apply { display: grid; gap: 2.5rem; }
+.ap-phone { margin-top: .75rem; }
+@media (min-width: 1000px) {
+  .ap-apply { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(3rem, 6vw, 6rem); }
+  .ap-main { grid-column: 2; grid-row: 1 / 3; }
+  .ap-next { grid-column: 1; }
+}
+.ap-form { display: grid; gap: 1.35rem 1.25rem; }
+.ap-form[hidden] { display: none; }
+.ap-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ap-form legend, .ap-field > label { padding: 0; font-weight: 700; display: block; }
+@media (min-width: 620px) {
+  .ap-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ap-pick, .ap-wide { grid-column: 1 / -1; }
+}
+
+/* Collar picker */
+.ap-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin: .5rem -.4rem 0; }
+.ap-opt { position: relative; display: flex; flex-direction: column; align-items: center; padding: .7rem .25rem .6rem; border-radius: 14px; border: 2px solid transparent; text-align: center; line-height: 1.2; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.ap-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.ap-opt:hover { background: #3a1a46; }
+.ap-opt:has(:checked) { background: var(--plum-soft); border-color: #fff; }
+.ap-opt:has(:focus-visible) { outline: 3px solid var(--marigold); outline-offset: 2px; }
+.ap-name { margin-top: .4rem; }
+.ap-status { font-size: .875rem; font-weight: 500; }
+.ap-off { cursor: not-allowed; color: var(--lilac); }
+.ap-off:hover { background: none; }
+.ap-off .ap-collar { opacity: .4; }
+.ap-collar { width: min(100%, 74px); height: auto; }
+.ap-back { fill: color-mix(in srgb, var(--c) 48%, #160619); }
+.ap-front { fill: var(--c); }
+.ap-stitch { fill: none; stroke: #fff; stroke-opacity: .65; stroke-width: 1.4; stroke-dasharray: 3.5 3; }
+.ap-tag circle { fill: #fff; stroke: var(--c); stroke-width: 3; }
+.ap-tag text { font: 700 16px var(--body); fill: var(--ink); }
+.ap-tag path { display: none; fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.ap-opt :checked + .ap-collar .ap-tag text { display: none; }
+.ap-opt :checked + .ap-collar .ap-tag path { display: block; }
+.ap-dashed .ap-back { fill: none; stroke: var(--c); stroke-opacity: .55; stroke-width: 1.8; stroke-dasharray: 5 4; }
+.ap-dashed .ap-front { fill: var(--plum); stroke: var(--c); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.ap-dashed .ap-stitch { display: none; }
+.ap-picked { margin-top: .6rem; color: var(--lilac); line-height: 1.4; min-height: 1.4em; }
+.ap-pick.ap-bad .ap-picked { display: none; }
+@media (min-width: 620px) { .ap-options { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+
+/* Fields */
+.ap-field input[type=text], .ap-field textarea { display: block; width: 100%; min-height: 50px; margin-top: .4rem; padding: .7rem .9rem; border: 2px solid #fff; border-radius: 10px; background: #fff; color: var(--ink); font-size: 1.0625rem; line-height: 1.4; }
+.ap-field textarea { resize: vertical; min-height: 96px; }
+.ap-field .ap-bad { border-color: var(--pink); box-shadow: 0 0 0 2px var(--pink); }
+.ap-field .ap-bad:focus-visible { box-shadow: 0 0 0 3px var(--ink); }
+.ap-err { color: #ffb3cd; font-weight: 600; line-height: 1.35; font-size: 1rem; }
+.ap-err:not(:empty) { margin-top: .5rem; }
+.ap-hint { color: var(--lilac); font-size: 1rem; line-height: 1.4; }
+.ap-opt-word { font-weight: 400; color: var(--lilac); }
+.ap-ticks { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-top: .4rem; }
+.ap-ticks label { display: flex; align-items: center; gap: .55rem; min-height: 50px; cursor: pointer; }
+.ap-ticks input { appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--lilac); border-radius: 7px; cursor: pointer; }
+.ap-ticks input:checked { border-color: #fff; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5 11.5l4 4 8-9' fill='none' stroke='%23241029' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px no-repeat; }
+.ap-send { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.ap-send .sample { flex: 1 1 15rem; font-size: 1rem; line-height: 1.4; }
+
+/* What happens next: four knots on one ribbon */
+.ap-next ol { margin-top: 1.25rem; }
+.ap-next li { position: relative; padding: 0 0 1.35rem 2.25rem; line-height: 1.45; color: var(--lilac); }
+.ap-next li strong { display: block; color: #fff; }
+.ap-next li::before { content: ""; position: absolute; left: 0; top: .3em; width: 18px; height: 18px; border-radius: 50%; border: 5px solid var(--k); background: var(--plum); z-index: 1; }
+.ap-next li:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 1em; bottom: -.6em; width: 4px; background: var(--plum-soft); }
+.ap-next li:last-child { padding-bottom: 0; }
+.ap-next li:nth-child(1) { --k: var(--sky); } .ap-next li:nth-child(2) { --k: var(--pink); }
+.ap-next li:nth-child(3) { --k: var(--tangerine); } .ap-next li:nth-child(4) { --k: var(--teal); }
+
+/* The message, written out as a note */
+.ap-result .h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); outline: 0; box-shadow: none; }
+.ap-lead { margin-top: .6rem; color: var(--lilac); max-width: 50ch; }
+.ap-note { position: relative; margin: 3.4rem 0 1.25rem; padding: 3.6rem clamp(1.25rem, 4vw, 2.5rem) 2rem; background: #fff; color: var(--ink); border-radius: 4px; }
+.ap-note .ap-collar { position: absolute; top: -2.3rem; left: clamp(1rem, 3.5vw, 2.2rem); width: 104px; }
+.ap-note .ap-dashed .ap-front { fill: #fff; stroke: var(--ink-soft); } .ap-note .ap-dashed .ap-back { fill: var(--plum); stroke: var(--lilac); }
+.ap-subject { font: 700 1.5rem/1.2 var(--display); }
+.ap-body { margin-top: .8rem; white-space: pre-line; overflow-wrap: anywhere; }
+.ap-result .link { min-height: 44px; }
